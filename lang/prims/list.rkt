@@ -3,7 +3,20 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts)
+
+;; turn: a quarter turn clockwise on screen (row down, col right): r + c·i → c − r·i,
+;; i.e. multiply by −i. Dyadic: x quarter turns. Pervasive.
+(define (turn1 z) (* z -i))
+(define g:turn
+  (case-lambda [(z) ((pervade1 turn1) z)]
+               [(n z) ((pervade1 (λ (v) (* v (expt -i (modulo n 4))))) z)]))
+
+;; parts: monadic: position → (row col) (pervasive over lists of positions).
+;; dyadic: x + y·i, the position at row x, column y (pervasive).
+(define g:parts
+  (case-lambda [(z) ((pervade1 (λ (v) (list (real-part v) (imag-part v)))) z)]
+               [(r c) ((pervade2 make-rectangular) r c)]))
 
 ;; box: monadic (y), a one-item list; dyadic (x y), a pair.
 (define g:box (case-lambda [(y) (list y)] [(x y) (list x y)]))
@@ -87,6 +100,10 @@
   (λ (v) (hash-ref h v n)))
 (define g:find
   (case-lambda
-    [(ys) (for/list ([y ys] [i (in-naturals)] #:when (truthy? y)) i)]
+    [(ys) (if (and (pair? ys) (andmap list? ys))
+              ;; a grid: positions row + col·i of its truthy cells
+              (for*/list ([(row r) (in-parallel ys (in-naturals))] [(v c) (in-parallel row (in-naturals))] #:when (truthy? v))
+                (make-rectangular r c))
+              (for/list ([y ys] [i (in-naturals)] #:when (truthy? y)) i))]
     [(xs y) (let ([look (index-in xs)])
               (let go ([v y]) (if (list? v) (map go v) (look v))))]))

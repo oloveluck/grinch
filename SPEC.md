@@ -44,7 +44,11 @@ atom     := function | NAME | OPEN pipeline CLOSE
 
 ## Values
 
-Exact integers (unbounded), characters, strings, and lists of values (nested freely). There are
+Exact integers (unbounded), characters, strings, grid positions, and lists of values (nested
+freely). A **grid** is a list of rows. A **position** in a grid is one value, the Gaussian
+integer r + c·i for row r (counting down from 0) and column c (counting right from 0):
+`add` moves it, `sub` gives the displacement between two positions, `mul` scales it, and
+`turn` rotates it. Positions are compared and found as whole values. There are
 no booleans: comparisons return 1 or 0. Truthy means anything except 0, the empty list and
 the empty string. `eq`, `ne` and `match` compare values of any kind (a character never
 equals a number); `lt` and `gt` need two numbers, two characters or two strings.
@@ -91,7 +95,9 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | ⭐ | unique | monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0 |
 | 🚂 | range | monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y) |
 | 🧶 | concat | monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join) |
-| 🌟 | find | dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of y |
+| 🌟 | find | dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of the list y; if y is a grid (a list of lists), the positions r + c·i of its truthy cells, row by row |
+| 🧭 | turn | monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns |
+| 🗺️ | parts | monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y) |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y |
 

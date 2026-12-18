@@ -129,6 +129,15 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "grid positions are Gaussian integers (v5)"
+  (check-equal? (g:find '((0 1) (1 0))) (list 0+1i 1))      ; (0,1) and (1,0)
+  (check-equal? (g:turn 0+1i) 1)                            ; right → down
+  (check-equal? (g:turn '(1 0+1i)) (list 0-1i 1))           ; down → left
+  (check-equal? (g:turn 2 1+2i) -1-2i)
+  (check-equal? (g:parts (list 2+3i)) '((2 3)))
+  (check-equal? (g:parts 2 3) 2+3i)
+  (check-equal? (g:sort (list 1+2i 0+5i 1)) (list 0+5i 1 1+2i)))
+
 (test-case "pairing stops at the shorter list"
   (check-equal? (g:sub '(5 7 9) '(1 2)) '(4 5))
   (check-equal? (g:mul '((1 2 3) (4 5 6)) '((1 1))) '((1 2)))

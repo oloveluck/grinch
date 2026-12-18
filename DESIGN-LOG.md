@@ -130,3 +130,24 @@ Two independent hits on the same rule are evidence to change it (v4).
   mismatch` instead of a Racket file position. No measurable slowdown (Day 3: 40 ms).
 - Spec now states: the sum of an empty list is 0 and its product 1, and how `eq` and `lt` treat
   values of different kinds.
+
+## v5: Day 3 part 2 (rotated squares): grid positions as Gaussian integers
+
+**Puzzle class.** Geometry on grid positions (rotations, displacements, membership).
+
+**Change.** A position is one value, the Gaussian integer r + c·i. `add`, `sub`, `mul` already
+work on it; `find` treats it as a whole value.
+- Monadic `find` on a grid returns the positions of its truthy cells.
+- *`turn`*: a quarter turn clockwise on screen (× −i); dyadic: x quarter turns.
+- *`parts`*: position → (row col); dyadic `r parts c` → r + c·i.
+- Ordering compares positions by row, then column.
+
+**Reference.** For every ordered pair of trees (b, a), w = turn(a − b); count pairs where
+a + w and b + w are trees, then (total − n) / 4. Six helpers, 1.3 s on 1,424 trees (a 2-million
+entry table). A mutation test showed the examples cannot tell the turn direction apart
+(squares are found either way); only the unit test for `turn` catches it.
+
+**Solver attempt 2 (solved, 9 runs, 5 failed, $0.58).** It did not use positions: it extended
+its part-1 shift method to four non-negative corner offsets per side vector, which was as fast.
+A fresh solver builds on what already works; a new concept in the spec is not automatically
+adopted. Most failures were defects in the language, fixed in v6.

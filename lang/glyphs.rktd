@@ -52,6 +52,8 @@
  ("🚂" range)      ; a toy train of carriages
  ("🧶" concat)     ; knit it together
  ("🌟" find)       ; the guiding star finds where it is (v2)
+ ("🧭" turn)       ; turning the sleigh (v5)
+ ("🗺️" parts)      ; the map gives row and column (v5)
  ("🧺" box)        ; a Christmas hamper holds things (v3)
  ("👼" id)         ; the angel leaves it untouched
 

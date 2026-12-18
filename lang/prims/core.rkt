@@ -39,6 +39,9 @@
 ;; value<? : Value Value -> Boolean   (numbers, chars, strings; lists lexicographic)
 (define (value<? a b)
   (cond [(and (real? a) (real? b)) (< a b)]
+        [(and (number? a) (number? b))          ; grid positions: by row, then column
+         (or (< (real-part a) (real-part b))
+             (and (= (real-part a) (real-part b)) (< (imag-part a) (imag-part b))))]
         [(and (char? a) (char? b)) (char<? a b)]
         [(and (string? a) (string? b)) (string<? a b)]
         [(and (list? a) (list? b))

@@ -55,7 +55,9 @@
         '(unique "monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0")
         '(range "monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y)")
         '(concat "monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join)")
-        '(find "dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of y")
+        '(find "dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of the list y; if y is a grid (a list of lists), the positions r + c·i of its truthy cells, row by row")
+        '(turn "monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns")
+        '(parts "monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y)")
         '(box "monadic: a list with y as its only item, (y). dyadic: the pair (x y)")
         '(id "monadic: y. dyadic: y"))
    ;; modifiers
