@@ -1,0 +1,28 @@
+💌 graph from the wiring lines
+🐧 🏷️ 💡 🍗 🍬 📜
+💌 corners: nodes with exactly two neighbours
+🐻‍❄️ 🏷️ 🔔 🪅 🌛 🌟 🕊️🧤 🧣 🎁 🧵 🎋 🪩 🌜
+💌 index of node whose greatest distance to any corner is smallest
+🦭 🏷️ 🌟 🪅 🌛 👼 🎋 🧝 🌜 🏔️ 🎁 🧥 🐾 🤶 🎠 🪅 🌛 🐻‍❄️ 🎋 👼 🌜
+💌 part 2 helpers
+💌 distances from the first corner, aligned with nodes
+🦊 🏷️ 🐾 🪅 🌛 👼 🎋 🔔 🐻‍❄️ 🌜
+💌 distance from the first corner to each corner
+🐿️ 🏷️ 🔔 🪅 🌛 🌟 🪅 🌛 🪩 🎋 🐻‍❄️ 🌜 🎋 🦊 🌜
+💌 a corner adjacent to the first one (second nearest corner)
+🦉 🏷️ 🍐 🔔 🧸 🪅 🌛 🐿️ 🎋 🐻‍❄️ 🌜
+💌 distances from that corner
+🦃 🏷️ 🐾 🪅 🌛 👼 🎋 🦉 🌜
+💌 sheared lattice coordinate dA + dB i of every node
+🐑 🏷️ 🗺️ 🎁 🪅 🌛 🦊 🎋 🦃 🌜
+💌 cross product of two positions: Im(conj x * y)
+🐇 🏷️ 🍐 🔔 🗺️ 🎄 🪅 🌛 🪞 🔔 🎋 🍐 🔔 🌜 🧺
+💌 lights 1 2 3 and the target
+🐕 🏷️ 🍐 🕊️ 🐔 🕊️❄️🕊️🪿 🧑‍🎄
+💌 placed positions of lights 1 2 3 as x y pairs
+🐈 🏷️ 🗺️ 🎁 🪅 🌛 ❄️ 🕊️ 🐦‍⬛ 🔔 🎋 🍐 🐔 💍 🔔 🌜 🐦‍⬛🦢 🐔❄️ 🕊️💃 💍💃 💍🪿 🐔💍 🧑‍🎄
+💌 lattice coords of the four lights relative to light 1: e1 e2 d
+🦔 🏷️ 🍐 🪵 💚 🍭 🔔 🔔 🪅 🌛 🌟 🪅 🌛 🪩 🎋 🐕 🌜 🎋 🐑 🌜
+
+🔔 🪅 🌛 🦭 🎋 🪩 🌜 🐧
+🗺️ 🎅 🪅 🌛 🔔 🐈 🎋 🥧 🪅 🌛 🛍️ 🎄 🪅 🌛 🌛 🐇 🪅 🌛 🕊️ 🔔 🎋 🍐 🔔 🌜 🎋 🐇 🪅 🌛 🔔 🎋 🕊️ 🔔 🌜 🌜 🎋 🍐 🪵 💚 🍭 🔔 🐈 🌜 🎋 🐇 🪅 🕊️ 🥛 🌜 🌜 🦔 🐧

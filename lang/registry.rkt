@@ -31,7 +31,7 @@
    (fns '(add "dyadic: x+y. monadic: y unchanged")
         '(sub "dyadic: x-y. monadic: -y")
         '(mul "dyadic: x×y. monadic: sign of y (-1, 0 or 1)")
-        '(div "dyadic: floor(x÷y). monadic: floor(1÷y)")
+        '(div "dyadic: floor(x÷y). monadic: floor(1÷y). For positions the quotient is exact and each part is floored, so it divides one position by another")
         '(mod "dyadic: y modulo x (so a section `3 mod` is \"mod 3\"). monadic: absolute value of y")
         '(min "dyadic: the smaller of x and y. monadic: smallest item of the list y (a single number: itself)")
         '(max "dyadic: the larger of x and y. monadic: largest item of the list y (a single number: itself)")
@@ -66,6 +66,7 @@
         '(nodes "monadic: the nodes of the graph y, sorted. Per-node results (bfs, monadic next) are aligned with this list")
         '(next "dyadic: the sorted neighbours of node y in the graph x; if y is a list of nodes, a list of neighbour lists. monadic: the neighbour list of every node of the graph y, aligned with nodes")
         '(bfs "dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes")
+        '(flip "monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item")
         '(box "monadic: a list with y as its only item, (y). dyadic: the pair (x y)")
         '(id "monadic: y. dyadic: y (the right argument)")
         '(left "monadic: y. dyadic: x (the left argument)"))
@@ -88,7 +89,7 @@
    ;; numerals
    (for/list ([d 10]) (entry (string->symbol (format "digit~a" d)) 'digit (format "the digit ~a" d)))
    ;; helper-function names
-   (for/list ([s '(slotA slotB slotC slotD slotE slotF)])
+   (for/list ([s '(slotA slotB slotC slotD slotE slotF slotG slotH slotI slotJ slotK slotL)])
      (entry s 'slot "a name for a helper defined with `is`"))
    ;; structure
    (list (entry 'open  'open  "start a group")

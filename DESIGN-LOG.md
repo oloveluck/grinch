@@ -227,3 +227,15 @@ first graph puzzle. The language had no graph value and no search.
 Stats: day 6 = 41 glyphs, 7 ms. Solver: 3 runs, 1 failure.
 Next candidates: argmin/argmax (×1), unsigned ints or split on a character (×1, `ints` reads a
 separator dash as minus), all-pairs distances / eccentricity (×1), char constants (×5).
+
+## v12: flip, position division, more helper names (Day 6 part 2)
+
+Part 2 places the grid by the coordinates of three lights: find the rotation, reflection,
+spacing and shift, then map light 2026.
+- New *`flip`* 🪞: mirror a position (conjugate). With `turn` it gives every grid symmetry.
+- `div` on positions: exact quotient, each part floored, so one position can be divided by
+  another (the reference solves the map as `Q1 + S2·R4 ÷ R2`).
+- Helper names G–L (🦃🐑🐇🦔🐈🐕): the reference needed 11 helpers. The solver used 11 too.
+Stats: day 6 = 191 glyphs, 7 ms. Solver: 3 runs, 0 failures; it chose Cramer's rule instead.
+Next candidates: let-bindings or named arguments (×1, programs this long pass tuples through
+nested forks), chunks (×1), negative and nested constants (×2), program parameters (×1).

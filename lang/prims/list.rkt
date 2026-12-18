@@ -3,7 +3,7 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group g:digits g:undigits g:replace)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group g:digits g:undigits g:replace g:flip)
 
 ;; digits: `b digits n` = the base-b digits of the natural number n, most significant first
 ;; (0 → (0)). Monadic: base 10. Applies to every item of a list.
@@ -46,6 +46,11 @@
 
 ;; parts: monadic: position → (row col) (pervasive over lists of positions).
 ;; dyadic: x + y·i, the position at row x, column y (pervasive).
+;; flip: monadic: mirror a position, r + c·i → r − c·i (complex conjugate). Pervasive.
+(define g:flip
+  (case-lambda [(z) ((pervade1 (λ (v) (make-rectangular (real-part v) (- (imag-part v))))) z)]
+               [(x y) ((mono-only 'flip) x y)]))
+
 (define g:parts
   (case-lambda [(z) ((pervade1 (λ (v) (list (real-part v) (imag-part v)))) z)]
                [(r c) ((pervade2 make-rectangular) r c)]))

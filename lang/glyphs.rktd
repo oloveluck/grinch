@@ -56,6 +56,7 @@
  ("🗺️" parts)      ; the map gives row and column (v5)
  ("⛪" group)      ; the congregation gathers by family (v7)
  ("🧺" box)
+ ("🪞" flip)       ; the mirror on the mantel (v12)
  ("💡" graph)      ; a string of Christmas lights (v11)
  ("🪩" nodes)      ; every bauble (v11)
  ("🧵" next)       ; follow the wire (v11)
@@ -87,6 +88,7 @@
 
  ;; helper names: North Pole animals
  ("🐧" slotA) ("🐻‍❄️" slotB) ("🦭" slotC) ("🦊" slotD) ("🦉" slotE) ("🐿️" slotF)
+ ("🦃" slotG) ("🐑" slotH) ("🐇" slotI) ("🦔" slotJ) ("🐈" slotK) ("🐕" slotL)
 
  ;; structure
  ("🌛" open)       ; Christmas Eve moon, opening

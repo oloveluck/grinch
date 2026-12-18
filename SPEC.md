@@ -80,7 +80,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🎅 | add | dyadic: x+y. monadic: y unchanged |
 | 💚 | sub | dyadic: x-y. monadic: -y |
 | 🎄 | mul | dyadic: x×y. monadic: sign of y (-1, 0 or 1) |
-| 🥧 | div | dyadic: floor(x÷y). monadic: floor(1÷y) |
+| 🥧 | div | dyadic: floor(x÷y). monadic: floor(1÷y). For positions the quotient is exact and each part is floored, so it divides one position by another |
 | 🍗 | mod | dyadic: y modulo x (so a section `3 mod` is "mod 3"). monadic: absolute value of y |
 | 🧝 | min | dyadic: the smaller of x and y. monadic: smallest item of the list y (a single number: itself) |
 | 🏔️ | max | dyadic: the larger of x and y. monadic: largest item of the list y (a single number: itself) |
@@ -114,6 +114,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🪩 | nodes | monadic: the nodes of the graph y, sorted. Per-node results (bfs, monadic next) are aligned with this list |
 | 🧵 | next | dyadic: the sorted neighbours of node y in the graph x; if y is a list of nodes, a list of neighbour lists. monadic: the neighbour list of every node of the graph y, aligned with nodes |
 | 🐾 | bfs | dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes |
+| 🪞 | flip | monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
 | 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |
@@ -176,6 +177,12 @@ Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function,
 | 🦊 | slotD | a name for a helper defined with `is` |
 | 🦉 | slotE | a name for a helper defined with `is` |
 | 🐿️ | slotF | a name for a helper defined with `is` |
+| 🦃 | slotG | a name for a helper defined with `is` |
+| 🐑 | slotH | a name for a helper defined with `is` |
+| 🐇 | slotI | a name for a helper defined with `is` |
+| 🦔 | slotJ | a name for a helper defined with `is` |
+| 🐈 | slotK | a name for a helper defined with `is` |
+| 🐕 | slotL | a name for a helper defined with `is` |
 
 Names in the tables are for explanation only; programs contain the emoji.
 

@@ -12,7 +12,9 @@
 (define g:add (arith 'add values +))
 (define g:sub (arith 'sub - -))
 (define g:mul (arith 'mul (λ (x) (exact-round (sgn x))) *))
-(define g:div (arith 'div (λ (x) (floor (/ 1 x))) (λ (x y) (floor (/ x y)))))
+;; floor of an exact quotient; for positions (Gaussian numbers) each part is floored.
+(define (floor* q) (if (real? q) (floor q) (make-rectangular (floor (real-part q)) (floor (imag-part q)))))
+(define g:div (arith 'div (λ (x) (floor* (/ 1 x))) (λ (x y) (floor* (/ x y)))))
 (define g:mod (arith 'mod abs (λ (x y) (modulo y x))))
 
 ;; min / max: dyadic pervades, monadic reduces a list.

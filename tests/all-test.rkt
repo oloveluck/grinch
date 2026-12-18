@@ -132,6 +132,14 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "flip and position division (v12)"
+  (check-equal? (g:flip 3+4i) 3-4i)
+  (check-equal? (g:flip '(1+2i 5)) '(1-2i 5))
+  (check-equal? (g:div 1+7i 1+2i) 3+1i)              ; exact quotient of positions
+  (check-equal? (g:div 7+3i 2) 3+1i)                  ; each part floored
+  (check-equal? (g:div 7 2) 3)
+  (check-equal? (g:turn 2 (g:flip 1+2i)) (g:flip (g:turn 2 1+2i))))
+
 (test-case "graphs (v11)"
   ;; the example grid  4-9-2 / 1-6-5 / 3-8-7
   (define g (g:graph '((7 8) (6 9 8) (1 4 6) (5 7 6 2) (9 2 4) (3 1) (8 3))))
