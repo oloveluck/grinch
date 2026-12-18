@@ -3,7 +3,31 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group g:digits g:undigits g:replace)
+
+;; digits: `b digits n` = the base-b digits of the natural number n, most significant first
+;; (0 → (0)). Monadic: base 10. Applies to every item of a list.
+(define (digits-of b n)
+  (if (< n b) (list n) (append (digits-of b (quotient n b)) (list (remainder n b)))))
+(define g:digits
+  (case-lambda [(y) ((pervade1 (λ (n) (digits-of 10 n))) y)]
+               [(b y) ((pervade1 (λ (n) (digits-of b n))) y)]))
+;; undigits: `b undigits ds` = the number whose base-b digits are ds (() → 0). Monadic: base 10.
+(define (undigits-of b ds) (for/fold ([n 0]) ([d ds]) (+ (* n b) d)))
+(define g:undigits (case-lambda [(ds) (undigits-of 10 ds)] [(b ds) (undigits-of b ds)]))
+;; replace: `(old new) replace y` = y with every occurrence of old replaced by new, left to
+;; right without overlaps. old and new are items, or lists meaning runs of items (a sublist).
+(define (as-run v) (if (list? v) v (list v)))
+(define (replace-runs old new ys)
+  (define k (length old))
+  (let loop ([ys ys])
+    (cond [(null? ys) '()]
+          [(and (positive? k) (>= (length ys) k) (equal? (take ys k) old))
+           (append new (loop (drop ys k)))]
+          [else (cons (car ys) (loop (cdr ys)))])))
+(define g:replace
+  (case-lambda [(y) ((dyad-only 'replace) y)]
+               [(on ys) (replace-runs (as-run (car on)) (as-run (cadr on)) ys)]))
 
 ;; group: `keys group values` = the values collected by key, one list per distinct key, in the
 ;; order `unique keys` gives (so it lines up with `unique` and `count`). Monadic: y group y.

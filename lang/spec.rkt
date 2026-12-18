@@ -12,7 +12,7 @@
     (digit "Digits" "Adjacent digit glyphs (no space between) form one decimal number. A space separates two numbers.")
     (slot  "Helper names" "Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function, on any line (before or after its definition).")
     (open  "Structure" "")
-    (close #f #f) (is #f #f) (note #f #f)))
+    (close #f #f) (is #f #f) (note #f #f) (alt #f #f)))
 
 (define (glyph-of pairs)
   (define h (for/hasheq ([p pairs]) (values (cadr p) (car p))))
@@ -79,6 +79,14 @@
    "equals a number); `lt` and `gt` need two numbers, two characters or two strings.\n"
    "The sum of an empty list is 0 and its product is 1.\n\n"
    (format "Brackets: `~a` opens a group and `~a` closes it.\n\n" (show 'open) (show 'close))
+   (format "**Branches.** Inside a group, `~a` separates branches: `~a f ~a g ~a h ~a` is one function.\n"
+           (show 'alt) (show 'open) (show 'alt) (show 'alt) (show 'close))
+   "Called with one argument y it returns the list of every branch applied to y, so\n"
+   (format "`F ~a ~a g ~a h ~a` is the fork F(g y, h y). Called as `x (…) y` it applies branch number x\n"
+           (show 'spread) (show 'open) (show 'alt) (show 'close))
+   "(counting from 0) to y alone, and the other branches are not run: this is how a program\n"
+   "chooses between behaviours, for example by a number computed from the data. Each branch\n"
+   "is a full pipeline.\n\n"
    (string-append*
     (for/list ([r '(fn mod1 mod2 digit slot)])
       (define info (assq r role-titles))

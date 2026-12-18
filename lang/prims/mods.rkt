@@ -3,7 +3,7 @@
 ;; function. Every result works monadically and dyadically, so a section like
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
-(provide g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
+(provide g:fan g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
          g:over g:also g:power g:with
          g:section g:compose)
 
@@ -16,6 +16,13 @@
     [(x y) (cond [(and (list? x) (list? y)) (map2-short f x y)]
                  [(list? y) (map (λ (b) (f x b)) y)]
                  [else (map (λ (a) (f a y)) x)])]))
+
+;; fan: ( f alt g alt h ). Monadic: the list of every branch applied to y (so `F spread ( g alt h )`
+;; is a fork). Dyadic: branch number x (from 0) applied to y alone; other branches never run.
+(define (g:fan . fs)
+  (define v (list->vector fs))
+  (case-lambda [(y) (map (λ (f) (f y)) fs)]
+               [(k y) ((vector-ref v k) y)]))
 
 ;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
 ;; Stops at the first match, so it is the way to search a large candidate range.

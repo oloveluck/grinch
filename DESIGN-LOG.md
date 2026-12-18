@@ -187,3 +187,16 @@ every candidate with `keep` would do ~13× more work than needed.
 Stats: day 4 = 62 glyphs, 5.1 s (part 2). Solver: first try, 2 runs, 0 failures.
 Next candidates: char/text constants (×4), string join / document `concat` on strings, all (×1),
 dyadic fork (×1), a faster period check (5 s is the slowest day so far).
+
+## v9: branches, digits, replace (Day 5)
+
+Day 5 is a tiny interpreter: parse six kinds of button, apply them to digit strings, and collect
+the numbers reachable in 3 presses. The language had no way to choose behaviour by data.
+- New structure *`alt`* 🎋 inside a group: `( f alt g alt h )`. Monadic: the list of every
+  branch's result (so `F spread ( g alt h )` is the long-requested fork). Dyadic `k (…) y`:
+  branch k applied to y alone, the others never run. One construct gives both case
+  dispatch and forks.
+- New *`digits`* 🔢 / *`undigits`* 🧮 (any base, default 10) and *`replace`* 🔁 (items or runs).
+Stats: day 5 = 101 glyphs, 0 ms. Solver: first try, 2 runs, 0 failures.
+Next candidates: branches that also get x when chosen (asked ×1), one-item list constants
+(×2 incl. Day 3), char/text constants (×5), flat-map (×1), all (×1).

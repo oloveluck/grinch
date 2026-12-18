@@ -55,7 +55,10 @@
  ("🧭" turn)       ; turning the sleigh (v5)
  ("🗺️" parts)      ; the map gives row and column (v5)
  ("⛪" group)      ; the congregation gathers by family (v7)
- ("🧺" box)        ; a Christmas hamper holds things (v3)
+ ("🧺" box)
+ ("🔢" digits)     ; counting down to Christmas (v9)
+ ("🧮" undigits)   ; the elves' abacus (v9)
+ ("🔁" replace)    ; re-gifting (v9)        ; a Christmas hamper holds things (v3)
  ("👼" id)
  ("🧑‍🎄" left)      ; Mx Claus, on the left (v6)         ; the angel leaves it untouched
 
@@ -84,5 +87,6 @@
  ("🌛" open)       ; Christmas Eve moon, opening
  ("🌜" close)      ; and closing
  ("🏷️" is)         ; the gift tag names it
+ ("🎋" alt)        ; a branch of the tree (v9)
  ("💌" note)       ; a note: rest of the line is ignored
 )

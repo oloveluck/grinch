@@ -59,6 +59,9 @@
         '(turn "monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns")
         '(parts "monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y)")
         '(group "dyadic: the items of y collected by key: x and y have the same length, and the result has one list per distinct key of x, in the order `unique x` gives (so it lines up with `unique x` and `count x`). monadic: y group y (equal items together)")
+        '(digits "dyadic: the base-x digits of the natural number y, most significant first (0 gives the list 0). monadic: base 10. On a list, applies to each item")
+        '(undigits "dyadic: the number whose base-x digits are the list y (the empty list gives 0). monadic: base 10")
+        '(replace "dyadic: x is a pair (old new); the list y with every occurrence of old replaced by new, left to right, without overlaps. old and new are single items, or lists meaning runs of consecutive items")
         '(box "monadic: a list with y as its only item, (y). dyadic: the pair (x y)")
         '(id "monadic: y. dyadic: y (the right argument)")
         '(left "monadic: y. dyadic: x (the left argument)"))
@@ -84,6 +87,7 @@
      (entry s 'slot "a name for a helper defined with `is`"))
    ;; structure
    (list (entry 'open  'open  "start a group")
+         (entry 'alt   'alt   "inside a group, separates branches: ( f alt g alt h ). monadic: the list of every branch applied to y (so `F spread ( g alt h )` is a fork: F(g y, h y)). dyadic: branch number x, counting from 0, applied to y alone; the other branches are not run")
          (entry 'close 'close "end a group")
          (entry 'is    'is    "slot is …: define a helper on its own line")
          (entry 'note  'note  "comment: ignore the rest of the line"))))

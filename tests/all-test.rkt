@@ -132,6 +132,22 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "branches, digits, replace (v9)"
+  (define f (g:fan (λ (y) (g:add y 1)) (λ (y) (g:mul y 10)) (λ (y) (error "never run"))))
+  (check-equal? ((g:fan (λ (y) (g:add y 1)) (λ (y) (g:mul y 10))) 4) '(5 40))  ; monadic: every branch
+  (check-equal? (f 1 4) 40)                                            ; dyadic: branch x only
+  (check-equal? (f 0 4) 5)
+  (check-equal? (g:digits 2 6) '(1 1 0))
+  (check-equal? (g:digits 0) '(0))
+  (check-equal? (g:digits '(12 3)) '((1 2) (3)))
+  (check-equal? (g:undigits 8 '(1 7 3)) 123)
+  (check-equal? (g:undigits '()) 0)
+  (check-equal? (g:replace '(1 8) '(1 0 1)) '(8 0 8))
+  (check-equal? (g:replace '((1 2) (9)) '(1 2 1 2 3)) '(9 9 3))
+  (check-equal? (g:replace '((1 1) (5)) '(1 1 1)) '(5 1))               ; no overlaps
+  (check-equal? (run-spelled "add spread ( sum alt length )" '(1 2 3)) '(9))
+  (check-equal? (run-spelled "1 ( length alt sum )" '(1 2 3)) '(6)))
+
 (test-case "seek stops at the first match (v8)"
   (check-equal? ((g:seek (λ (v) (g:gt v 2))) '(1 5 3 9)) 5)
   (check-equal? ((g:seek (λ (v) (g:gt v 20))) '(1 5)) '())

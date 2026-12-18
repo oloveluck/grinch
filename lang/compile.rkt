@@ -22,6 +22,7 @@
     [(m1 n f) `(g:named ,(label n) (,(runtime-id n) ,(compile-expr f)))]
     [(m2 n f g) `(g:named ,(label n) (,(runtime-id n) ,(compile-expr f) ,(compile-expr g)))]
     [(section n f) `(g:section ,(if (list? n) `(quote ,n) n) ,(compile-expr f))]
+    [(fan bs) `(g:named ,(label 'alt) (g:fan ,@(map compile-expr bs)))]
     [(pipe (list one)) (compile-expr one)]
     [(pipe items) `(g:compose ,@(map compile-expr items))]))
 

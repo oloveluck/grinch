@@ -57,6 +57,13 @@ The sum of an empty list is 0 and its product is 1.
 
 Brackets: `🌛` opens a group and `🌜` closes it.
 
+**Branches.** Inside a group, `🎋` separates branches: `🌛 f 🎋 g 🎋 h 🌜` is one function.
+Called with one argument y it returns the list of every branch applied to y, so
+`F 🪅 🌛 g 🎋 h 🌜` is the fork F(g y, h y). Called as `x (…) y` it applies branch number x
+(counting from 0) to y alone, and the other branches are not run: this is how a program
+chooses between behaviours, for example by a number computed from the data. Each branch
+is a full pipeline.
+
 ## Functions
 
 Called with one argument y (monadic, written `f y`) or two arguments x and y (dyadic, written `x f y`). Each entry gives the meanings that exist; using a missing one is an error.
@@ -100,6 +107,9 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🧭 | turn | monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns |
 | 🗺️ | parts | monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y) |
 | ⛪ | group | dyadic: the items of y collected by key: x and y have the same length, and the result has one list per distinct key of x, in the order `unique x` gives (so it lines up with `unique x` and `count x`). monadic: y group y (equal items together) |
+| 🔢 | digits | dyadic: the base-x digits of the natural number y, most significant first (0 gives the list 0). monadic: base 10. On a list, applies to each item |
+| 🧮 | undigits | dyadic: the number whose base-x digits are the list y (the empty list gives 0). monadic: base 10 |
+| 🔁 | replace | dyadic: x is a pair (old new); the list y with every occurrence of old replaced by new, left to right, without overlaps. old and new are single items, or lists meaning runs of consecutive items |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
 | 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |

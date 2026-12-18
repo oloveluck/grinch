@@ -12,7 +12,7 @@
 (require racket/match racket/list "registry.rkt" "lexer.rkt")
 (provide (struct-out prim) (struct-out ref) (struct-out lit) (struct-out m1)
          (struct-out m2) (struct-out section) (struct-out pipe)
-         (struct-out def) (struct-out program)
+         (struct-out def) (struct-out program) (struct-out fan)
          parse-program)
 
 (struct prim (name) #:transparent)          ; a primitive function
@@ -22,6 +22,7 @@
 (struct m2 (name f g) #:transparent)        ; f mod2 g
 (struct section (n f) #:transparent)        ; n f   (n: number or list of numbers)
 (struct pipe (items) #:transparent)         ; f g h
+(struct fan (branches) #:transparent)       ; ( f alt g alt h )
 (struct def (name body) #:transparent)      ; slot is pipe
 (struct program (defs parts) #:transparent) ; defs, part pipes
 
@@ -58,7 +59,7 @@
 (define (parse-pipe ts)
   (let loop ([ts ts] [items '()])
     (case (peek-role ts)
-      [(end close)
+      [(end close alt)
        (when (null? items) (fail (and (pair? ts) (car ts)) "empty group"))
        (values (pipe (reverse items)) ts)]
       [else (define-values (it rest) (parse-item ts))
@@ -104,7 +105,11 @@
     [(fn) (values (prim (tok-name t)) (cdr ts))]
     [(slot) (values (ref (tok-name t)) (cdr ts))]
     [(open)
-     (define-values (p rest) (parse-pipe (cdr ts)))
-     (unless (eq? (peek-role rest) 'close) (fail t "group is never closed"))
-     (values p (cdr rest))]
+     ;; a group: one pipe, or several separated by `alt` (a fan of branches)
+     (let loop ([ts (cdr ts)] [branches '()])
+       (define-values (p rest) (parse-pipe ts))
+       (case (peek-role rest)
+         [(alt) (loop (cdr rest) (cons p branches))]
+         [(close) (values (if (null? branches) p (fan (reverse (cons p branches)))) (cdr rest))]
+         [else (fail t "group is never closed")]))]
     [else (fail t "expected a function, got ~a (~a)" (tok-name t) (role t))]))
