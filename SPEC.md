@@ -181,6 +181,14 @@ Adjacent digit glyphs (no space between) form one decimal number. A space separa
 | 🐄 | digit8 | the digit 8 |
 | 💃 | digit9 | the digit 9 |
 
+## Negative numbers
+
+The minus sign is written directly before a number's digits, with no space, and makes that number negative. It works inside list constants too. It is part of the number: to negate a computed value, use the function sub.
+
+| emoji | name | meaning |
+|---|---|---|
+| 🥶 | minus | written directly before digits (no space), makes the number negative: minus 1 2 is -12. It is part of the number, not a function |
+
 ## Helper names
 
 Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function, on any line (before or after its definition).

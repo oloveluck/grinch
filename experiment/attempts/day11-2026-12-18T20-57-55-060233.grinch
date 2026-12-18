@@ -1,0 +1,13 @@
+💌 part 1: fold the instructions over the accumulator, starting at 2026
+🕊️❄️🕊️🪿 🐧🎀 📜
+
+💌 step (acc, line): keep acc, or update it when the condition holds
+🐧 🏷️ 🌛 🧑‍🎄 🎋 🐻‍❄️ 🌜🪄🦭
+
+💌 update: X - acc, or X + acc if the line contains a plus (code 43)
+🐻‍❄️ 🏷️ 🌛 💚🪅 🦊 🎋 🎅🪅 🦊 🌜🪄🌛 🐦‍⬛🐔 🎟️ 📮 👼 🌜
+🦊 🏷️ 🌛 🔔 🍬 👼 🌜🥨🧑‍🎄
+
+💌 condition: 0 none, 1 greater (code 62), 2 less (code 60)
+🦭 🏷️ 🌛 🥂🤶 👼 🎋 🌠🪅 🦉 🎋 🛷🪅 🦉 🌜🪄🌛 🕊️ 🧮 🪿❄️ 🪿🕊️ 🕯️ 📮 👼 🌜
+🦉 🏷️ 🧑‍🎄🥨🌛 🥶🍐 🔔 🍬 👼 🌜

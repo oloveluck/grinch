@@ -7,6 +7,7 @@
 ;;   mod1   postfix modifier on a function: `f each`
 ;;   mod2   infix modifier between operands: `f over g`
 ;;   digit  numeral glyph; adjacent digits form one number
+;;   minus  sign glyph directly before digits: a negative number (v21)
 ;;   slot   name for a helper function defined on its own line
 ;;   open close is note   structure (grouping, definition, comment)
 (require racket/match)
@@ -102,7 +103,8 @@
    (for/list ([s '(slotA slotB slotC slotD slotE slotF slotG slotH slotI slotJ slotK slotL)])
      (entry s 'slot "a name for a helper defined with `is`"))
    ;; structure
-   (list (entry 'open  'open  "start a group")
+   (list (entry 'minus 'minus "written directly before digits (no space), makes the number negative: minus 1 2 is -12. It is part of the number, not a function")
+         (entry 'open  'open  "start a group")
          (entry 'alt   'alt   "inside a group, separates branches: ( f alt g alt h ). monadic: the list of every branch applied to y (so `F spread ( g alt h )` is a fork: F(g y, h y)). dyadic: branch number x, counting from 0, applied to y alone; the other branches are not run")
          (entry 'close 'close "end a group")
          (entry 'is    'is    "slot is …: define a helper on its own line")

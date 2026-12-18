@@ -29,7 +29,7 @@
          ['() (apply string-append (reverse acc))]
          [(cons (tok (? exact-integer? n) _ _) rest)
           (define digits (for/list ([c (number->string n)])
-                           (g (string->symbol (format "digit~a" c)))))
+                           (if (char=? c #\-) (g 'minus) (g (string->symbol (format "digit~a" c))))))
           (loop rest #t (cons (string-append (if prev-num? " " "") (apply string-append digits)) acc))]
          [(cons (tok (? string? s) _ _) rest)
           (define letters (list->string (for/list ([c s]) (integer->char (+ #x1F1E6 (- (char->integer c) 65))))))

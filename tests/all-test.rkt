@@ -138,6 +138,13 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "negative constants (v21)"
+  (check-equal? (run-spelled "-5 add length lines" "a\nb") '(-3))
+  (check-equal? (run-spelled "-1 2 -30 mul length lines" "a\nb") '((-2 4 -60)))
+  (check-equal? (spell (unspell "-407 sub id")) "-407 sub id")
+  (check-exn #rx"minus sign must be directly followed by digits"
+             (λ () (lex-emoji "🥶 🍐" (hash "🥶" 'minus "🍐" 'digit1)))))
+
 (test-case "trek (v20)"
   (define next (λ (s) (list (+ s 1) (* s 2))))
   (define (bfs-h target) (λ (s) (if (= s target) 0 1)))

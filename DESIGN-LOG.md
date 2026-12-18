@@ -353,3 +353,16 @@ largest single-robot maze distance as the bound expands at most 153k states.
 Stats: day 10 = 330 glyphs, 1.0 s (solver and reference alike).
 Next candidates: negative constants (×6), a left-only `with` (×1), lookup with default (×2),
 symbol constants (×4), named values (×7).
+
+## v21: negative constants (Day 11)
+
+Day 11 runs a tiny accumulator program with conditional add and subtract-from instructions:
+a fold over the lines, choosing each instruction's effect with `by`. Nothing new was needed
+for that, so this version takes the most requested gap (×6): negative number constants.
+- New *minus sign* 🥶, written directly before digits (`🥶🍐` is -1); it works in list
+  constants, spells as `-1`, and a sign with no digits after it is a lexer error. It is part of
+  the number, not a function (`sub` still negates values).
+- The spec now lists it in its own section.
+Stats: day 11 = 85 glyphs, 1 ms.
+Open, by count: named values / dyadic fork (×8), punctuation constants (×5), constant
+functions (×2), pattern matching on text (×2).

@@ -87,6 +87,15 @@
        ;; directly adjacent letters form one text constant
        (define-values (ls rest) (splitf-at items (λ (t) (and (tok? t) (string? (tok-name t))))))
        (loop rest (cons (tok (apply string-append (map tok-name ls)) ln col) acc))]
+      [(cons (tok name ln col) rest)                ; minus sign directly before digits (v21)
+       #:when (eq? (role-of name) 'minus)
+       (match rest
+         [(cons (tok d _ _) _)
+          #:when (eq? (role-of d) 'digit)
+          (match (loop rest '())
+            [(cons (tok (? exact-integer? n) _ _) more)
+             (loop '() (append (reverse more) (list (tok (- n) ln col)) acc))])]
+         [_ (error 'grinch "line ~a col ~a: a minus sign must be directly followed by digits" ln col)])]
       [(cons (tok name ln col) _)
        #:when (eq? (role-of name) 'digit)
        (define-values (ds rest)

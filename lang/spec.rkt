@@ -10,6 +10,7 @@
     (mod1  "1-modifiers" "Postfix: written after the function they modify, `f M`. The result is a function.")
     (mod2  "2-modifiers" "Infix: `f M g`. The right operand is one function or a number. The result is a function.")
     (digit "Digits" "Adjacent digit glyphs (no space between) form one decimal number. A space separates two numbers.")
+    (minus "Negative numbers" "The minus sign is written directly before a number's digits, with no space, and makes that number negative. It works inside list constants too. It is part of the number: to negate a computed value, use the function sub.")
     (slot  "Helper names" "Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function, on any line (before or after its definition).")
     (open  "Structure" "")
     (close #f #f) (is #f #f) (note #f #f) (alt #f #f)))
@@ -93,7 +94,7 @@
    "chooses between behaviours, for example by a number computed from the data. Each branch\n"
    "is a full pipeline.\n\n"
    (string-append*
-    (for/list ([r '(fn mod1 mod2 digit slot)])
+    (for/list ([r '(fn mod1 mod2 digit minus slot)])
       (define info (assq r role-titles))
       (define es (filter (λ (e) (eq? (entry-role e) r)) registry))
       (string-append
