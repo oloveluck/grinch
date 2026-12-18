@@ -49,3 +49,9 @@ Per day:
 ## Commands
 `mise run test | check | stats | example N | run N | build N | spell N | unspell N | glyphs | spec`
 Solver: `experiment/solve.bb N [MODEL]`, then `experiment/report.bb experiment/logs/<log>`.
+
+## Keeping old programs runnable
+- Before finishing a day: add the accepted answers to `answers/submitted.rktd`, run `mise run check`
+  (all days, examples and real inputs), commit, and tag the language version (`lang-vN`) when it
+  changed.
+- After any emoji change: `mise run reglyph <old table>` so every saved program still reads.
