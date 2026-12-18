@@ -239,3 +239,20 @@ spacing and shift, then map light 2026.
 Stats: day 6 = 191 glyphs, 7 ms. Solver: 3 runs, 0 failures; it chose Cramer's rule instead.
 Next candidates: let-bindings or named arguments (×1, programs this long pass tuples through
 nested forks), chunks (×1), negative and nested constants (×2), program parameters (×1).
+
+## v13: text constants and maps (Day 7)
+
+Day 7 resolves named locations defined by absolute coordinates, offsets from other locations
+and midpoints, in any order with redundant and dangling statements: a fixpoint over a map
+from names to positions, ending with a lookup by name.
+- **Text constants**, the most requested feature (×5): regional-indicator letters 🇦…🇿 are the
+  capitals A–Z, adjacent letters form one string. They behave like number constants.
+- **Maps**: new *`dict`* 🧾 (pairs, or keys and values) and *`at`* 🧵, which replaces `next`:
+  a graph is the map node → neighbours, so one lookup serves both. An absent key gives the
+  empty list, and arithmetic on the empty list gives the empty list, so unknowns propagate.
+  `nodes` now lists the keys of any map.
+- Spec rule kept: the text-constant example uses NOEL, not a puzzle word.
+Stats: day 7 = 104 glyphs, 25 ms. Solver: 3 runs, 1 failure (modifier binding).
+Next candidates: named arguments or a dyadic fork (asked on days 3, 6, 7: the main remaining
+pain), an empty-list constant (×1), errors that point at the parse when a modifier grabs a
+short operand.

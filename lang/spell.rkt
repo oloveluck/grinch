@@ -11,6 +11,7 @@
       (for/list ([t line])
         (match (tok-name t)
           [(? exact-integer? n) (number->string n)]
+          [(? string? s) (format "\"~a\"" s)]
           ['open "("] ['close ")"]
           [s (symbol->string s)]))
       " "))
@@ -30,6 +31,9 @@
           (define digits (for/list ([c (number->string n)])
                            (g (string->symbol (format "digit~a" c)))))
           (loop rest #t (cons (string-append (if prev-num? " " "") (apply string-append digits)) acc))]
+         [(cons (tok (? string? s) _ _) rest)
+          (define letters (list->string (for/list ([c s]) (integer->char (+ #x1F1E6 (- (char->integer c) 65))))))
+          (loop rest #t (cons (string-append (if prev-num? " " "") letters) acc))]
          [(cons (tok name _ _) rest) (loop rest #f (cons (g name) acc))])))
    "\n"))
 

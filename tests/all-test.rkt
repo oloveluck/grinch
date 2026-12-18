@@ -132,6 +132,16 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "maps and text constants (v13)"
+  (define m (g:dict '(("A" 1) ("B" 2) ("A" 3))))
+  (check-equal? (g:at m "A") 3)                           ; later pair wins
+  (check-equal? (g:at m '("B" "Z")) '(2 ()))              ; absent → empty list
+  (check-equal? (g:nodes m) '("A" "B"))
+  (check-equal? (g:at (g:dict '(1 2) '(10 20)) 2) 20)
+  (check-equal? (g:add (g:at m "Z") 5) '())                ; absence propagates
+  (check-equal? (run-spelled "\"AB\" eq words" "AB CD AB") '((1 0 1)))
+  (check-equal? (map tok-name (car (lex-emoji "🇸🇭🇴🇻🇪🇱 🇦🎄" table))) (list "SHOVEL" "A" (quote sum))))
+
 (test-case "flip and position division (v12)"
   (check-equal? (g:flip 3+4i) 3-4i)
   (check-equal? (g:flip '(1+2i 5)) '(1-2i 5))
@@ -144,12 +154,12 @@
   ;; the example grid  4-9-2 / 1-6-5 / 3-8-7
   (define g (g:graph '((7 8) (6 9 8) (1 4 6) (5 7 6 2) (9 2 4) (3 1) (8 3))))
   (check-equal? (g:nodes g) '(1 2 3 4 5 6 7 8 9))
-  (check-equal? (g:next g 6) '(1 5 8 9))
-  (check-equal? (g:next g '(3 7)) '((1 8) (5 8)))
+  (check-equal? (g:at g 6) '(1 5 8 9))
+  (check-equal? (g:at g '(3 7)) '((1 8) (5 8)))
   (check-equal? (g:bfs g 4) '(1 2 2 0 3 2 4 3 1))
   (check-equal? (g:bfs g '(4 7)) '(1 2 2 0 1 2 0 1 1))
   (check-equal? (g:bfs (g:graph '((1 2) (3 4))) 1) '(0 1 -1 -1))
-  (check-equal? (g:next (g:graph 1 '((1 2)))) '((2) ())))
+  (check-equal? (g:at (g:graph 1 '((1 2)))) '((2) ())))
 
 (test-case "by: a selector picks a branch, which sees both arguments (v10)"
   (define cap (g:by (g:fan (λ (x y) y) (λ (x y) x)) (λ (x y) (g:lt 9999 y))))

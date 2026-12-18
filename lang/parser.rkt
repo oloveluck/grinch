@@ -31,7 +31,8 @@
       (error 'grinch "line ~a col ~a: ~a" (tok-line t) (tok-col t) (apply format fmt args))
       (error 'grinch "~a" (apply format fmt args))))
 
-(define (role t) (let ([n (tok-name t)]) (if (exact-integer? n) 'number (role-of n))))
+(define (role t)
+  (let ([n (tok-name t)]) (if (or (exact-integer? n) (string? n)) 'number (role-of n))))
 (define (peek-role ts) (if (null? ts) 'end (role (car ts))))
 
 ;; parse-program : (listof (listof tok)) -> program

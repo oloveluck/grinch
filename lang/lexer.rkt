@@ -6,7 +6,8 @@
 (provide (struct-out tok) lex-emoji lex-spelled
          load-glyphs glyphs-path normalize-glyph glyph-table)
 
-;; A tok is (tok name line col): name is a registry Symbol or an exact Natural.
+;; A tok is (tok name line col): name is a registry Symbol, an exact Natural (a number
+;; constant) or a String (a text constant, written with regional-indicator letters 🇦…🇿).
 (struct tok (name line col) #:transparent)
 
 (define-runtime-path glyphs-path "glyphs.rktd")
@@ -60,11 +61,20 @@
              ;; a comment: everything after it, emoji or not, is ignored
              [(eq? (hash-ref table (normalize-glyph g) #f) 'note) (reverse acc)]
              [(andmap char-whitespace? (string->list g)) (loop rest (add1 col) (cons 'space acc))]
+             [(regional-letters g)
+              => (λ (s) (loop rest (add1 col) (cons (tok s ln col) acc)))]
              [(hash-ref table (normalize-glyph g) #f)
               => (λ (name) (loop rest (add1 col) (cons (tok name ln col) acc)))]
              [else (error 'grinch "line ~a col ~a: unknown glyph ~a (U+~a)" ln col g
                           (string-upcase (number->string (char->integer (string-ref g 0)) 16)))])])))
     (strip-notes (join-digits raw))))
+
+;; regional-letters : String -> (U String #f)   🇸🇭 → "SH" (a grapheme of regional indicators)
+(define (regional-letters g)
+  (define cs (string->list g))
+  (and (pair? cs)
+       (andmap (λ (c) (<= #x1F1E6 (char->integer c) #x1F1FF)) cs)
+       (list->string (for/list ([c cs]) (integer->char (+ 65 (- (char->integer c) #x1F1E6)))))))
 
 ;; join-digits : (listof (U tok 'space)) -> (listof tok)
 ;; Directly adjacent digit glyphs form one number; spaces separate numbers.
@@ -73,6 +83,10 @@
     (match items
       ['() (reverse acc)]
       [(cons 'space rest) (loop rest acc)]
+      [(cons (tok (? string?) ln col) _)
+       ;; directly adjacent letters form one text constant
+       (define-values (ls rest) (splitf-at items (λ (t) (and (tok? t) (string? (tok-name t))))))
+       (loop rest (cons (tok (apply string-append (map tok-name ls)) ln col) acc))]
       [(cons (tok name ln col) _)
        #:when (eq? (role-of name) 'digit)
        (define-values (ds rest)
@@ -91,6 +105,7 @@
        (define w (substring line (car pos) (cdr pos)))
        (define col (add1 (car pos)))
        (cond [(string->number w) => (λ (n) (tok n ln col))]
+             [(regexp-match #px"^\"([A-Z]+)\"$" w) => (λ (m) (tok (cadr m) ln col))]
              [(equal? w "(") (tok 'open ln col)]
              [(equal? w ")") (tok 'close ln col)]
              [(known-name? (string->symbol w)) (tok (string->symbol w) ln col)]

@@ -79,6 +79,10 @@
    "equals a number); `lt` and `gt` need two numbers, two characters or two strings.\n"
    "The sum of an empty list is 0 and its product is 1.\n\n"
    (format "Brackets: `~a` opens a group and `~a` closes it.\n\n" (show 'open) (show 'close))
+   "**Text constants.** Regional-indicator letters 🇦 … 🇿 stand for the capital letters A … Z.\n"
+   "Directly adjacent letters form one text constant: 🇳🇴🇪🇱 is the text \"NOEL\" (a string, equal to\n"
+   "the same word read from the input). A text constant is used like a number constant: before a\n"
+   "function it fixes the left argument, and constants separated by spaces form a list.\n\n"
    (format "**Branches.** Inside a group, `~a` separates branches: `~a f ~a g ~a h ~a` is one function.\n"
            (show 'alt) (show 'open) (show 'alt) (show 'alt) (show 'close))
    "Called with one argument y it returns the list of every branch applied to y, so\n"

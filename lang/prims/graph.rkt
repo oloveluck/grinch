@@ -1,8 +1,15 @@
 #lang racket/base
-;; Graph primitives. A graph is an immutable hash: node → sorted list of its neighbours.
-;; It is a single value (not a list), so `each` and pervasion treat it as an atom.
+;; Maps and graphs. A map is an immutable hash from keys to values; a graph is the map
+;; node → sorted list of its neighbours. Either is a single value (not a list), so `each` and
+;; pervasion treat it as an atom.
 (require racket/list "core.rkt")
-(provide g:graph g:nodes g:next g:bfs)
+(provide g:graph g:nodes g:at g:dict g:bfs)
+
+;; dict: monadic: a list of (key value) pairs → map (a later pair replaces an earlier one).
+;; dyadic: keys x, values y (paired up to the shorter list).
+(define g:dict
+  (case-lambda [(pairs) (for/hash ([p pairs]) (values (car p) (cadr p)))]
+               [(ks vs) (for/hash ([k ks] [v vs]) (values k v))]))
 
 ;; graph: rows (node n1 n2 …) → undirected graph: node is linked to each n_k and back.
 ;; A two-item row is one edge. Dyadic `1 graph rows`: directed (node → n_k only).
@@ -18,13 +25,14 @@
   (case-lambda [(rows) (build rows #f)]
                [(d rows) (build rows (truthy? d))]))
 
-;; nodes: the graph's nodes, sorted. Every per-node result (bfs) is aligned with this list.
+;; nodes: the keys of a map (the nodes of a graph), sorted. Per-node results (bfs) align with it.
 (define (nodes-of g) (sort (hash-keys g) value<?))
 (define (g:nodes g) (nodes-of g))
 
-;; next: `g next n` = the neighbours of n (sorted); applies to each item of a list of nodes.
-;; Monadic: the neighbour list of every node, aligned with `nodes`.
-(define g:next
+;; at: `m at k` = the value at key k in the map m (a graph: k's neighbours), or the empty
+;; list if k is not a key; applies to each item of a list of keys.
+;; Monadic: the value at every key, aligned with `nodes`.
+(define g:at
   (case-lambda [(g) (map (λ (n) (hash-ref g n '())) (nodes-of g))]
                [(g ns) ((pervade1 (λ (n) (hash-ref g n '()))) ns)]))
 
