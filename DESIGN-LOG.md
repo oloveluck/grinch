@@ -177,3 +177,13 @@ a key, and a way to map over one argument with the other fixed.
 Stats: day 4 = 48 glyphs, 36 ms. Solver: first try, 2 runs, 0 failures.
 Requests still open: text constants (×3), first-index-where (×1), all (×1), dyadic fork (×1),
 descending sort (×2), nested list constants (×1).
+
+## v8: seek (Day 4 part 2)
+
+Part 2 runs the period search on one 20,000-character string; the answer is 1561, so testing
+every candidate with `keep` would do ~13× more work than needed.
+- New 1-modifier *`seek`* 🔦: the first item of a list for which f holds (dyadic: f x y_i), or
+  the empty list. It stops at the first match. It also answers the "first index where" request.
+Stats: day 4 = 62 glyphs, 5.1 s (part 2). Solver: first try, 2 runs, 0 failures.
+Next candidates: char/text constants (×4), string join / document `concat` on strings, all (×1),
+dyadic fork (×1), a faster period check (5 s is the slowest day so far).

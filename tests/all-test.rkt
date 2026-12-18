@@ -132,6 +132,14 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "seek stops at the first match (v8)"
+  (check-equal? ((g:seek (λ (v) (g:gt v 2))) '(1 5 3 9)) 5)
+  (check-equal? ((g:seek (λ (v) (g:gt v 20))) '(1 5)) '())
+  (check-equal? ((g:seek g:lt) 4 '(1 5 3 9)) 5)                       ; dyadic: f x y_i
+  (define seen 0)
+  ((g:seek (λ (v) (set! seen (add1 seen)) (g:eq v 2))) '(1 2 3 4))
+  (check-equal? seen 2))
+
 (test-case "group and across (v7)"
   (check-equal? (g:group '(1 0 1 2) '(a b c d)) '((a c) (b) (d)))
   (check-equal? (g:group '(5 3 5)) '((5 5) (3)))

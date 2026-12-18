@@ -64,6 +64,7 @@
         '(left "monadic: y. dyadic: x (the left argument)"))
    ;; modifiers
    (list (entry 'each 'mod1 "f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item of the other")
+         (entry 'seek 'mod1 "f seek: monadic: the first item y_i of the list y for which f(y_i) is true (not 0), or the empty list if there is none. dyadic: the first y_i for which f(x, y_i) is true. It stops at the first match, so later items are never computed with")
          (entry 'across 'mod1 "f across: dyadic: the list of f(x_i, y) for every item x_i of the list x, with the whole of y each time. monadic: f applied to every item of y (like each)")
          (entry 'fold 'mod1 "f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)…")
          (entry 'scan 'mod1 "f scan: like fold but returns the list of every intermediate result (monadic includes y0; dyadic excludes x)")

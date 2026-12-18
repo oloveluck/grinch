@@ -61,7 +61,8 @@
 
  ;; 1-modifiers: wrapping presents
  ("🎁" each)       ; a present for everyone
- ("🎠" across)     ; the carousel takes each rider past the same view (v7)
+ ("🎠" across)
+ ("🔦" seek)       ; searching the dark for the first present (v8)     ; the carousel takes each rider past the same view (v7)
  ("🎀" fold)       ; tie it all into one bow
  ("📦" scan)       ; unboxing step by step
  ("🍽️" table)      ; Christmas dinner: everyone with everyone

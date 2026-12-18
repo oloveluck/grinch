@@ -3,7 +3,7 @@
 ;; function. Every result works monadically and dyadically, so a section like
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
-(provide g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
+(provide g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
          g:over g:also g:power g:with
          g:section g:compose)
 
@@ -16,6 +16,12 @@
     [(x y) (cond [(and (list? x) (list? y)) (map2-short f x y)]
                  [(list? y) (map (λ (b) (f x b)) y)]
                  [else (map (λ (a) (f a y)) x)])]))
+
+;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
+;; Stops at the first match, so it is the way to search a large candidate range.
+(define (g:seek f)
+  (define (first-where ok? ys) (or (for/first ([v ys] #:when (truthy? (ok? v))) v) '()))
+  (case-lambda [(ys) (first-where f ys)] [(x ys) (first-where (λ (v) (f x v)) ys)]))
 
 ;; across: dyadic: f(x_i, y) for every item of the list x, with y fixed. Monadic: like each.
 (define (g:across f)
