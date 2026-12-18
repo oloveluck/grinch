@@ -5,15 +5,14 @@
 
 (define-runtime-path root "..")
 
-;; run-spelled : String String -> (listof Value)   compile in-process and apply
+;; run-spelled : String String -> (listof Value)
+;; Compiles to a module file and loads it the way the CLI does (same runtime instance).
 (define (run-spelled src input)
-  (define mod (compile-program (parse-program (lex-spelled src))))
-  (define ns (make-base-namespace))
-  (parameterize ([current-namespace ns])
-    (eval mod)
-    (for/list ([p '(part1 part2)]
-               #:when (dynamic-require ''grinch-program p (λ () #f)))
-      ((dynamic-require ''grinch-program p) input))))
+  (define f (make-temporary-file "grinch-test~a.rkt"))
+  (call-with-output-file f #:exists 'truncate
+    (λ (o) (write (compile-program (parse-program (lex-spelled src))) o)))
+  (for/list ([p '(part1 part2)] #:when (dynamic-require f p (λ () #f)))
+    ((dynamic-require f p) input)))
 
 ;; ---- registry ↔ runtime ------------------------------------------------------
 (test-case "every fn and modifier has a runtime binding"
@@ -45,6 +44,16 @@
 (test-case "a number fixes the left argument of the whole following term"
   (check-equal? (parse1 "3 mod each")
                 (pipe (list (section 3 (m1 'each (prim 'mod)))))))
+
+(test-case "a 2-modifier's right operand keeps its own 1-modifiers (v4)"
+  (check-equal? (parse1 "id also drop each")
+                (pipe (list (m2 'also (prim 'id) (m1 'each (prim 'drop))))))
+  (check-equal? (parse1 "( id also drop ) each")
+                (pipe (list (m1 'each (pipe (list (m2 'also (prim 'id) (prim 'drop)))))))))
+
+(test-case "run-time errors name the construct"
+  (check-exn #rx"error in .*add ← inside .*spread: arity mismatch" (λ () (with-handlers ([exn:fail? (λ (e) (error (explain-error e)))])
+                                            (run-spelled "add spread ints" "1 2 3 4 5")))))
 
 (test-case "2-modifier takes an atom or a number on the right"
   (check-equal? (parse1 "add over ( sum lines ) mul power 3")

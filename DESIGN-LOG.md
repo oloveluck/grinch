@@ -118,3 +118,15 @@ reference: (rows × column-shifted rows), then `with` to multiply by the same th
 down, which is 3 products per size, not 4. Both failed runs, and one bug in the designer's own reference, were the
 same trap: modifiers bind left to right, so `id also drop each` is `(id also drop) each`.
 Two independent hits on the same rule are evidence to change it (v4).
+
+## v4: grammar and errors, from the Day 3 evidence
+
+- *A 2-modifier's right operand keeps its own 1-modifiers*: `f also g each` is now
+  `f also (g each)`; `(f also g) each` needs brackets. Both the designer's reference and the
+  solver had written the first form meaning the second. All earlier solutions read the same
+  under both rules (the regression suite confirms it).
+- *Run-time errors name constructs*: every primitive and modifier records its emoji and name
+  in a continuation mark; an error reads e.g. `error in 🎅 add ← inside 🪅 spread: arity
+  mismatch` instead of a Racket file position. No measurable slowdown (Day 3: 40 ms).
+- Spec now states: the sum of an empty list is 0 and its product 1, and how `eq` and `lt` treat
+  values of different kinds.

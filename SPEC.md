@@ -20,7 +20,7 @@ pipeline := item item ...           composition, applied right to left
 item     := constant? term          a constant fixes the term's LEFT argument
 constant := number number ...       one number, or several (separated by spaces) = a list
 term     := atom (M1 | M2 operand)*  modifiers apply left to right
-operand  := atom | number
+operand  := atom M1* | number       a right operand keeps its own 1-modifiers
 atom     := function | NAME | OPEN pipeline CLOSE
 ```
 
@@ -33,7 +33,9 @@ atom     := function | NAME | OPEN pipeline CLOSE
    form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). There is no other way to
    write a list, text or character constant; build those from numbers (e.g. with code).
 3. **Modifiers** bind tighter than pipelines and are applied left to right:
-   `f M1 M2` is (f M1) M2; `f A g M1` is ((f A g) M1). To modify a whole pipeline, group it.
+   `f M1 M2` is (f M1) M2. The right operand of a 2-modifier keeps its own 1-modifiers:
+   `f A g M1` is f A (g M1). To apply M1 to the whole `f A g`, group it: `(f A g) M1`.
+   To modify a whole pipeline, group it.
 4. **Monadic vs dyadic.** Every function and modifier result accepts one or two
    arguments. One argument: the monadic meaning. Two (x, y): the dyadic meaning `x f y`.
 5. **Pervasion.** Arithmetic and comparison functions reach into nested lists: list with
@@ -44,7 +46,9 @@ atom     := function | NAME | OPEN pipeline CLOSE
 
 Exact integers (unbounded), characters, strings, and lists of values (nested freely). There are
 no booleans: comparisons return 1 or 0. Truthy means anything except 0, the empty list and
-the empty string.
+the empty string. `eq`, `ne` and `match` compare values of any kind (a character never
+equals a number); `lt` and `gt` need two numbers, two characters or two strings.
+The sum of an empty list is 0 and its product is 1.
 
 Brackets: `🌛` opens a group and `🌜` closes it.
 
@@ -166,4 +170,5 @@ Read right to left, part 1 is: lines → ints of each line → zip (transpose in
 ## Running a program
 
 You are given a command that runs your program on an input file and prints each part.
-Errors give the line and column of the offending glyph.
+Errors in reading a program give the line and column of the offending glyph. Errors while
+running name the construct (emoji and name) in which they happened.

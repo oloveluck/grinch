@@ -47,7 +47,7 @@
    "item     := constant? term          a constant fixes the term's LEFT argument\n"
    "constant := number number ...       one number, or several (separated by spaces) = a list\n"
    "term     := atom (M1 | M2 operand)*  modifiers apply left to right\n"
-   "operand  := atom | number\n"
+   "operand  := atom M1* | number       a right operand keeps its own 1-modifiers\n"
    "atom     := function | NAME | OPEN pipeline CLOSE\n"
    "```\n\n"
    "1. **Pipelines.** `f g h` means f(g(h(x))): the rightmost function receives the argument(s),\n"
@@ -59,7 +59,9 @@
    "   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). There is no other way to\n"
    "   write a list, text or character constant; build those from numbers (e.g. with code).\n"
    "3. **Modifiers** bind tighter than pipelines and are applied left to right:\n"
-   "   `f M1 M2` is (f M1) M2; `f A g M1` is ((f A g) M1). To modify a whole pipeline, group it.\n"
+   "   `f M1 M2` is (f M1) M2. The right operand of a 2-modifier keeps its own 1-modifiers:\n"
+   "   `f A g M1` is f A (g M1). To apply M1 to the whole `f A g`, group it: `(f A g) M1`.\n"
+   "   To modify a whole pipeline, group it.\n"
    "4. **Monadic vs dyadic.** Every function and modifier result accepts one or two\n"
    "   arguments. One argument: the monadic meaning. Two (x, y): the dyadic meaning `x f y`.\n"
    "5. **Pervasion.** Arithmetic and comparison functions reach into nested lists: list with\n"
@@ -68,7 +70,9 @@
    "## Values\n\n"
    "Exact integers (unbounded), characters, strings, and lists of values (nested freely). There are\n"
    "no booleans: comparisons return 1 or 0. Truthy means anything except 0, the empty list and\n"
-   "the empty string.\n\n"
+   "the empty string. `eq`, `ne` and `match` compare values of any kind (a character never\n"
+   "equals a number); `lt` and `gt` need two numbers, two characters or two strings.\n"
+   "The sum of an empty list is 0 and its product is 1.\n\n"
    (format "Brackets: `~a` opens a group and `~a` closes it.\n\n" (show 'open) (show 'close))
    (string-append*
     (for/list ([r '(fn mod1 mod2 digit slot)])
@@ -93,4 +97,5 @@
    "→ absolute value (monadic mod) → sum.\n\n"
    "## Running a program\n\n"
    "You are given a command that runs your program on an input file and prints each part.\n"
-   "Errors give the line and column of the offending glyph.\n"))
+   "Errors in reading a program give the line and column of the offending glyph. Errors while\n"
+   "running name the construct (emoji and name) in which they happened.\n"))

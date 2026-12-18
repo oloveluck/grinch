@@ -39,7 +39,9 @@
 (define (run-parts parts input-path)
   (define input (file->string input-path))
   (for/list ([p parts])
-    (define-values (rs cpu real gc) (time-apply p (list input)))
+    (define-values (rs cpu real gc)
+      (with-handlers ([exn:fail? (λ (e) (raise-user-error 'grinch "~a" (explain-error e)))])
+        (time-apply p (list input))))
     (cons (car rs) real)))
 
 ;; answers : -> (listof (list Stem Answer ...))

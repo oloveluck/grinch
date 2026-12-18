@@ -6,8 +6,8 @@
 ;;   pipe    := item+                     composed right to left: f g h = f∘g∘h
 ;;   item    := number* term              numbers before a term fix its left argument;
 ;;                                        two or more numbers form a list literal
-;;   term    := atom (mod1 | mod2 operand)*
-;;   operand := atom | number
+;;   term    := atom (mod1 | mod2 operand)*   applied left to right
+;;   operand := atom mod1* | number           a right operand keeps its own 1-modifiers (v4)
 ;;   atom    := fn | slot | open pipe close
 (require racket/match racket/list "registry.rkt" "lexer.rkt")
 (provide (struct-out prim) (struct-out ref) (struct-out lit) (struct-out m1)
@@ -85,9 +85,17 @@
        (define-values (g rest2)
          (if (eq? (peek-role (cdr ts)) 'number)
              (values (lit (tok-name (cadr ts))) (cddr ts))
-             (parse-atom (cdr ts) m)))
+             (parse-operand (cdr ts) m)))
        (loop (m2 (tok-name m) t g) rest2)]
       [else (values t ts)])))
+
+;; parse-operand : the right operand of a 2-modifier: an atom with its own 1-modifiers
+(define (parse-operand ts after)
+  (define-values (a rest) (parse-atom ts after))
+  (let loop ([t a] [ts rest])
+    (if (eq? (peek-role ts) 'mod1)
+        (loop (m1 (tok-name (car ts)) t) (cdr ts))
+        (values t ts))))
 
 (define (parse-atom ts [after #f])
   (when (null? ts) (fail after "missing operand at end of line"))

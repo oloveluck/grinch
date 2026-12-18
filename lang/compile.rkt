@@ -8,13 +8,19 @@
 (define-runtime-path runtime-path "runtime.rkt")
 
 ;; compile-expr : AST -> S-expr
+;; Every primitive and modifier result is wrapped in g:named, which records the
+;; construct in a continuation mark, so a run-time error can say where it happened.
+(define (label n)
+  (define g (for/first ([p (load-glyphs)] #:when (eq? (cadr p) n)) (car p)))
+  (format "~a ~a" (or g "") n))
+
 (define (compile-expr e)
   (match e
-    [(prim n) (runtime-id n)]
+    [(prim n) `(g:named ,(label n) ,(runtime-id n))]
     [(ref n) n]
     [(lit n) n]
-    [(m1 n f) `(,(runtime-id n) ,(compile-expr f))]
-    [(m2 n f g) `(,(runtime-id n) ,(compile-expr f) ,(compile-expr g))]
+    [(m1 n f) `(g:named ,(label n) (,(runtime-id n) ,(compile-expr f)))]
+    [(m2 n f g) `(g:named ,(label n) (,(runtime-id n) ,(compile-expr f) ,(compile-expr g)))]
     [(section n f) `(g:section ,(if (list? n) `(quote ,n) n) ,(compile-expr f))]
     [(pipe (list one)) (compile-expr one)]
     [(pipe items) `(g:compose ,@(map compile-expr items))]))
