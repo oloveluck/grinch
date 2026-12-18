@@ -138,6 +138,23 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "trek (v20)"
+  (define next (λ (s) (list (+ s 1) (* s 2))))
+  (define (bfs-h target) (λ (s) (if (= s target) 0 1)))
+  (check-equal? ((g:trek next (bfs-h 10)) 1) 4)                 ; 1 2 4 5 10
+  (check-equal? ((g:trek next (bfs-h 1)) 1) 0)
+  (check-equal? ((g:trek (λ (s) '()) (bfs-h 5)) 1) -1)         ; unreachable
+  ;; a bounded line 0..20 with steps ±1 and ×3: A* with an admissible bound agrees with BFS
+  (define (nx s) (filter (λ (v) (<= 0 v 20)) (list (- s 1) (+ s 1) (* s 3))))
+  (for ([t (in-range 0 21)])
+    (check-equal? ((g:trek nx (λ (s) (if (> s t) (- s t) (if (= s t) 0 1)))) 1)
+                  ((g:trek nx (bfs-h t)) 1)))
+  (check-equal? ((g:trek (λ (x s) (list (+ s x))) (λ (x s) (if (>= s 12) 0 1))) 4 0) 3)
+  ;; an admissible but inconsistent bound: C (3) is first reached the long way (0 2 4 3) and
+  ;; must be improved when A (1) is expanded later; the goal 7 is 5 steps away (0 1 3 5 6 7)
+  (define edges (hash 0 '(1 2) 1 '(3) 2 '(4) 4 '(3) 3 '(5) 5 '(6) 6 '(7) 7 '()))
+  (check-equal? ((g:trek (λ (s) (hash-ref edges s)) (λ (s) (case s [(7) 0] [(1) 4] [else 1]))) 0) 5))
+
 (test-case "lattice and assign (v19)"
   (define l (g:lattice '((1 1 0) (0 1 1))))
   (check-equal? (g:nodes l) (list 0 0+i 1+i 1+2i))
@@ -146,6 +163,7 @@
   (check-equal? (g:assign '((4 1 3) (2 0 5) (3 2 2))) 5)
   (check-equal? (g:assign '((1 9) (9 1) (5 5))) 2)            ; more rows than columns
   (check-equal? (g:assign '((7 3 9 1))) 1)
+  (check-exn #rx"at: the left argument must be a map" (λ () (g:at (list 1 2) 1)))
   (check-equal? (g:assign '((10 19 8 15) (10 18 7 17) (13 16 9 14) (12 19 8 18))) 49)
   (define (brute m)                                   ; every injection of rows into columns
     (let go ([rows m] [free (range (length (car m)))])

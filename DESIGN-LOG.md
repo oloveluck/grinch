@@ -337,3 +337,19 @@ robots are interchangeable, it is shortest paths plus a minimum-cost matching.
 Stats: day 10 = 64 glyphs, 7 ms (solver); reference 19 ms.
 Next candidates: negative constants (×6), symbol/punctuation constants (×4), bfs as a map /
 a distance matrix (×1), named values (×6).
+
+## v20: trek (Day 10 part 2)
+
+Part 2 broadcasts each move to every robot. Robots sit in separate mazes, so the task is the
+shortest move sequence that leaves every automaton in its goal at once: a search over joint
+states, up to 17¹² for the 12-robot region. Plain BFS ran out of memory; A* with the
+largest single-robot maze distance as the bound expands at most 153k states.
+- New 2-modifier *`trek`* 🦶: `n trek h`, the fewest steps from a state to one with h = 0,
+  for any state values and any admissible bound (A*; with a 0/1 bound it is BFS). States
+  that improve after expansion are re-opened, which a test with an inconsistent bound
+  caught missing in the first version. Implicit-graph search is AoC's most common shape.
+- `at` now says when its left argument is not a map, instead of leaking a Racket error.
+- glyphs.rktd: comments that earlier inserts had piled onto one line are back on their own.
+Stats: day 10 = 330 glyphs, 1.0 s (solver and reference alike).
+Next candidates: negative constants (×6), a left-only `with` (×1), lookup with default (×2),
+symbol constants (×4), named values (×7).

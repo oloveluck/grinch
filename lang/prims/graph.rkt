@@ -32,9 +32,13 @@
 ;; at: `m at k` = the value at key k in the map m (a graph: k's neighbours), or the empty
 ;; list if k is not a key; applies to each item of a list of keys.
 ;; Monadic: the value at every key, aligned with `nodes`.
+(define (need-map who g)                       ; a readable error instead of hash-ref's (v20)
+  (unless (hash? g)
+    (error 'grinch "~a: the left argument must be a map (from dict, graph, lattice or comps), got ~a"
+           who (if (list? g) "a list" g))))
 (define g:at
-  (case-lambda [(g) (map (λ (n) (hash-ref g n '())) (nodes-of g))]
-               [(g ns) ((pervade1 (λ (n) (hash-ref g n '()))) ns)]))
+  (case-lambda [(g) (need-map 'at g) (map (λ (n) (hash-ref g n '())) (nodes-of g))]
+               [(g ns) (need-map 'at g) ((pervade1 (λ (n) (hash-ref g n '()))) ns)]))
 
 ;; bfs: `g bfs s` = breadth-first distance from s (or from the nearest of a list of sources)
 ;; to every node, aligned with `nodes g`; -1 where unreachable.
