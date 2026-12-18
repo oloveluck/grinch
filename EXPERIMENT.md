@@ -1,9 +1,9 @@
 # Experiment: can an LLM use a language it was never trained on, from the rules alone?
 
-This is the lab notebook. The question: hand a model a language that exists nowhere on the
-internet, made entirely of Christmas emoji, plus a few pages of rules. Can it solve Advent of Code
-in it? Spoiler: yes, 23 times out of 23. The harder question, whether that was a *good* idea, is
-answered with appropriate humility at the end ("Analysis").
+The question: give a model a language that exists nowhere in its training data, made only of
+Christmas emoji, and a few pages of rules. Can it solve Advent of Code in it? It solved 23 of 23
+attempts. Whether that was a good idea is a separate question, answered less conclusively at the
+end ("Analysis").
 
 **Hypothesis.** A model does not need to have been trained on a language to program in it;
 seeing the language's rules is enough. Language-oriented programming then becomes a practical
@@ -89,8 +89,6 @@ smaller models can do it too.
 | 12 | 1 | 1 | claude-opus-5-5 | v23 | ✅ example 19472200 (and 40 with no expansions); real 1085297495212580 (matches reference and an independent hierarchical checker that agrees with brute-force BFS at every depth it can reach: example 0–4, real 0–2, up to a 6859×6859 map) | 8 (3) | 19 | 0.97 | 255 | A map expanded recursively eight times (19¹⁰ cells across): summarise each room as shortest distances between its middle doors and build each level from the one below with weighted shortest paths. Used the new `cheapest` (Dijkstra) and found the same method as the reference independently; its program is 10× faster (0.29 s against 3.4 s). It also checked the middle-door assumption itself. Failures: an off-by-one from `paragraphs` keeping a newline after two blank lines (fixed in v23), then a misplaced bracket around a 1-modifier. Wished: a two-argument fork with many branches, named values, split into chunks, character constants, all-pairs distances, a pass-through debug print |
 
 ## Analysis: was this a good idea?
-
-(Or: what the robot in the README would say if you could get it to stop grinning.)
 
 Written at the end of the run (all 12 days, language v23). The numbers come from the table above.
 

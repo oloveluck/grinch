@@ -2,12 +2,10 @@
 
 How the grinch language changed, puzzle by puzzle, and why. Newest last.
 
-Think of it as a baby book. grinch was born on the morning of 18 December 2026 as 64 constructs
-and a vague plan, and grew up over twelve puzzles into 113. Along the way it learned to count to
-negative numbers (v21), to walk a maze with a friend (v19), to do algebra (v14) and to find the
-cheapest way across a building 19¹⁰ cells wide (v23). Each entry says what the puzzle demanded,
-what changed, and why. Some entries are the language fixing a mistake its users kept tripping
-over; those are the most honest ones.
+grinch started on 18 December 2026 with 64 constructs and ended twelve puzzles later with 113.
+It could not write a negative number until v21. Each entry says what the puzzle needed, what
+changed, and why. Several entries fix mistakes the solvers kept making, which were usually the
+language's fault.
 
 ## v0: the starting core (2026-12-18, before Day 1)
 

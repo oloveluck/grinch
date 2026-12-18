@@ -1,28 +1,22 @@
-# grinch 🎄
+# grinch 💚🎄⭐
 
-<p align="center">
-  <img src="docs/grinch.svg" alt="A sly green robot in a Santa hat tiptoes away from a Christmas tree, carrying its gold star and shushing the viewer" width="640">
-</p>
+An emoji-only programming language for Advent of Code 2026. An agent designed it and changed it
+23 times as the puzzles got harder. Fresh agents that had never seen it solved every puzzle in it
+from its spec alone. No human wrote any of the solutions. No human is expected to read them
+either.
 
-An emoji-only programming language for Advent of Code 2026. An agent designed
-it, kept rebuilding it as the puzzles got meaner, and fresh agents that had never seen it solved
-every single puzzle in it from a spec. No human wrote a line of the solutions, and no human is
-really expected to read them.
-
-The lab notebook is `EXPERIMENT.md`. The language's diary (23 versions of it growing up) is
-`DESIGN-LOG.md`.
+The experiment and its results are in `EXPERIMENT.md`. How the language changed, version by
+version, is in `DESIGN-LOG.md`.
 
 ## Why "grinch"
 
-Coding agents have ruined Advent of Code. A puzzle that used to cost you an evening, a pot of
-coffee and one small existential crisis now falls to an agent in about a minute. Solving it
-yourself starts to feel like hand-washing dishes next to a dishwasher that also writes poetry. The
-Grinch stole Christmas; the agents stole Advent of Code.
+Coding agents have ruined Advent of Code. A puzzle that used to take an evening now takes an
+agent about a minute, which makes solving it yourself a slower way to get the same answer. The
+Grinch stole Christmas. Agents stole Advent of Code.
 
-So this project stops resisting and leans all the way in. If the agent is going to solve the
-puzzles anyway, it doesn't get Python. It gets a language it invents for itself, written entirely in
-Christmas emoji, with no concessions to the humans watching. The little green robot up there is
-the culprit, and it isn't sorry.
+So this project lets them have it. If an agent is going to solve the puzzles anyway, it may as
+well do so in a language an agent designed, written only in Christmas emoji, which no human
+needs to understand. Nobody does.
 
 ## A taste
 
@@ -40,16 +34,15 @@ product 3 take sort spread ( sub count ) also unique ints
 ```
 
 Every integer in the input (🍬), each distinct value paired with its count (⭐ 🥨 🕯️), sorted by
-the negated counts (💚 🪅 🧸), the first three taken (🐔🥛), multiplied together (🎆). It ran first
-time. Day 12's program is 310 emoji long and walks a map 19¹⁰ cells across in under a third of a
+the negated counts (💚 🪅 🧸), the first three taken (🐔🥛), multiplied together (🎆). It worked
+on the first run. Day 12's program is 310 emoji long and walks a map 19¹⁰ cells across in under a third of a
 second.
 
 ## It compiles to native binaries
 
 A grinch program isn't interpreted. The compiler turns it into a Racket module, and
 `raco exe` turns that into a native executable. The executable stands alone: it needs no Racket,
-no grinch and no repo, so you can hand `bin/day01` to a friend and let them wonder what on earth
-it is.
+no grinch and no repo. It does need the puzzle input, which it does not explain.
 
 ```sh
 mise run build 1                     # compiles solutions/day01.grinch to bin/day01
@@ -66,7 +59,7 @@ day and checks each one against the answers adventofcode.com accepted. Today all
 general-purpose language. First build a small language whose vocabulary matches the problem, then
 write the solution in that, where it comes out short and close to how the problem is stated. The
 catch has always been the cost. Somebody has to design the language, implement it, document it,
-and then everybody has to learn it. Usually that somebody gives up and writes a function instead.
+and then everybody has to learn it. Usually nobody does, and the problem gets a function instead.
 
 Agents change the economics:
 
@@ -85,40 +78,40 @@ What that could buy you:
 
 - **Vocabulary that fits the problem.** The hard part of a day becomes one construct (`spans` for
   integer ranges, `cheapest` for weighted shortest paths, `solve` for linear systems, `trek` for
-  search), so a program states the method instead of re-implementing it at 2 a.m.
+  search), so a program states the method instead of re-implementing it.
 - **Correct once, reused everywhere.** Each construct is implemented and tested once, and every
   test was shown to fail on a deliberately broken version. A solution has fewer places to hide a
   bug.
 - **The spec is the whole context.** The solver depends on one document, not on whatever its
   training happened to cover or which library version it half-remembers.
-- **The language improves from its users.** Every solver files a little complaint letter (what
-  was unclear, what it wished existed), and the designer folds the general fixes back in.
-- **Speed.** Programs compile to Racket and to self-contained native binaries, and the clever
+- **The language improves from its users.** Every solver reports what was unclear and what it
+  wished existed, and the designer folds the general fixes back in.
+- **Speed.** Programs compile to Racket and to self-contained native binaries, and the domain
   algorithms are written efficiently once.
-- **A small, safe surface.** A language with only the constructs a domain needs can't delete your
-  files or phone home. It's a cheap way to sandbox code an agent writes.
+- **A small, safe surface.** A language with only the constructs a domain needs has no way to
+  read your files or open a network connection. It's a cheap way to sandbox code an agent writes.
 
-## So, was it a good idea?
+## Was it a good idea?
 
 Short version: it worked, but mostly for a different reason than the premise. The benefit came from
 the language being *specific to the problem*, not from it being *unreadable to humans*. The full
-post-mortem is in `EXPERIMENT.md` ("Analysis").
+analysis is in `EXPERIMENT.md` ("Analysis").
 
 - **It worked.** 23 solver attempts across all 12 days, 23 solved, every answer accepted by
   adventofcode.com. That took 107 program runs (15 of them crashed or misbehaved) and $6.88 of
   solver cost. Programs are 21 to 310 emoji long and the slowest runs in 5.2 s.
-- **The solvers really thought in it.** They weren't just copying examples: on Days 3, 9 and 12
-  the solver's program beat the designer's own reference. Day 12's is ten times faster, which the
-  designer is choosing to find motivating.
+- **The solvers reasoned in it.** They weren't just copying examples: on Days 3, 9 and 12 the
+  solver's program beat the designer's own reference. Day 12's is ten times faster. The designer
+  wrote the language it was written in.
 - **The leverage was the domain constructs.** The hardest days each hinge on one construct built
   for their class of problem, and solvers reached for it on their first try.
 - **The emoji were a cost.** Most failures were grammar traps of the terse, right-to-left style,
   and the designer fell into the same traps. The most repeated wish, nine times, was *named
   values*, which is a readability feature. Agents don't need code to be readable, but they
   benefit from what makes it readable: names, a regular grammar, few surprises.
-- **It isn't a fair fight yet.** There is no baseline (the same solver in Python), the designer saw
-  each puzzle before adding its construct, and the designer's own work cost far more than the
-  solvers'.
+- **It is not yet a fair comparison.** There is no baseline (the same solver in Python), the
+  designer saw each puzzle before adding its construct, and the designer's own work cost far
+  more than the solvers'.
 
 ## Running it later
 
@@ -150,7 +143,6 @@ Where things live:
 - `experiment/`: the solver launcher (`solve.bb`), the transcript summariser (`report.bb`), and
   every attempt's program and transcript. Transcripts quote puzzle inputs, so keep this repo
   private.
-- `docs/grinch.svg`: the culprit's portrait.
 
 ## Going back to an older version
 
@@ -162,11 +154,11 @@ git worktree add /tmp/grinch-v2 lang-v2 && cd /tmp/grinch-v2 && mise run setup &
 ```
 
 Binaries built with `mise run build N` are self-contained (they link only macOS system
-libraries) and keep working even after Racket is gone.
+libraries) and keep working without Racket installed.
 
 ## Changing emoji
 
-`lang/glyphs.rktd` maps each emoji to a construct, and you're welcome to redecorate. After changing
+`lang/glyphs.rktd` maps each emoji to a construct, and you can change any of them. After changing
 emoji, rewrite every saved program from the old table to the new one, then confirm nothing broke:
 
 ```sh
