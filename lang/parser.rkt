@@ -91,13 +91,17 @@
        (loop (m2 (tok-name m) t g) rest2)]
       [else (values t ts)])))
 
-;; parse-operand : the right operand of a 2-modifier: an atom with its own 1-modifiers
+;; parse-operand : the right operand of a 2-modifier: an atom with its own 1-modifiers.
+;; A bracketed operand is already complete: 1-modifiers after it apply to the whole term (v14).
 (define (parse-operand ts after)
+  (define bracketed? (and (pair? ts) (eq? (role (car ts)) 'open)))
   (define-values (a rest) (parse-atom ts after))
-  (let loop ([t a] [ts rest])
-    (if (eq? (peek-role ts) 'mod1)
-        (loop (m1 (tok-name (car ts)) t) (cdr ts))
-        (values t ts))))
+  (if bracketed?
+      (values a rest)
+      (let loop ([t a] [ts rest])
+        (if (eq? (peek-role ts) 'mod1)
+            (loop (m1 (tok-name (car ts)) t) (cdr ts))
+            (values t ts)))))
 
 (define (parse-atom ts [after #f])
   (when (null? ts) (fail after "missing operand at end of line"))

@@ -256,3 +256,20 @@ Stats: day 7 = 104 glyphs, 25 ms. Solver: 3 runs, 1 failure (modifier binding).
 Next candidates: named arguments or a dyadic fork (asked on days 3, 6, 7: the main remaining
 pain), an empty-list constant (×1), errors that point at the parse when a modifier grabs a
 short operand.
+
+## v14: solve, and bracketed operands (Day 7 part 2)
+
+Part 2 asks for a location that no statement defines; it only appears in a midpoint whose
+other end is unknown, so neither forward nor backward propagation finds it. It is determined
+only by the system as a whole (two midpoints share an end, which cancels).
+- New *`solve`* 🧩: exact Gaussian elimination. Equations are lists (vars coefs const);
+  constants may be positions, so one call solves both coordinates; the result is a map of
+  the determined variables (free ones are absent), and contradictions are an error. Linear
+  systems recur in AoC (button/claw machines, hailstone fits), so this is a class-level tool.
+- Grammar: a bracketed right operand of a 2-modifier is complete; 1-modifiers after it apply
+  to the whole term (`F by (p) each` = `(F by (p)) each`). I fell into the old reading twice
+  (days 5 and 7). Unbracketed operands keep the v4 rule. Every saved program still checks.
+- Spec: text constants were still described as impossible in rule 2; fixed.
+Stats: day 7 = 197 glyphs, 35 ms. Solver: first try, 4 runs, 0 failures.
+Next candidates: negative literals (×2), named arguments / local bindings (days 3, 6, 7),
+pattern-based parsing (×1), a constant-function form (×1).

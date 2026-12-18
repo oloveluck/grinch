@@ -54,6 +54,12 @@
   (check-equal? (parse1 "( id also drop ) each")
                 (pipe (list (m1 'each (pipe (list (m2 'also (prim 'id) (prim 'drop)))))))))
 
+(test-case "a bracketed right operand is complete: later 1-modifiers apply to the whole term (v14)"
+  (check-equal? (parse1 "id also ( drop ) each")
+                (pipe (list (m1 'each (m2 'also (prim 'id) (pipe (list (prim 'drop))))))))
+  (check-equal? (parse1 "id also drop each")                  ; unbracketed: unchanged (v4)
+                (pipe (list (m2 'also (prim 'id) (m1 'each (prim 'drop)))))))
+
 (test-case "run-time errors name the construct"
   (check-exn #rx"error in .*add ← inside .*spread: arity mismatch" (λ () (with-handlers ([exn:fail? (λ (e) (error (explain-error e)))])
                                             (run-spelled "add spread ints" "1 2 3 4 5")))))
@@ -131,6 +137,18 @@
   (check-equal? ((g:with g:concat g:reverse) '(1 2)) '(1 2 2 1))   ; monadic hook: y f (g y)
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
+
+(test-case "solve: linear equations (v14)"
+  ;; x + y = 10, x - y = 2  →  x 6, y 4
+  (define m (g:solve (list (list (list "x" "y") (list 1 1) 10) (list (list "x" "y") (list 1 -1) 2))))
+  (check-equal? (g:at m "x") 6)
+  (check-equal? (g:at m "y") 4)
+  ;; 2z - a - b = 0 twice with different a: unknown b cancels, a = c
+  (define m2 (g:solve (list (list (list "z" "a" "b") (list 2 -1 -1) 0) (list (list "z" "c" "b") (list 2 -1 -1) 0) (list (list "c") (list 1) 7+3i))))
+  (check-equal? (g:at m2 "a") 7+3i)
+  (check-equal? (g:at m2 "b") '())                           ; free: not in the map
+  (check-equal? (g:at (g:solve (list (list (list "p" "p") (list 1 1) 8))) "p") 4)   ; repeated variable summed
+  (check-exn #rx"contradict" (λ () (g:solve (list (list (list "x") (list 1) 1) (list (list "x") (list 1) 2))))))
 
 (test-case "maps and text constants (v13)"
   (define m (g:dict '(("A" 1) ("B" 2) ("A" 3))))

@@ -68,6 +68,7 @@
         '(dict "monadic: a list of (key value) pairs → a map; a later pair replaces an earlier one with the same key. dyadic: the map from keys x to values y. A map is one value, not a list; keys may be any values (numbers, text, positions, lists)")
         '(bfs "dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes")
         '(flip "monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item")
+        '(solve "monadic: y is a list of linear equations, each a list (vars coefs const) meaning coef_1·var_1 + coef_2·var_2 + … = const (a variable may appear more than once). Solves them exactly and returns a map from every variable the equations determine to its value; variables they leave free are not in the map. Constants may be numbers or positions, so one call solves both coordinates. Contradictory equations are an error")
         '(box "monadic: a list with y as its only item, (y). dyadic: the pair (x y)")
         '(id "monadic: y. dyadic: y (the right argument)")
         '(left "monadic: y. dyadic: x (the left argument)"))

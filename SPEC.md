@@ -18,9 +18,9 @@ emoji listed below; spaces and line breaks are layout. Any other character is an
 line     := NAME IS pipeline | pipeline
 pipeline := item item ...           composition, applied right to left
 item     := constant? term          a constant fixes the term's LEFT argument
-constant := number number ...       one number, or several (separated by spaces) = a list
+constant := value value ...         one number or text, or several (separated by spaces) = a list
 term     := atom (M1 | M2 operand)*  modifiers apply left to right
-operand  := atom M1* | number       a right operand keeps its own 1-modifiers
+operand  := atom M1* | OPEN … CLOSE | number   an unbracketed operand keeps its own 1-modifiers
 atom     := function | NAME | OPEN pipeline CLOSE
 ```
 
@@ -30,11 +30,12 @@ atom     := function | NAME | OPEN pipeline CLOSE
 2. **Sections.** A constant before a term fixes the term's left argument: `3 f` means
    y ↦ (3 f y). It applies to the whole term including its modifiers: `0 f fold` is
    y ↦ (0 (f fold) y), a fold with initial value 0. Several numbers separated by spaces
-   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). There is no other way to
-   write a list, text or character constant; build those from numbers (e.g. with code).
+   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). Text constants (below) work
+   the same way. A one-item list is `box` of a constant; other characters come from `code`.
 3. **Modifiers** bind tighter than pipelines and are applied left to right:
    `f M1 M2` is (f M1) M2. The right operand of a 2-modifier keeps its own 1-modifiers:
-   `f A g M1` is f A (g M1). To apply M1 to the whole `f A g`, group it: `(f A g) M1`.
+   `f A g M1` is f A (g M1). But a bracketed right operand is complete: `f A (g) M1` is
+   (f A (g)) M1. To apply M1 to the whole `f A g`, either form works: `(f A g) M1`.
    To modify a whole pipeline, group it.
 4. **Monadic vs dyadic.** Every function and modifier result accepts one or two
    arguments. One argument: the monadic meaning. Two (x, y): the dyadic meaning `x f y`.
@@ -121,6 +122,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🧾 | dict | monadic: a list of (key value) pairs → a map; a later pair replaces an earlier one with the same key. dyadic: the map from keys x to values y. A map is one value, not a list; keys may be any values (numbers, text, positions, lists) |
 | 🐾 | bfs | dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes |
 | 🪞 | flip | monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item |
+| 🧩 | solve | monadic: y is a list of linear equations, each a list (vars coefs const) meaning coef_1·var_1 + coef_2·var_2 + … = const (a variable may appear more than once). Solves them exactly and returns a map from every variable the equations determine to its value; variables they leave free are not in the map. Constants may be numbers or positions, so one call solves both coordinates. Contradictory equations are an error |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
 | 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |
