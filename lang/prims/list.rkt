@@ -62,7 +62,7 @@
 
 (define g:sum (mono 'sum (λ (xs) (if (list? xs) (apply + xs) xs))))
 (define g:product (mono 'product (λ (xs) (if (list? xs) (apply * xs) xs))))
-(define g:length (mono 'length length))
+(define g:length (mono 'length (λ (v) (if (string? v) (string-length v) (length v)))))   ; text too (v16)
 (define g:reverse (mono 'reverse reverse))
 (define g:id (case-lambda [(x) x] [(x y) y]))
 (define g:left (case-lambda [(y) y] [(x y) x]))
@@ -92,8 +92,12 @@
 (define (pick1 xs i) (list-ref xs (if (negative? i) (+ (length xs) i) i)))
 (define g:pick
   (case-lambda
-    [(xs) (car xs)]
-    [(i xs) ((pervade1 (λ (j) (pick1 xs j))) i)]))
+    [(xs) (if (string? xs) (string-ref xs 0) (car xs))]
+    [(i xs)
+     (if (string? xs)                         ; text: picking characters gives text (v16)
+         (let ([r (g:pick i (string->list xs))])
+           (if (and (list? r) (andmap char? r)) (list->string r) r))
+         ((pervade1 (λ (j) (pick1 xs j))) i))]))
 
 ;; take / drop: n items from the front (negative n: from the back). Counts larger than
 ;; the list are clamped: taking too many gives the whole list, dropping too many gives ().

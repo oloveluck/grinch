@@ -97,12 +97,12 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🥂 | match | dyadic: 1 if x and y are entirely equal values else 0 (not item by item) |
 | 🛍️ | sum | monadic: sum of a list (0 if empty; a single number is its own sum) |
 | 🎆 | product | monadic: product of a list (1 if empty; a single number is its own product) |
-| 🧣 | length | monadic: number of items in a list |
+| 🧣 | length | monadic: number of items in a list, or of characters in a text |
 | 🦌 | reverse | monadic: the list reversed |
 | 🧸 | sort | monadic: list sorted ascending (lists compare item by item). dyadic: y reordered by sorting the keys x ascending. Both are stable: equal keys keep their original order |
 | 🧥 | zip | monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i), as long as the shorter list |
 | 🏠 | windows | monadic: list of adjacent pairs. dyadic: every run of x consecutive items of y |
-| 🔔 | pick | monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices |
+| 🔔 | pick | monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices. On a text y the items are its characters, and a list of indices gives a text |
 | 🥛 | take | monadic: first item. dyadic: the first x items of y (negative x: the last -x); the whole list if it is shorter |
 | 🪵 | drop | monadic: all but the first item. dyadic: y without its first x items (negative x: without the last -x); the empty list if it is shorter |
 | 🕯️ | count | monadic: how many times each distinct item occurs, as a list in the same order as `unique y` (item i of `count y` is the count of item i of `unique y`). dyadic: how many times x occurs in y (x may be a list) |
@@ -134,6 +134,7 @@ Postfix: written after the function they modify, `f M`. The result is a function
 | emoji | name | meaning |
 |---|---|---|
 | 🎁 | each | f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item of the other |
+| 🔭 | bisect | p bisect: monadic: the least integer n ≥ y for which p(n) is true, found by binary search (about 2·log₂ n calls of p, so n may be astronomically large). p must be monotone: false for every n below the answer and true from it on. dyadic: x is passed along, testing p(x, n). If p is never true it does not stop |
 | 🔦 | seek | f seek: monadic: the first item y_i of the list y for which f(y_i) is true (not 0), or the empty list if there is none. dyadic: the first y_i for which f(x, y_i) is true. It stops at the first match, so later items are never computed with |
 | 🎠 | across | f across: dyadic: the list of f(x_i, y) for every item x_i of the list x, with the whole of y each time. monadic: f applied to every item of y (like each) |
 | 🎀 | fold | f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)… |

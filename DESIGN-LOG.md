@@ -284,3 +284,16 @@ reads a slice: a loop whose length is not known in advance.
 Stats: day 8 = 63 glyphs, 0 ms. Solver: first try, 2 runs, 0 failures.
 Open, and now asked four times: a dyadic fork or named arguments. Also a slice function, a
 loop counter.
+
+## v16: bisect, and text in pick and length (Day 8 part 2)
+
+Part 2 reads the password at position 10¹⁴, so the string can never be built: each position
+is traced back through the step that wrote it until it lands in the seed. Finding that step
+is "least n with T(n) > q": a monotone search over an astronomically large range.
+- New 1-modifier *`bisect`* 🔭: the least integer n ≥ y where a monotone test holds,
+  by doubling then halving (O(log n) tests). Binary search on the answer recurs in AoC.
+- `length` counts the characters of a text; `pick` works on text (a list of indices gives a
+  text). The solver crashed on the latter; fixed after its run.
+Stats: day 8 = 186 glyphs, 24 ms. Solver: 3 runs, 1 failure (pick on text).
+Open, by count: named values / dyadic fork (×5), right sections (×1 explicit, many swaps),
+exponent notation for big constants (×1).

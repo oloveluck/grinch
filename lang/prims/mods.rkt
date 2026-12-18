@@ -3,7 +3,7 @@
 ;; function. Every result works monadically and dyadically, so a section like
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
-(provide g:fan g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
+(provide g:fan g:seek g:bisect g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
          g:over g:also g:power g:with g:by g:until
          g:section g:compose)
 
@@ -45,6 +45,24 @@
 
 ;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
 ;; Stops at the first match, so it is the way to search a large candidate range.
+;; bisect: `p bisect y` = the least integer n ≥ y such that p(n) is truthy, assuming p is
+;; monotone (false … false true … true). Doubling then halving: O(log n) calls of p.
+;; Dyadic `x (p bisect) y` tests p(x, n). Monadic with no start: use 0 as y.
+(define (g:bisect p)
+  (define (least t lo)                       ; t : n -> bool, monotone; least n ≥ lo with t n
+    (if (t lo)
+        lo
+        (let up ([ok (+ lo 1)] [bad lo])     ; invariant: (t bad) false
+          (if (t ok)
+              (let down ([bad bad] [ok ok])  ; (t bad) false, (t ok) true
+                (if (= (- ok bad) 1) ok
+                    (let ([m (quotient (+ bad ok) 2)])
+                      (if (t m) (down bad m) (down m ok)))))
+              (up (+ bad (* 2 (- ok bad)) 1) ok)))))
+  (case-lambda
+    [(y) (least (λ (n) (truthy? (p n))) y)]
+    [(x y) (least (λ (n) (truthy? (p x n))) y)]))
+
 (define (g:seek f)
   (define (first-where ok? ys) (or (for/first ([v ys] #:when (truthy? (ok? v))) v) '()))
   (case-lambda [(ys) (first-where f ys)] [(x ys) (first-where (λ (v) (f x v)) ys)]))

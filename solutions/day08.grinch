@@ -6,3 +6,14 @@
 🦊 🏷️ 🎅🪅🌛🍐💚🤶🔔🎋🚂🍐🔔🌜🍬
 💌 part 1
 🧶🔔🪅🌛🦊🎋🦭🌜
+
+💌 triangular number n(n+1)/2
+🐻‍❄️ 🏷️ 🕊️🥧🤶🎄🍭🌛🍐🎅🌜
+💌 offset q past the seed's end to the step N that wrote it: least N with triangular(N) above q
+🦉 🏷️ ❄️🌛🛷🍭🌛🐻‍❄️👼🌜🌜🔭🤶
+💌 (seed length L) f (offset q): the offset it was copied from: T(N) + N - 2 - (L + q)
+🐿️ 🏷️ 💚🪅🌛🌛🕊️💚🤶🎅🍭🐻‍❄️🦉👼🌜🥨🎅🌜
+💌 input to the seed, as a list of characters
+🦃 🏷️ ✨🍐🔔🎶
+💌 part 2: trace each offset back until negative; a negative offset picks from the seed's end
+🧶🔔🪅🌛🐿️⏳🌛❄️🌠👼🌜🎁🍭🌛🍐❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️🎅💚🤶🌜🪅🌛🧣🦃🎋🦊🌜🎋🦃🌜

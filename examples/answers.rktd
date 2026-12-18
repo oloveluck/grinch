@@ -10,4 +10,4 @@
  ("day05" 4268 35332647)
  ("day06" 6)
  ("day07" (10185 13797))
- ("day08" "dceacbed"))
+ ("day08" "dceacbed" "edebcaac"))

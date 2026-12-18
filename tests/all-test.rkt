@@ -138,6 +138,16 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "bisect (v16)"
+  (check-equal? ((g:bisect (λ (n) (g:gt (* n n) 1000000000000000000000))) 0) 31622776602)
+  (check-equal? ((g:bisect (λ (n) (g:gt n 4))) 0) 5)
+  (check-equal? (g:length "abc") 3)
+  (check-equal? (g:pick -1 "abc") #\c)
+  (check-equal? (g:pick '(0 -1 1) "abc") "acb")
+  (check-equal? ((g:bisect (λ (n) (g:gt n 4))) 9) 9)            ; already true at the start
+  (check-equal? ((g:bisect (λ (n) (g:gt n 4))) 4) 5)
+  (check-equal? ((g:bisect (λ (x n) (g:lt x (* n n)))) 50 0) 8))   ; dyadic
+
 (test-case "until and joining text (v15)"
   (check-equal? ((g:until (λ (v) (g:mul v 2)) (λ (v) (g:gt v 100))) 3) 192)
   (check-equal? ((g:until (λ (v) (g:mul v 2)) (λ (v) (g:gt v 1))) 5) 5)   ; tested first
