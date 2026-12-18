@@ -30,7 +30,8 @@ atom     := function | NAME | OPEN pipeline CLOSE
 2. **Sections.** A constant before a term fixes the term's left argument: `3 f` means
    y ↦ (3 f y). It applies to the whole term including its modifiers: `0 f fold` is
    y ↦ (0 (f fold) y), a fold with initial value 0. Several numbers separated by spaces
-   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). Text constants (below) work
+   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). Called with two arguments x and
+   y, a section ignores x and is still (3 f y); so `5 left` is the constant 5 either way. Text constants (below) work
    the same way. A one-item list is `box` of a constant; other characters come from `code`.
 3. **Modifiers** bind tighter than pipelines and are applied left to right:
    `f M1 M2` is (f M1) M2. The right operand of a 2-modifier keeps its own 1-modifiers:
@@ -77,7 +78,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | emoji | name | meaning |
 |---|---|---|
 | 📜 | lines | monadic: text → list of lines (trailing newline ignored); on a list, applies to each item |
-| ✉️ | paragraphs | monadic: text → list of blocks separated by blank lines |
+| ✉️ | paragraphs | monadic: text → list of blocks separated by one or more blank lines (several blank lines in a row are one separator) |
 | 🍬 | ints | monadic: text → list of every integer in it (a leading - is kept); on a list, applies to each item |
 | ✨ | chars | monadic: text → list of characters (trailing newline ignored) |
 | 🍫 | grid | monadic: text → list of rows, each a list of characters |
@@ -128,6 +129,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🐾 | bfs | dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes |
 | 🪞 | flip | monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item |
 | 🧩 | solve | monadic: y is a list of linear equations, each a list (vars coefs const) meaning coef_1·var_1 + coef_2·var_2 + … = const (a variable may appear more than once). Solves them exactly and returns a map from every variable the equations determine to its value; variables they leave free are not in the map. Constants may be numbers or positions, so one call solves both coordinates. Contradictory equations are an error |
+| 📯 | cheapest | dyadic: shortest paths with weights (Dijkstra). x is a list of edges, each a triple (from to weight): directed, weight >= 0, nodes any values; y is a list of starting (node distance) pairs. The result is a map from every node reachable from a start to its least total distance (start distance plus edge weights); look distances up with at. Running several searches over the same edge list is cheap |
 | 🎿 | spans | sets of integers written as lists of inclusive ranges (lo hi). monadic: the set y in normal form: empty ranges (lo > hi) dropped, the rest sorted and overlapping or adjacent ranges merged, e.g. ((5 9) (1 2) (3 3) (8 12) (7 6)) gives ((1 3) (5 12)). dyadic: the intersection of the sets x and y, in normal form. Arithmetic pervades into ranges, so `3 add` shifts a set; `sub` from a number reflects each range, which reverses it: sort each range first |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
@@ -208,6 +210,16 @@ Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function,
 | 🦔 | slotJ | a name for a helper defined with `is` |
 | 🐈 | slotK | a name for a helper defined with `is` |
 | 🐕 | slotL | a name for a helper defined with `is` |
+| 🦙 | slotM | a name for a helper defined with `is` |
+| 🐐 | slotN | a name for a helper defined with `is` |
+| 🐂 | slotO | a name for a helper defined with `is` |
+| 🐎 | slotP | a name for a helper defined with `is` |
+| 🦝 | slotQ | a name for a helper defined with `is` |
+| 🦡 | slotR | a name for a helper defined with `is` |
+| 🦫 | slotS | a name for a helper defined with `is` |
+| 🐓 | slotT | a name for a helper defined with `is` |
+| 🦚 | slotU | a name for a helper defined with `is` |
+| 🦜 | slotV | a name for a helper defined with `is` |
 
 Names in the tables are for explanation only; programs contain the emoji.
 

@@ -178,7 +178,8 @@
 ;; ---- structure ---------------------------------------------------------------
 
 ;; section: `n f` fixes n as f's left argument.
-(define ((g:section n f) y) (f n y))
+;; a section keeps its constant as the left argument; called with two arguments it ignores x (v23)
+(define (g:section n f) (case-lambda [(y) (f n y)] [(x y) (f n y)]))
 
 ;; compose: a pipeline `f g h` is f(g(h ...)); the rightmost takes all arguments.
 (define (g:compose . fs)

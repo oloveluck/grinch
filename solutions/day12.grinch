@@ -1,0 +1,30 @@
+💌 the four directions: down left up right
+🦉 🏷️ ❄️ 🍐 🕊️ 🐔 🧭🍐 🧑‍🎄
+💌 the position 1+i
+🦔 🏷️ 🍐 🗺️🍐 🧑‍🎄
+💌 4x4 matrix of costs → list of edges (from to cost), without 0 or missing
+🐧 🏷️ 🌛🕊️ 🔔🌜😇 🧶🎁🪅🌛🧶🧺🍽️🦉🎋🛍️🎁🧶🌜
+💌 port cells of a mundane grid
+🐈 🏷️ 🎄🪅🌛🕊️ 🥧🤶🧣🎋🎅🪅🌛🦔🎋🦉🌜🌜
+💌 ports of a recursive grid, in doubled coordinates (rooms at 2p, doors at 2p+d)
+🐕 🏷️ 🎅🪅🌛🎄🪅🌛🥶🍐 🎅🧣🎋🦔🌜🎋🎄🪅🌛🧣🎋🦉🌜🌜
+💌 mundane grid → edges between its ports, cost = steps + 1 for leaving
+🐇 🏷️ 🐧🍐 🎅🧵🎠🪅🌛🌛🧾🪅🌛🌛🪩🧑‍🎄🌜🥨🐾🌜🌜🤶🎠🪅🌛🐈🎋🕸️🐦‍⬛🪿 🧤📮🌜🎋🐈🌜
+💌 recursive grid, names → (shifts, name indices, ports)
+🦙 🏷️ 🌛🌛🕊️ 🕊️ ❄️ 🎄🌜🎁🌟🍐 🔔🎋🌟🪅🌛🔔🎋🧶🍐 🔔🌜🎋🐕🍐 🔔🌜🧺🤶
+💌 ports of room x
+🦊 🏷️ 🕊️ 🔔🧑‍🎄
+💌 all edges inside room x, given every room's edges y
+🦭 🏷️ 🧶🎅🎠🎁🪅🌛🌛🔔🪅🌛🌛🍐 🔔🧑‍🎄🌜🥨👼🌜🌜🥨🌛🔔🧑‍🎄🌜🌜
+💌 edges of room x one level up
+🐿️ 🏷️ 🐧🧵🎠🪅🌛🌛📯🤶🎠🪅🌛🌛🌛🧺❄️ 🧺🤶🌜🎁🦊🌜🥨🦭🌜🌜🥨🦊🌜
+💌 input → (headers recursives mundanes)
+🐻‍❄️ 🏷️ ⛪🤶🍭🌛🐔 🍗🚂🧣🌜✉️
+💌 triple → names, static rooms, level 0 edges
+🦃 🏷️ 🌛🥶🐔 🔔🌜🎁🔔
+🐑 🏷️ 🦙🎠🪅🌛🍫🎁🍐 🔔🎋🦃🌜
+🐐 🏷️ 🐇🎁🍫🎁🕊️ 🔔
+💌 (all rooms' edges, names) → steps from left to right of T
+🐂 🏷️ 🥶🍐 🎅🕊️ 🔔🌛🥂🪅🌛🧑‍🎄🥨🌛🕊️ 🥛👼🌜🌜🌜🔦🪅🌛🍐 🐔 🔔🦉🎋🔔🪅🌛🌟🪅🌛🍐 🔔🎋🔔🇹 🧑‍🎄🌜🎋🔔🌜🌜
+💌 eight expansions and the mundane deployment = nine levels
+🐂🌛🌛🐿️🎠🌜🔥💃🪅🌛🐑🎋🐐🌜🎋🦃🌜🐻‍❄️

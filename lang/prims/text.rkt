@@ -18,7 +18,7 @@
   (text-fn 'lines (λ (s) (string-split (strip-end s) #px"\r?\n" #:trim? #f))))
 
 (define g:paragraphs
-  (text-fn 'paragraphs (λ (s) (string-split (strip-end s) #px"\r?\n\r?\n" #:trim? #f))))
+  (text-fn 'paragraphs (λ (s) (string-split (strip-end s) #px"(?:\r?\n){2,}" #:trim? #f))))   ; any run of blank lines (v23)
 
 (define g:ints
   (text-fn 'ints (λ (s) (map string->number (regexp-match* #px"-?\\d+" s)))))

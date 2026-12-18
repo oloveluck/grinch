@@ -138,6 +138,26 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "cheapest (v23)"
+  (check-equal? (g:paragraphs "a\nb\n\n\nc\n\nd\n") '("a\nb" "c" "d"))
+  (check-equal? (run-spelled "add spread ( ( 7 left ) also ( 1 2 3 left ) ) fold 0 0 left" "") '((8 9 10)))   ; sections called dyadically keep their constant
+  (define es '((a b 4) (a c 1) (c b 2) (b d 1) (c d 7) (e a 1)))
+  (check-equal? (g:cheapest es '((a 0))) (hash 'a 0 'c 1 'b 3 'd 4))
+  (check-equal? (g:cheapest es '((a 5) (d 0))) (hash 'a 5 'c 6 'b 8 'd 0))   ; several starts
+  (check-equal? (g:cheapest es '((z 0))) (hash 'z 0))
+  (check-exn #rx"weight >= 0" (λ () (g:cheapest '((a b -1)) '((a 0)))))
+  ;; against Floyd–Warshall on random graphs
+  (for ([t 60])
+    (define n 7)
+    (define es (for/list ([k 18]) (list (random n) (random n) (random 10))))
+    (define fw (for*/hash ([i n] [j n]) (values (cons i j) (if (= i j) 0 (expt 10 9)))))
+    (define fw1 (for/fold ([m fw]) ([e es]) (hash-update m (cons (car e) (cadr e)) (λ (v) (min v (caddr e))))))
+    (define fw2 (for*/fold ([m fw1]) ([k n] [i n] [j n])
+                  (hash-set m (cons i j) (min (hash-ref m (cons i j)) (+ (hash-ref m (cons i k)) (hash-ref m (cons k j)))))))
+    (define got (g:cheapest es '((0 0))))
+    (for ([j n])
+      (check-equal? (hash-ref got j (expt 10 9)) (hash-ref fw2 (cons 0 j))))))
+
 (test-case "spans (v22)"
   (check-equal? (g:spans '((5 9) (1 2) (3 3) (8 12) (7 6))) '((1 3) (5 12)))
   (check-equal? (g:spans '()) '())

@@ -2,8 +2,40 @@
 ;; Maps and graphs. A map is an immutable hash from keys to values; a graph is the map
 ;; node → sorted list of its neighbours. Either is a single value (not a list), so `each` and
 ;; pervasion treat it as an atom.
-(require racket/list "core.rkt")
-(provide g:graph g:nodes g:at g:dict g:bfs g:comps g:lattice g:assign)
+(require racket/list data/heap "core.rkt")
+(provide g:graph g:nodes g:at g:dict g:bfs g:comps g:lattice g:assign g:cheapest)
+
+;; cheapest (v23): `edges cheapest starts` = Dijkstra. edges: a list of (from to weight)
+;; triples, directed, weights >= 0; starts: a list of (node distance) pairs. Result: the map
+;; from every reachable node to its least total distance. The adjacency built from an edge
+;; list is cached on that list (by identity), so many searches over one list share it.
+(define adjacency-cache (make-weak-hasheq))
+(define (adjacency edges)
+  (hash-ref! adjacency-cache edges
+             (λ () (for/fold ([adj (hash)]) ([e (in-list (reverse edges))])
+                     (match-edge e)
+                     (hash-update adj (car e) (λ (l) (cons (cons (cadr e) (caddr e)) l)) '())))))
+(define (match-edge e)
+  (unless (and (list? e) (= 3 (length e)) (real? (caddr e)) (>= (caddr e) 0))
+    (error 'grinch "cheapest: each edge must be a (from to weight) triple with weight >= 0, got ~a" e)))
+(define (g:cheapest edges starts)
+  (define adj (adjacency edges))
+  (define dist (make-hash))
+  (define hp (make-heap (λ (a b) (<= (car a) (car b)))))
+  (define (relax! n d) (when (< d (hash-ref dist n +inf.0)) (hash-set! dist n d) (heap-add! hp (cons d n))))
+  (for ([s starts])
+    (unless (and (list? s) (= 2 (length s)))
+      (error 'grinch "cheapest: each start must be a (node distance) pair, got ~a" s))
+    (relax! (car s) (cadr s)))
+  (let loop ()
+    (when (positive? (heap-count hp))
+      (define top (heap-min hp))
+      (heap-remove-min! hp)
+      (when (= (car top) (hash-ref dist (cdr top)))
+        (for ([e (in-list (hash-ref adj (cdr top) '()))])
+          (relax! (car e) (+ (car top) (cdr e)))))
+      (loop)))
+  (for/hash ([(k v) dist]) (values k v)))
 
 ;; dict: monadic: a list of (key value) pairs → map (a later pair replaces an earlier one).
 ;; dyadic: keys x, values y (paired up to the shorter list).

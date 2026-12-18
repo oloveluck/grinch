@@ -57,7 +57,8 @@
    "2. **Sections.** A constant before a term fixes the term's left argument: `3 f` means\n"
    "   y ↦ (3 f y). It applies to the whole term including its modifiers: `0 f fold` is\n"
    "   y ↦ (0 (f fold) y), a fold with initial value 0. Several numbers separated by spaces\n"
-   "   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). Text constants (below) work\n"
+   "   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). Called with two arguments x and
+   y, a section ignores x and is still (3 f y); so `5 left` is the constant 5 either way. Text constants (below) work\n"
    "   the same way. A one-item list is `box` of a constant; other characters come from `code`.\n"
    "3. **Modifiers** bind tighter than pipelines and are applied left to right:\n"
    "   `f M1 M2` is (f M1) M2. The right operand of a 2-modifier keeps its own 1-modifiers:\n"

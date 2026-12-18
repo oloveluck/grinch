@@ -383,3 +383,24 @@ no way to hold a large set of integers.
 Stats: day 11 = 268 glyphs, 84 ms.
 Next candidates: infinity or open-ended ranges, span difference and size (×1 each),
 nested list constants (×2), named values / dyadic fork (×8), symbol literals (×6).
+
+## v23: cheapest, sections with two arguments, more helper names (Day 12)
+
+Day 12 builds a map by expanding a grid of room names recursively eight times (19¹⁰ cells across)
+and asks for the shortest walk from the left edge to the right edge. It is solved level by level:
+each room type gets a summary (shortest distances between its four middle doors, from its left
+edge, and to its right edge), and the next level's summary comes from weighted shortest paths over
+a grid of the level below. An independent checker agreed with brute-force BFS at every depth small
+enough to build. The language had only unweighted search.
+- New *`cheapest`* 📯: Dijkstra over a list of (from to weight) edges, from (node distance)
+  starts, giving a map of least distances. Weighted shortest paths are among the most common AoC
+  needs. Tested against Floyd–Warshall on random graphs; following edges backwards and never
+  re-relaxing both fail (two other mutants, a max-heap and no stale check, are only slower, not wrong).
+- *Sections called with two arguments* now keep their constant and ignore x (`5 left` is 5
+  either way); before, they crashed, so no program changes meaning.
+- *Ten more helper names* (slotM–slotV): the reference needed 22 helpers.
+- *`paragraphs`* now treats several blank lines in a row as one separator (the solver hit the
+  old behaviour, a leading newline in the next block, as an off-by-one).
+Stats: day 12 = 255 glyphs, 290 ms (solver); the reference is 3.4 s.
+Open at the end of the run: named values / a dyadic fork with many branches (×9), symbol
+constants (×7), chunking, a pass-through debug print, all-pairs distances.

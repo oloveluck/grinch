@@ -65,7 +65,8 @@
  ("🧾" dict)
  ("🧩" solve)
  ("🥶" minus)
- ("🎿" spans)      ; ski runs: stretches of snow, from here to there (v22)      ; below zero (v21)      ; the last piece falls into place (v14)       ; Santa's list: names to verdicts (v13)
+ ("🎿" spans)
+ ("📯" cheapest)   ; the post horn: the postman's shortest round (v23)      ; ski runs: stretches of snow, from here to there (v22)      ; below zero (v21)      ; the last piece falls into place (v14)       ; Santa's list: names to verdicts (v13)
  ("🐾" bfs)
  ("🔗" comps)
  ("🕸️" lattice)    ; frost lace on the window: the grid as a web (v19)
@@ -101,6 +102,16 @@
  ;; helper names: North Pole animals
  ("🐧" slotA) ("🐻‍❄️" slotB) ("🦭" slotC) ("🦊" slotD) ("🦉" slotE) ("🐿️" slotF)
  ("🦃" slotG) ("🐑" slotH) ("🐇" slotI) ("🦔" slotJ) ("🐈" slotK) ("🐕" slotL)
+ ("🦙" slotM)
+ ("🐐" slotN)
+ ("🐂" slotO)
+ ("🐎" slotP)
+ ("🦝" slotQ)
+ ("🦡" slotR)
+ ("🦫" slotS)
+ ("🐓" slotT)
+ ("🦚" slotU)
+ ("🦜" slotV)
 
  ;; structure
  ("🌛" open)       ; Christmas Eve moon, opening
