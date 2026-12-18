@@ -33,8 +33,10 @@
 (defn summary [evs]
   (let [uses    (tool-uses evs)
         by-id   (into {} (map (juxt :tool_use_id identity) (tool-results evs)))
+        refused-ids (set (map :tool_use_id (:permission_denials (last (filter #(= "result" (:type %)) evs)))))
         runs    (filter #(and (= "Bash" (:name %))
-                              (str/starts-with? (str (get-in % [:input :command])) "./grinch"))
+                              (not (refused-ids (:id %)))
+                              (re-find #"(^|[;&|(]\s*|\btime\s+)\./grinch\b" (str (get-in % [:input :command]))))
                         uses)
         failed  (filter #(let [r (by-id (:id %))]
                            (or (:is_error r) (re-find #"grinch:|error" (result-text r))))

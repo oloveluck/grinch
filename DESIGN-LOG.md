@@ -200,3 +200,17 @@ the numbers reachable in 3 presses. The language had no way to choose behaviour 
 Stats: day 5 = 101 glyphs, 0 ms. Solver: first try, 2 runs, 0 failures.
 Next candidates: branches that also get x when chosen (asked ×1), one-item list constants
 (×2 incl. Day 3), char/text constants (×5), flat-map (×1), all (×1).
+
+## v10: by (Day 5 part 2)
+
+Part 2 asks for every number reachable with any number of presses, where a press that would
+exceed four digits does nothing: a closure (`fixpoint`) with a conditional cap.
+- New 2-modifier *`by`* 🪄: `( f alt g ) by p` runs the branch numbered p(args) on the same
+  arguments, so the chosen branch sees both x and y (the Day 5 solver's wish). It is the
+  language's if/else: `( else alt then ) by condition`.
+- Harness: `report.bb` counted only commands starting with `./grinch`, missing `cd …; time
+  ./grinch`; it now matches `./grinch` anywhere and skips refused commands. Recounting every
+  earlier log gives the numbers already in the results table.
+Stats: day 5 = 166 glyphs, 0.5 s. Solver: first try, 2 runs, 0 failures; it did not use `by`.
+Next candidates: a reachable-set / BFS closure (×1), if/else spelled more directly (the solver
+did not find `by` as one), helpers with parameters (×1), char constants (×5), flat-map (×1).

@@ -132,6 +132,13 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "by: a selector picks a branch, which sees both arguments (v10)"
+  (define cap (g:by (g:fan (λ (x y) y) (λ (x y) x)) (λ (x y) (g:lt 9999 y))))
+  (check-equal? (cap 8192 16384) 8192)
+  (check-equal? (cap 4096 8192) 8192)
+  (check-equal? ((g:by (g:fan g:length g:sum) (λ (y) (g:gt (g:length y) 2))) '(5 5 5)) 15)
+  (check-equal? (run-spelled "( length alt sum ) by ( 2 lt length )" '(5 5 5)) '(15)))
+
 (test-case "branches, digits, replace (v9)"
   (define f (g:fan (λ (y) (g:add y 1)) (λ (y) (g:mul y 10)) (λ (y) (error "never run"))))
   (check-equal? ((g:fan (λ (y) (g:add y 1)) (λ (y) (g:mul y 10))) 4) '(5 40))  ; monadic: every branch

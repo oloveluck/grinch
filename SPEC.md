@@ -139,6 +139,7 @@ Infix: `f M g`. The right operand is one function or a number. The result is a f
 |---|---|---|
 | 🌨️ | over | f over g: monadic: f(g(y)). dyadic: f(g(x), g(y)) |
 | 🥨 | also | f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y)) |
+| 🪄 | by | F by p, where F is a group with branches ( f alt g alt … ): monadic: the branch numbered p(y), counting from 0, applied to y. dyadic: the branch numbered p(x, y) applied to x and y (so the chosen branch sees both arguments). Only the chosen branch runs |
 | 🍭 | with | f with g: dyadic: x f (x g y), so x is given to both. monadic: y f (g y) |
 | 🔥 | power | f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s) |
 

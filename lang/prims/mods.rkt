@@ -4,7 +4,7 @@
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
 (provide g:fan g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
-         g:over g:also g:power g:with
+         g:over g:also g:power g:with g:by
          g:section g:compose)
 
 ;; ---- 1-modifiers -----------------------------------------------------------
@@ -22,7 +22,18 @@
 (define (g:fan . fs)
   (define v (list->vector fs))
   (case-lambda [(y) (map (λ (f) (f y)) fs)]
-               [(k y) ((vector-ref v k) y)]))
+               [(k y) ((vector-ref v k) y)]
+               [(k x y) ((vector-ref v k) x y)]))   ; used by `by`
+
+;; by: `F by p`, F a group with branches: the branch numbered p(args) applied to the same
+;; arguments (monadic: branch p(y) on y; dyadic: branch p(x, y) on x and y).
+(define (g:by f p)
+  (define (pick-branch . args)
+    (define k (apply p args))
+    (unless (exact-nonnegative-integer? k)
+      (error 'grinch "by: the selector gave ~a, not a branch number" k))
+    (apply f k args))
+  (case-lambda [(y) (pick-branch y)] [(x y) (pick-branch x y)]))
 
 ;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
 ;; Stops at the first match, so it is the way to search a large candidate range.

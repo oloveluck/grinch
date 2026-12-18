@@ -78,6 +78,7 @@
          (entry 'keep 'mod1 "f keep: monadic: the items v of list y for which f(v) is truthy. dyadic: the items v for which f(x, v) is truthy")
          (entry 'over 'mod2 "f over g: monadic: f(g(y)). dyadic: f(g(x), g(y))")
          (entry 'also 'mod2 "f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y))")
+         (entry 'by 'mod2 "F by p, where F is a group with branches ( f alt g alt … ): monadic: the branch numbered p(y), counting from 0, applied to y. dyadic: the branch numbered p(x, y) applied to x and y (so the chosen branch sees both arguments). Only the chosen branch runs")
          (entry 'with 'mod2 "f with g: dyadic: x f (x g y), so x is given to both. monadic: y f (g y)")
          (entry 'power 'mod2 "f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s)"))
    ;; numerals
