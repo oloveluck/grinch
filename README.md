@@ -86,9 +86,8 @@ What that could buy you:
 
 ## Was it a good idea?
 
-Short version: it worked, but mostly for a different reason than the premise. The benefit came from
-the language being *specific to the problem*, not from it being *unreadable to humans*. The full
-analysis is in `EXPERIMENT.md` ("Analysis").
+Short version: it worked. The benefit came from the language being *specific to the problem*.
+The full analysis is in `EXPERIMENT.md` ("Analysis").
 
 - **It worked.** 23 solver attempts across all 12 days, 23 solved, every answer accepted by
   adventofcode.com. That took 107 program runs (15 of them crashed or misbehaved) and $6.88 of
