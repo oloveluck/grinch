@@ -1,0 +1,5 @@
+;; Answers accepted by adventofcode.com, per day: ("dayNN" part1 part2).
+;; `mise run check` and `mise run test` re-run every saved program on its real input
+;; (inputs/ is local only) and compare with these.
+(("day01" 165807936 302342992)
+ ("day02" 3926 6259))

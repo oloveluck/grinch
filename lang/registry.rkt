@@ -1,0 +1,95 @@
+#lang racket/base
+;; The abstract syntax of grinch: every construct's name, role and meaning.
+;; Emojis are bound to these names in glyphs.rktd (the owner's file).
+;;
+;; Roles drive parsing:
+;;   fn     function, monadic `f x` or dyadic `x f y`
+;;   mod1   postfix modifier on a function: `f each`
+;;   mod2   infix modifier between operands: `f over g`
+;;   digit  numeral glyph; adjacent digits form one number
+;;   slot   name for a helper function defined on its own line
+;;   open close is note   structure (grouping, definition, comment)
+(require racket/match)
+(provide registry entry entry-name entry-role entry-doc
+         role-of known-name? runtime-id digit-value)
+
+(struct entry (name role doc) #:transparent)
+
+(define (fns . specs) (for/list ([s specs]) (entry (car s) 'fn (cadr s))))
+
+(define registry
+  (append
+   ;; parsing
+   (fns '(lines "monadic: text → list of lines (trailing newline ignored); on a list, applies to each item")
+        '(paragraphs "monadic: text → list of blocks separated by blank lines")
+        '(ints "monadic: text → list of every integer in it (a leading - is kept); on a list, applies to each item")
+        '(chars "monadic: text → list of characters (trailing newline ignored)")
+        '(grid "monadic: text → list of rows, each a list of characters")
+        '(words "monadic: text → list of whitespace-separated words")
+        '(code "monadic: a character → its Unicode code point; a number → the character with that code point; a string → list of code points. Applies to every item of a list"))
+   ;; arithmetic and comparison
+   (fns '(add "dyadic: x+y. monadic: y unchanged")
+        '(sub "dyadic: x-y. monadic: -y")
+        '(mul "dyadic: x×y. monadic: sign of y (-1, 0 or 1)")
+        '(div "dyadic: floor(x÷y). monadic: floor(1÷y)")
+        '(mod "dyadic: y modulo x (so a section `3 mod` is \"mod 3\"). monadic: absolute value of y")
+        '(min "dyadic: the smaller of x and y. monadic: smallest item of the list y")
+        '(max "dyadic: the larger of x and y. monadic: largest item of the list y")
+        '(eq "dyadic: 1 if x=y else 0, item by item")
+        '(ne "dyadic: 1 if x≠y else 0, item by item")
+        '(lt "dyadic: 1 if x<y else 0, item by item (numbers, chars, strings)")
+        '(gt "dyadic: 1 if x>y else 0, item by item")
+        '(match "dyadic: 1 if x and y are entirely equal values else 0 (not item by item)"))
+   ;; lists
+   (fns '(sum "monadic: sum of a list")
+        '(product "monadic: product of a list")
+        '(length "monadic: number of items in a list")
+        '(reverse "monadic: the list reversed")
+        '(sort "monadic: list sorted ascending (lists compare item by item). dyadic: y reordered by sorting the keys x ascending. Both are stable: equal keys keep their original order")
+        '(zip "monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i)")
+        '(windows "monadic: list of adjacent pairs. dyadic: every run of x consecutive items of y")
+        '(pick "monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices")
+        '(take "monadic: first item. dyadic: the first x items of y (negative x: the last -x)")
+        '(drop "monadic: all but the first item. dyadic: y without its first x items (negative x: without the last -x)")
+        '(count "monadic: how many times each distinct item occurs, as a list in the same order as `unique y` (item i of `count y` is the count of item i of `unique y`). dyadic: how many times x occurs in y (x may be a list)")
+        '(unique "monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0")
+        '(range "monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y)")
+        '(concat "monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join)")
+        '(find "dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of y")
+        '(id "monadic: y. dyadic: y"))
+   ;; modifiers
+   (list (entry 'each 'mod1 "f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item; if one side is not a list it is used for every item")
+         (entry 'fold 'mod1 "f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)…")
+         (entry 'scan 'mod1 "f scan: like fold but returns the list of every intermediate result (monadic includes y0; dyadic excludes x)")
+         (entry 'table 'mod1 "f table: dyadic: list of rows, row i = f(x_i, y_j) for every j. monadic: y table y")
+         (entry 'fixpoint 'mod1 "f fixpoint: monadic: apply f to y repeatedly until the result stops changing. dyadic: the same with g(v)=f(x,v)")
+         (entry 'swap 'mod1 "f swap: dyadic: f(y, x). monadic: f(y, y)")
+         (entry 'spread 'mod1 "f spread: monadic: call f with the items of list y as its arguments (a pair (a b) gives f(a, b)). dyadic: f(x, items of y…)")
+         (entry 'keep 'mod1 "f keep: monadic: the items v of list y for which f(v) is truthy. dyadic: the items v for which f(x, v) is truthy")
+         (entry 'over 'mod2 "f over g: monadic: f(g(y)). dyadic: f(g(x), g(y))")
+         (entry 'also 'mod2 "f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y))")
+         (entry 'power 'mod2 "f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s)"))
+   ;; numerals
+   (for/list ([d 10]) (entry (string->symbol (format "digit~a" d)) 'digit (format "the digit ~a" d)))
+   ;; helper-function names
+   (for/list ([s '(slotA slotB slotC slotD slotE slotF)])
+     (entry s 'slot "a name for a helper defined with `is`"))
+   ;; structure
+   (list (entry 'open  'open  "start a group")
+         (entry 'close 'close "end a group")
+         (entry 'is    'is    "slot is …: define a helper on its own line")
+         (entry 'note  'note  "comment: ignore the rest of the line"))))
+
+(define by-name (for/hasheq ([e registry]) (values (entry-name e) e)))
+
+;; role-of : Symbol -> (U Symbol #f)
+(define (role-of name) (cond [(hash-ref by-name name #f) => entry-role] [else #f]))
+(define (known-name? name) (hash-has-key? by-name name))
+
+;; runtime-id : Symbol -> Symbol   (fn/mod name → identifier in runtime.rkt)
+(define (runtime-id name) (string->symbol (format "g:~a" name)))
+
+;; digit-value : Symbol -> Natural
+(define (digit-value name)
+  (match (symbol->string name)
+    [(regexp #px"^digit(\\d)$" (list _ d)) (string->number d)]))

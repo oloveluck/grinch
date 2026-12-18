@@ -1,0 +1,80 @@
+;; The concrete syntax of grinch: one ("emoji" construct) pair per line.
+;; The owner's file: change any emoji freely. Each emoji and each construct at most once.
+(
+ ;; numerals: the Twelve Days of Christmas (0 = nothing but snow)
+ ("❄️" digit0)   ; nothing but snow
+ ("🍐" digit1)   ; a partridge in a pear tree
+ ("🕊️" digit2)   ; two turtle doves
+ ("🐔" digit3)   ; three French hens
+ ("🐦‍⬛" digit4)  ; four calling birds
+ ("💍" digit5)   ; five gold rings
+ ("🪿" digit6)   ; six geese a-laying
+ ("🦢" digit7)   ; seven swans a-swimming
+ ("🐄" digit8)   ; eight maids a-milking
+ ("💃" digit9)   ; nine ladies dancing
+
+ ;; parsing: reading the letters to Santa
+ ("📜" lines)      ; Santa's list, one line per child
+ ("✉️" paragraphs) ; separate letters
+ ("🍬" ints)       ; pick the sweets (numbers) out of the wrapper
+ ("✨" chars)      ; every little sparkle
+ ("🍫" grid)       ; an advent calendar is a grid of doors
+ ("🎶" words)      ; the words of a carol
+ ("📮" code)       ; the post box turns letters into numbers (v2)
+
+ ;; arithmetic and comparison
+ ("🎅" add)        ; Santa brings more
+ ("💚" sub)        ; the Grinch takes away
+ ("🎄" mul)        ; a tree branches and multiplies
+ ("🥧" div)        ; pie, sliced evenly
+ ("🍗" mod)        ; the leftovers
+ ("🧝" min)        ; the smallest helper
+ ("🏔️" max)        ; the North Pole peak
+ ("🧤" eq)         ; a matching pair of mittens
+ ("🧦" ne)         ; odd socks
+ ("🛷" lt)         ; sledding downhill
+ ("🌠" gt)         ; a rising star
+ ("🥂" match)      ; two equal glasses
+
+ ;; lists
+ ("🛍️" sum)        ; everything in one bag
+ ("🎆" product)    ; it multiplies explosively
+ ("🧣" length)     ; how long is the scarf
+ ("🦌" reverse)    ; reindeer backing up the sleigh
+ ("🧸" sort)       ; sorting the toys
+ ("🧥" zip)        ; zip up your coat
+ ("🏠" windows)    ; windows along a street of houses
+ ("🔔" pick)       ; ring the one you want
+ ("🥛" take)       ; Santa takes the milk
+ ("🪵" drop)       ; a log dropped on the fire
+ ("🕯️" count)      ; counting the advent candles
+ ("⭐" unique)     ; only one star on top
+ ("🚂" range)      ; a toy train of carriages
+ ("🧶" concat)     ; knit it together
+ ("🌟" find)       ; the guiding star finds where it is (v2)
+ ("👼" id)         ; the angel leaves it untouched
+
+ ;; 1-modifiers: wrapping presents
+ ("🎁" each)       ; a present for everyone
+ ("🎀" fold)       ; tie it all into one bow
+ ("📦" scan)       ; unboxing step by step
+ ("🍽️" table)      ; Christmas dinner: everyone with everyone
+ ("☃️" fixpoint)   ; roll the snowball until it stops growing
+ ("🤶" swap)       ; Mrs Claus takes the other side
+ ("🪅" spread)     ; the piñata spreads its contents
+ ("😇" keep)       ; only the nice list
+
+ ;; 2-modifiers
+ ("🌨️" over)       ; snow falls over both sides
+ ("🥨" also)       ; two loops tied together
+ ("🔥" power)      ; stoke the fire n times
+
+ ;; helper names: North Pole animals
+ ("🐧" slotA) ("🐻‍❄️" slotB) ("🦭" slotC) ("🦊" slotD) ("🦉" slotE) ("🐿️" slotF)
+
+ ;; structure
+ ("🌛" open)       ; Christmas Eve moon, opening
+ ("🌜" close)      ; and closing
+ ("🏷️" is)         ; the gift tag names it
+ ("💌" note)       ; a note: rest of the line is ignored
+)

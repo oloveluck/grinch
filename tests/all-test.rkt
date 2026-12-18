@@ -1,0 +1,147 @@
+#lang racket/base
+(require rackunit racket/list racket/file racket/runtime-path
+         "../lang/lexer.rkt" "../lang/parser.rkt" "../lang/compile.rkt"
+         "../lang/registry.rkt" "../lang/runtime.rkt" "../lang/spell.rkt" "../lang/days.rkt")
+
+(define-runtime-path root "..")
+
+;; run-spelled : String String -> (listof Value)   compile in-process and apply
+(define (run-spelled src input)
+  (define mod (compile-program (parse-program (lex-spelled src))))
+  (define ns (make-base-namespace))
+  (parameterize ([current-namespace ns])
+    (eval mod)
+    (for/list ([p '(part1 part2)]
+               #:when (dynamic-require ''grinch-program p (λ () #f)))
+      ((dynamic-require ''grinch-program p) input))))
+
+;; ---- registry ↔ runtime ------------------------------------------------------
+(test-case "every fn and modifier has a runtime binding"
+  (for ([e registry] #:when (memq (entry-role e) '(fn mod1 mod2)))
+    (check-not-exn (λ () (dynamic-require (build-path root "lang" "runtime.rkt")
+                                          (runtime-id (entry-name e))))
+                   (format "~a" (entry-name e)))))
+
+;; ---- lexer -------------------------------------------------------------------
+(define table (glyph-table '(("🎄" sum) ("🧑‍🎄" lines) ("❄" ints) ("🎁" each)
+                             ("1️⃣" digit1) ("2️⃣" digit2) ("📜" note))))
+
+(test-case "multi-codepoint emoji are one token, variation selectors ignored"
+  (check-equal? (map tok-name (car (lex-emoji "🎄🧑‍🎄❄️" table))) '(sum lines ints)))
+
+(test-case "adjacent digits join, spaced digits do not, notes drop the line rest"
+  (check-equal? (map tok-name (car (lex-emoji "1️⃣2️⃣ 1️⃣🎄📜🎄🎄" table))) '(12 1 sum)))
+
+(test-case "unknown glyph names its position"
+  (check-exn #rx"line 2 col 2: unknown glyph" (λ () (lex-emoji "🎄\n🎄🐍" table))))
+
+;; ---- parser ------------------------------------------------------------------
+(define (parse1 s) (car (program-parts (parse-program (lex-spelled s)))))
+
+(test-case "modifiers bind left to right, tighter than the pipeline"
+  (check-equal? (parse1 "sum add fold each lines")
+                (pipe (list (prim 'sum) (m1 'each (m1 'fold (prim 'add))) (prim 'lines)))))
+
+(test-case "a number fixes the left argument of the whole following term"
+  (check-equal? (parse1 "3 mod each")
+                (pipe (list (section 3 (m1 'each (prim 'mod)))))))
+
+(test-case "2-modifier takes an atom or a number on the right"
+  (check-equal? (parse1 "add over ( sum lines ) mul power 3")
+                (pipe (list (m2 'over (prim 'add) (pipe (list (prim 'sum) (prim 'lines))))
+                            (m2 'power (prim 'mul) (lit 3))))))
+
+(test-case "definitions and parts"
+  (define p (parse-program (lex-spelled "slotA is sum ints\n\nslotA lines\nlength lines")))
+  (check-equal? (map def-name (program-defs p)) '(slotA))
+  (check-equal? (length (program-parts p)) 2))
+
+(test-case "space-separated numbers form one list constant"
+  (check-equal? (parse1 "1 2 3 find chars")
+                (pipe (list (section '(1 2 3) (prim 'find)) (prim 'chars)))))
+
+(test-case "list constants survive emoji round trip and compile"
+  (define pairs '(("🍐" digit1) ("🕊️" digit2) ("🌟" find) ("✨" chars)))
+  (check-equal? (map tok-name (car (lex-emoji (unspell "12 1 find chars" pairs) (glyph-table pairs))))
+                '(12 1 find chars))
+  (check-equal? (run-spelled "97 98 99 find code chars" "cab\n") '((2 0 1))))
+
+(test-case "parse errors"
+  (check-exn #rx"never closed" (λ () (parse1 "sum ( ints")))
+  (check-exn #rx"needs a function" (λ () (parse1 "sum 3")))
+  (check-exn #rx"at most two parts" (λ () (parse-program (lex-spelled "sum\nsum\nsum")))))
+
+;; ---- primitives --------------------------------------------------------------
+(test-case "text"
+  (check-equal? (g:ints "a-3,b 12\n") '(-3 12))
+  (check-equal? (g:lines "ab\ncd\n") '("ab" "cd"))
+  (check-equal? (g:ints (g:lines "1 2\n3 4\n")) '((1 2) (3 4)))
+  (check-equal? (g:paragraphs "a\nb\n\nc\n") '("a\nb" "c"))
+  (check-equal? (g:grid "ab\ncd") '((#\a #\b) (#\c #\d)))
+  (check-equal? (g:chars "ab\n") '(#\a #\b))
+  (check-equal? (g:code '(#\a 98)) '(97 #\b)))
+
+(test-case "arithmetic pervades and follows APL argument order"
+  (check-equal? (g:add 1 '(1 2)) '(2 3))
+  (check-equal? (g:sub 10 '(1 2)) '(9 8))
+  (check-equal? (g:mod 3 10) 1)
+  (check-equal? (g:mod '(-4 4)) '(4 4))
+  (check-equal? (g:div 7 2) 3)
+  (check-equal? (g:lt 1 '(0 1 2)) '(0 0 1))
+  (check-equal? (g:min '(3 1 2)) 1))
+
+(test-case "lists"
+  (check-equal? (g:zip '((1 2) (3 4) (5 6))) '((1 3 5) (2 4 6)))
+  (check-equal? (g:windows '(1 2 3)) '((1 2) (2 3)))
+  (check-equal? (g:windows 3 '(1 2 3 4)) '((1 2 3) (2 3 4)))
+  (check-equal? (g:pick -1 '(1 2 3)) 3)
+  (check-equal? (g:count '(3 9) '(3 3 1)) '(2 0))
+  (check-equal? (g:count '(5 7 5 9 7 5)) '(3 2 1))   ; lined up with unique: 5 7 9
+  (check-equal? (g:range 3 1) '(3 2 1))
+  (check-equal? (g:sort '((2 1) (1 5) (1 2))) '((1 2) (1 5) (2 1)))
+  (check-equal? (g:sort '(3 1 2) '(a b c)) '(b c a))
+  (check-equal? (g:find '(5 6 7) '(7 5 9)) '(2 0 3))   ; absent → length
+  (check-equal? (g:find '(0 1 0 1)) '(1 3)))
+
+(test-case "modifiers"
+  (check-equal? ((g:fold g:sub) '(10 1 2)) 7)          ; (10-1)-2: left fold, (acc item)
+  (check-equal? ((g:fold g:sub) 0 '(1 2)) -3)
+  (check-equal? ((g:scan g:add) '(1 2 3)) '(1 3 6))
+  (check-equal? ((g:each g:mul) 3 '(1 2)) '(3 6))
+  (check-equal? ((g:keep (g:section 1 g:lt)) '(0 1 2 3)) '(2 3))
+  (check-equal? ((g:table g:mul) '(1 2) '(3 4)) '((3 4) (6 8)))
+  (check-equal? ((g:fixpoint (λ (x) (min 10 (* 2 x)))) 1) 10)
+  (check-equal? ((g:power (g:section 2 g:mul) 3) 1) 8)
+  (check-equal? ((g:swap g:sub) 1 10) 9)
+  (check-equal? ((g:also g:sum g:length) '(1 2 3)) '(6 3))
+  (check-equal? ((g:compose g:sum g:ints) "1 2 3") 6))
+
+;; ---- end to end ---------------------------------------------------------------
+;; AoC 2024 day 1 example (answers 11 and 31): a known puzzle to prove the pipeline.
+(define sample "3   4\n4   3\n2   5\n1   3\n3   9\n3   3\n")
+(define aoc2024-day1
+  "# part 1: pair the sorted columns, sum the distances
+   sum mod sub spread each zip sort each zip ints lines
+   # part 2: each left number times how often it appears on the right
+   sum mul spread pick also ( count spread ) zip ints lines")
+
+(test-case "a whole program runs"
+  (check-equal? (run-spelled aoc2024-day1 sample) '(11 31)))
+
+(test-case "helpers defined with `is`, in any order"
+  (check-equal? (run-spelled "slotA lines\nslotA is length" "a\nb\n") '(2)))
+
+(test-case "spell and unspell round-trip"
+  (define pairs '(("🎄" sum) ("❄️" ints) ("1️⃣" digit1) ("2️⃣" digit2) ("➕" add) ("🎁" each)))
+  (define emoji (unspell "sum 12 add each ints\n" pairs))
+  (check-equal? emoji "🎄1️⃣2️⃣➕🎁❄️\n")
+  (check-equal? (map tok-name (car (lex-emoji emoji (glyph-table pairs)))) '(sum 12 add each ints)))
+
+;; ---- solved days: regressions --------------------------------------------------
+;; Every solved day must still produce its known example answers after any
+;; language change.
+(for ([d (solved-days)])
+  (test-case (format "~a examples" (day-tag d))
+    (for ([row (check-day d)])
+      (define-values (stem part got want) (apply values row))
+      (when want (check-equal? got want (format "~a part ~a" stem part))))))

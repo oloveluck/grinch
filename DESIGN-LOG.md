@@ -1,0 +1,96 @@
+# Design log
+
+How the grinch language changed, puzzle by puzzle, and why. Newest last.
+
+## v0: the starting core (2026-12-18, before Day 1)
+
+**Model.** A tacit array language read right to left. Writing functions next to each other
+makes a pipeline (`f g h` = f∘g∘h). A number in front of a term fixes its left argument
+(`3 mod each`). Modifiers bind tighter than pipelines, left to right. Line 1 is part 1, line
+2 part 2; `slot is …` defines a helper.
+
+**Why this shape.** AoC inputs are text that is parsed, reshaped and reduced, which is what
+pipelines say directly. Single-glyph tokens suit point-free code: no variable names to spend
+glyphs on.
+
+**Constructs (64).** 6 parsing, 12 arithmetic/comparison, 15 list, 8 1-modifiers,
+3 2-modifiers, 10 digits, 6 helper slots, 4 structure. Monadic and dyadic uses share one
+glyph where they are one idea (zip: transpose / pair up; windows: pairs / runs of n).
+
+**Benchmark.** AoC 2024 Day 1, as a known puzzle: 11 glyphs per part
+(`sum mod sub spread each zip sort each zip ints lines`).
+
+**Known gaps** (expected to be needed as puzzles harden): conditionals and recursion,
+maps/sets, grid coordinates and neighbours, graph search (BFS/Dijkstra), memoisation,
+cycle detection, intervals, character literals.
+
+## v1: Day 1 "Dusty Shed" (frequency ranking)
+
+**Puzzle class.** Rank items by how often they occur, then combine the top few.
+
+**Gap.** Monadic `count` returned (item count) pairs: frequency data in a shape nothing else
+consumes. Sorting by frequency needed pairs to be taken apart again.
+
+**Change.** Monadic `count` now returns the counts *lined up with `unique`*. Two parallel lists
+compose with what already exists: `count also unique` gives (counts items), and `sort spread`
+(dyadic sort: order y by keys x) ranks items by frequency. No new construct was needed; one was
+made more general.
+
+**Emoji.** The designer's proposed table became live (the owner may override any line) (`lang/glyphs.rktd`), so solvers can write programs.
+
+**Reference.** `product 3 take reverse sort spread count also unique ints`:
+🎆🐔🥛🦌🧸🪅🕯️🥨⭐🍬 (10 glyphs). Ties in frequency are broken arbitrarily; the puzzle does not say.
+
+**Process.** Reference solutions moved to `reference/` so `solve.bb` never copies one into the
+solver's arena.
+
+**Solver attempt 1 (first try, 1 run, $0.10).** Wrote `product 3 take sort spread (sub count) also
+unique ints` (12 glyphs): it sorted by *negated* counts rather than reversing, an idiom the spec
+never showed. Spec fixes from its report: `sort` is now documented as stable; the run section no
+longer names designer-only commands. Its wishes (sort by a key function, descending sort) are
+candidates for a later version, to add once a puzzle needs them rather than on one request.
+
+**Part 2 (least common three): no language change needed.** The part-1 pipeline without the
+negation. Solver attempt 2 solved it first try (4 runs, 0 failed, $0.14) and used grinch itself
+to check for ties. Spec fix: `count`'s doc now states the alignment with `unique` outright (asked
+twice). Open requests, with counts: descending sort ×2, (item count) histogram ×1,
+debug/trace ×1.
+
+## v2: Day 2 "Fulminating Farmland" (cyclic distances over a symbol alphabet)
+
+**Puzzle class.** Map symbols to positions in a fixed alphabet, then fold over successive
+positions with modular arithmetic.
+
+**Gaps.** (1) No constants beyond single numbers: an emoji-only language cannot contain the
+text `roygbv`. (2) No way between characters and numbers. (3) No index-of.
+
+**Changes.**
+- *List constants* (grammar): numbers separated by spaces form one list constant, usable
+  wherever a number fixes a left argument (`1 2 3 f`). Adjacent digits still form one number.
+- *`code`*: character ↔ Unicode code point (pervasive). Together with list constants this is
+  how any text constant is written: `114 111 121 103 98 118` is `roygbv`.
+- *`find`*: `x find y` = index of y in x (length of x if absent), pervasive over y; monadic =
+  indices of truthy items (APL ⍳ and ⍸ in one glyph).
+- `chars` now ignores the trailing newline, like `lines`.
+
+**Reference.** `sum 1 add 6 mod 1 sub swap sub swap spread each windows 0 concat
+114 111 121 103 98 118 find code chars` (24 glyphs).
+
+**Solver attempt 1 (first try, 5 runs, 0 failed, $0.12).** 26 glyphs; same structure as the
+reference, with (d+5) mod 6 in place of the reference's `1 sub swap`. Requests so far:
+descending sort ×2, text constant ×1, right-argument section ×1, adjacent differences ×1,
+(item count) histogram ×1, debug/trace ×1. The emoji-only rule rules out quoted text, but a
+right-section and a differences primitive are general and likely to recur.
+
+**Part 2 (greedy rearrangement): no language change, on purpose.** The natural solution is a
+stateful greedy loop, which v2 cannot express (no conditionals, no update-at-index). But the
+greedy has a closed form, 6(N−1) + m, with m the smallest non-red index present (or 6). The
+reference is `add spread (6 mul 1 sub swap length) also (min 6 concat 0 lt keep) …indices`.
+Left unchanged to see whether a solver finds the insight from the spec alone.
+
+**Solver attempt 2 (first try, 3 runs, 0 failed, $0.18):** it found the same closed form on
+its own and noted it had avoided writing a loop. Lesson: a language without loops pushed the
+solver to the mathematical solution, but harder days will not always have a closed form, so a
+stateful iteration construct is the strongest candidate for v3. Open requests: text constants
+×2, descending sort ×2, stateful loop ×1, right-argument section ×1, adjacent differences ×1,
+min/max default for empty lists ×1, histogram ×1, debug/trace ×1.

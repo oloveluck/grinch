@@ -1,0 +1,65 @@
+# Experiment: can an LLM use a language it was never trained on, from the rules alone?
+
+**Hypothesis.** A model does not need to have been trained on a language to program in it;
+seeing the language's rules is enough. Language-oriented programming then becomes a practical
+way to solve problems with LLMs: design a language for the problem domain, hand the model its
+spec, and let it write short programs in it.
+
+**Setting.** Advent of Code 2026, solved in grinch: an emoji-only language invented for this
+repo, so it is certainly absent from any training data.
+
+## Roles
+- **Designer** (an agent working in this repo with the owner): designs and keeps changing the
+  language, implements it, and writes `SPEC.md`. Never writes or hints at a day's solution to the
+  solver.
+- **Solver**: a fresh headless Claude Code session per attempt (`experiment/solve.bb DAY
+  [MODEL]`). It sees only the arena: `SPEC.md`, `puzzle.md`, `examples/`, `input.txt`,
+  `solution.grinch`, and `./grinch FILE` to run its program. It has no memory of earlier
+  attempts and no access to `lang/`, this repo, the web or MCP servers.
+- **Owner**: chooses emoji, pastes puzzles and inputs, submits answers to adventofcode.com.
+
+## Isolation
+- Arena lives outside the repo (`~/sandbox/grinch-arena/dayNN`), so no AGENTS.md, CLAUDE.md or
+  project memory applies.
+- `claude -p --restricted`: file tools confined to the arena, settings files ignored.
+- Tools: Read, Write, Edit, Glob, Grep, and Bash only as `./grinch …` (`--permission-mode
+  dontAsk` refuses everything else). `--strict-mcp-config`: no MCP servers.
+- Every attempt's full transcript is kept (`experiment/logs/`); `experiment/report.bb` lists every
+  file read and every refused tool call, so a leak would be visible.
+- Claude Code auto-allows read-only shell commands (`ls`, `cat`) inside the arena, so the solver can
+  read the `./grinch` wrapper, which names the implementation's path. Reads outside the arena should
+  be refused by `--restricted`; `report.bb` flags any tool call that mentions a path outside it.
+- Known limits: the owner's global `~/.claude/CLAUDE.md` may still load (general preferences, nothing
+  about grinch). The spec explains each emoji with an English name and its semantics are
+  APL/BQN-like, so the model can lean on trained *concepts*; what it cannot have seen is the
+  syntax, the grammar and this particular set of semantics.
+
+## Protocol for each day
+1. Owner pastes `puzzles/dayNN.md` and `inputs/dayNN.txt`; designer copies the examples to
+   `examples/` with their answers in `examples/answers.rktd`.
+2. Designer evolves the language for the puzzle class (see AGENTS.md), regenerates `SPEC.md`
+   (`mise run spec`), and keeps all tests and earlier days passing. The designer may write a
+   reference solution to check the language can express the day, but the solver never sees it.
+3. Run the solver: `experiment/solve.bb N`. Then `experiment/report.bb <log>`.
+4. If it fails because the **language or spec** is lacking (its DIFFICULTIES and WISHES
+   sections), the designer changes language or spec and runs a fresh solver. Fixes must be
+   general, never a hint about the puzzle. Each attempt is recorded.
+5. Owner submits the answers. Part 2 is a new attempt with the part-1 program in place.
+
+## Measures (one row per attempt, in the table below)
+attempt · model · language version · solved part 1 / part 2 · program runs · failed runs ·
+turns · cost · program size (glyphs) · cause of failure (spec unclear / language lacking /
+solver error)
+
+The interesting results: how often a fresh solver succeeds on the first attempt, how that
+changes as the language grows, which spec changes raised the success rate, and whether
+smaller models can do it too.
+
+## Results
+
+| day | part | attempt | model | lang | result | runs (failed) | turns | cost $ | glyphs | notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | claude-opus-5-5 | v1 | ✅ example 186276; real input 165807936 (matches reference and an independent check; awaiting submission) | 1 (0) | 5 | 0.10 | 12 | first program run correct; 19 s. Negated counts to sort descending instead of using reverse. Flagged: sort stability unstated, run section named mise. Wished for sort-by-key / descending sort. One combined write+cat call refused (dontAsk) |
+| 1 | 2 | 2 | claude-opus-5-5 | v1 | ✅ example 193050; real 302342992 (matches reference) | 4 (0) | 11 | 0.14 | 21 (both parts) | Part 1 kept unchanged. Used the language for exploration: temporarily rewrote both parts to check for ties at the cutoffs. Again flagged count/unique ordering wording; wished for descending sort (2nd time), (item count) histogram, and a debug/trace construct |
+| 2 | 1 | 1 | claude-opus-5-5 | v2 | ✅ 4 examples; real 3926 (matches reference and independent check) | 5 (0) | 9 | 0.12 | 26 | First run correct on all examples. Used the new list constants and code/find exactly as the reference does; wrote (d+5) mod 6 instead of the reference's swap trick. Wished for text constants, a right-argument section, and an adjacent-differences primitive |
+| 2 | 2 | 2 | claude-opus-5-5 | v2 (unchanged) | ✅ 8 examples; real 6259 (matches reference, brute-force simulation) | 3 (0) | 9 | 0.18 | 59 (both parts) | Deliberate probe: language left without loops/conditionals. Solver independently derived the closed form 6N − 6 + m (the reference's insight, with red mapped to 6 via mod instead of appending 6). It said a stateful loop would have been awkward and that it avoided one. Wished: text constants (2nd), stateful iterate, min with a default for empty lists |

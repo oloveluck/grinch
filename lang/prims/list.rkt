@@ -1,0 +1,89 @@
+#lang racket/base
+;; List primitives. Monadic and dyadic forms share a glyph where they are the
+;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
+(require racket/list "core.rkt")
+(provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find)
+
+(define (mono name f) (case-lambda [(x) (f x)] [(x y) ((mono-only name) x y)]))
+
+(define g:sum (mono 'sum (λ (xs) (apply + xs))))
+(define g:product (mono 'product (λ (xs) (apply * xs))))
+(define g:length (mono 'length length))
+(define g:reverse (mono 'reverse reverse))
+(define g:id (case-lambda [(x) x] [(x y) y]))
+
+;; sort: monadic ascending; dyadic `keys sort xs` orders xs by keys.
+(define g:sort
+  (case-lambda
+    [(xs) (sort xs value<?)]
+    [(keys xs) (map cdr (sort (map cons keys xs) value<? #:key car))]))
+
+;; zip: monadic transposes a list of rows; dyadic pairs two lists.
+(define g:zip
+  (case-lambda
+    [(rows) (if (null? rows) '() (apply map list rows))]
+    [(xs ys) (map list xs ys)]))
+
+;; windows : n windows xs = every run of n consecutive items; monadic n = 2.
+(define (windows n xs)
+  (let loop ([xs xs] [acc '()])
+    (if (< (length xs) n)
+        (reverse acc)
+        (loop (cdr xs) (cons (take xs n) acc)))))
+(define g:windows (case-lambda [(xs) (windows 2 xs)] [(n xs) (windows n xs)]))
+
+;; pick: `i pick xs` = item i (0-based, negative from the end; pervades over i).
+;; Monadic: first item.
+(define (pick1 xs i) (list-ref xs (if (negative? i) (+ (length xs) i) i)))
+(define g:pick
+  (case-lambda
+    [(xs) (car xs)]
+    [(i xs) ((pervade1 (λ (j) (pick1 xs j))) i)]))
+
+;; take / drop: n items from the front (negative n: from the back).
+(define (take* n xs) (if (negative? n) (take-right xs (- n)) (take xs n)))
+(define (drop* n xs) (if (negative? n) (drop-right xs (- n)) (drop xs n)))
+(define g:take (case-lambda [(xs) (car xs)] [(n xs) (take* n xs)]))
+(define g:drop (case-lambda [(xs) (cdr xs)] [(n xs) (drop* n xs)]))
+
+;; count: `x count xs` = how often x occurs in xs (pervades over x).
+;; Monadic: occurrence counts lined up with `unique` (first-seen order), so
+;; `count also unique` gives (counts items) and `sort spread` orders by frequency.
+(define (occurrences xs) (for/fold ([h (hash)]) ([x xs]) (hash-update h x add1 0)))
+(define g:count
+  (case-lambda
+    [(xs) (let ([h (occurrences xs)]) (map (λ (k) (hash-ref h k)) (remove-duplicates xs)))]
+    [(x xs) (let ([h (occurrences xs)])
+              (if (list? x) (map (λ (k) (hash-ref h k 0)) x) (hash-ref h x 0)))]))
+
+;; unique: monadic dedupe; dyadic `x unique ys` = 1 if x is a member of ys.
+(define g:unique
+  (case-lambda
+    [(xs) (remove-duplicates xs)]
+    [(x ys) (bool (member x ys))]))
+
+;; range: monadic 0..n-1; dyadic a..b inclusive (counts down if a > b).
+(define g:range
+  (case-lambda
+    [(n) (range n)]
+    [(a b) (if (<= a b) (range a (add1 b)) (range a (sub1 b) -1))]))
+
+;; concat: dyadic appends (atoms are wrapped); monadic flattens one level.
+(define (as-list x) (if (list? x) x (list x)))
+(define g:concat
+  (case-lambda
+    [(xss) (append-map as-list xss)]
+    [(x y) (if (and (string? x) (string? y)) (string-append x y) (append (as-list x) (as-list y)))]))
+
+;; find: `x find y` = index of y in the list x (0-based; length of x if absent),
+;; pervading over y. Monadic: the indices of the truthy items of y.
+(define (index-in xs)
+  (define h (for/fold ([h (hash)]) ([x xs] [i (in-naturals)]) (if (hash-has-key? h x) h (hash-set h x i))))
+  (define n (length xs))
+  (λ (v) (hash-ref h v n)))
+(define g:find
+  (case-lambda
+    [(ys) (for/list ([y ys] [i (in-naturals)] #:when (truthy? y)) i)]
+    [(xs y) (let ([look (index-in xs)])
+              (let go ([v y]) (if (list? v) (map go v) (look v))))]))

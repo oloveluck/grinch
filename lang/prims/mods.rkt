@@ -1,0 +1,84 @@
+#lang racket/base
+;; Modifiers: they take functions (and for `power`, a number) and return a
+;; function. Every result works monadically and dyadically, so a section like
+;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
+(require racket/list "core.rkt")
+(provide g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
+         g:over g:also g:power
+         g:section g:compose)
+
+;; ---- 1-modifiers -----------------------------------------------------------
+
+;; each: map f over a list; dyadic extends a non-list argument.
+(define (g:each f)
+  (case-lambda
+    [(xs) (map f xs)]
+    [(x y) (cond [(and (list? x) (list? y)) (map f x y)]
+                 [(list? y) (map (λ (b) (f x b)) y)]
+                 [else (map (λ (a) (f a y)) x)])]))
+
+;; fold: left fold, f called as (acc item). Monadic starts from the first item.
+(define (fold-left f init xs) (for/fold ([acc init]) ([x xs]) (f acc x)))
+(define (g:fold f)
+  (case-lambda
+    [(xs) (fold-left f (car xs) (cdr xs))]
+    [(init xs) (fold-left f init xs)]))
+
+;; scan: like fold, but keeps every intermediate accumulator.
+(define (scan-left f init xs)
+  (reverse (for/fold ([acc (list init)]) ([x xs]) (cons (f (car acc) x) acc))))
+(define (g:scan f)
+  (case-lambda
+    [(xs) (scan-left f (car xs) (cdr xs))]
+    [(init xs) (cdr (scan-left f init xs))]))
+
+;; table: outer product, rows from the left argument. Monadic: x table x.
+(define (g:table f)
+  (define (outer xs ys) (for/list ([a xs]) (for/list ([b ys]) (f a b))))
+  (case-lambda [(xs) (outer xs xs)] [(xs ys) (outer xs ys)]))
+
+;; fixpoint: apply f until the value stops changing. Dyadic fixes x as left arg.
+(define (iterate-fix g v) (let loop ([v v]) (define w (g v)) (if (equal? v w) v (loop w))))
+(define (g:fixpoint f)
+  (case-lambda [(v) (iterate-fix f v)] [(x v) (iterate-fix (λ (w) (f x w)) v)]))
+
+;; swap: dyadic flips arguments; monadic uses the argument twice (f x x).
+(define (g:swap f) (case-lambda [(x) (f x x)] [(x y) (f y x)]))
+
+;; spread: apply f to the items of a list as its arguments.
+(define (g:spread f)
+  (case-lambda [(xs) (apply f xs)] [(x ys) (apply f x ys)]))
+
+;; keep: filter by predicate f (truthy results kept). Dyadic: (f x item).
+(define (g:keep f)
+  (case-lambda [(xs) (filter (λ (v) (truthy? (f v))) xs)]
+               [(x ys) (filter (λ (v) (truthy? (f x v))) ys)]))
+
+;; ---- 2-modifiers -----------------------------------------------------------
+
+;; over: f over g = preprocess each argument with g, then f.
+(define (g:over f g)
+  (case-lambda [(x) (f (g x))] [(x y) (f (g x) (g y))]))
+
+;; also: f also g = both results, as a two-item list.
+(define (g:also f g)
+  (case-lambda [(x) (list (f x) (g x))] [(x y) (list (f x y) (g x y))]))
+
+;; power: f power n = apply f n times (n is a number, or a function of the argument).
+(define (repeat f n v) (for/fold ([v v]) ([_ (in-range n)]) (f v)))
+(define (g:power f n)
+  (case-lambda
+    [(v) (repeat f (if (procedure? n) (n v) n) v)]
+    [(x v) (repeat (λ (w) (f x w)) (if (procedure? n) (n x v) n) v)]))
+
+;; ---- structure ---------------------------------------------------------------
+
+;; section: `n f` fixes n as f's left argument.
+(define ((g:section n f) y) (f n y))
+
+;; compose: a pipeline `f g h` is f(g(h ...)); the rightmost takes all arguments.
+(define (g:compose . fs)
+  (define rfs (reverse fs))
+  (define first-f (car rfs))
+  (define rest-fs (cdr rfs))
+  (λ args (for/fold ([v (apply first-f args)]) ([f rest-fs]) (f v))))

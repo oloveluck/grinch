@@ -1,0 +1,8 @@
+# AoC inputs and puzzle text are personal / copyrighted: never commit them
+inputs/
+puzzles/
+# generated
+build/
+bin/
+compiled/
+.DS_Store

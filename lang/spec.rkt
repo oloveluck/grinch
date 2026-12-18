@@ -1,0 +1,95 @@
+#lang racket/base
+;; Generates SPEC.md: the complete rules of grinch, and the ONLY thing a solver
+;; agent sees about the language. Built from the registry and glyphs.rktd, so it
+;; cannot drift from the implementation.
+(require racket/string racket/list racket/format "registry.rkt" "lexer.rkt" "spell.rkt")
+(provide spec-markdown)
+
+(define role-titles
+  '((fn    "Functions" "Called with one argument y (monadic, written `f y`) or two arguments x and y (dyadic, written `x f y`). Each entry gives the meanings that exist; using a missing one is an error.")
+    (mod1  "1-modifiers" "Postfix: written after the function they modify, `f M`. The result is a function.")
+    (mod2  "2-modifiers" "Infix: `f M g`. The right operand is one function or a number. The result is a function.")
+    (digit "Digits" "Adjacent digit glyphs (no space between) form one decimal number. A space separates two numbers.")
+    (slot  "Helper names" "Name a helper function: a line `NAME IS <pipeline>`. Use NAME like any function, on any line (before or after its definition).")
+    (open  "Structure" "")
+    (close #f #f) (is #f #f) (note #f #f)))
+
+(define (glyph-of pairs)
+  (define h (for/hasheq ([p pairs]) (values (cadr p) (car p))))
+  (λ (name) (hash-ref h name #f)))
+
+(define (cell s) (string-replace s "|" "\\|"))
+
+;; spec-markdown : -> String
+(define (spec-markdown [pairs (load-glyphs)])
+  (define g (glyph-of pairs))
+  (define (show name) (or (g name) (format "(no emoji: ~a)" name)))
+  (define (emoji-of-spelled s)
+    (with-handlers ([exn:fail? (λ (e) #f)]) (unspell s pairs)))
+  (define example-spelled
+    "sum mod sub spread each zip sort each zip ints lines\nsum mul spread pick also ( count spread ) zip ints lines")
+  (define example-emoji (emoji-of-spelled example-spelled))
+  (string-append
+   "# The grinch language\n\n"
+   "This document is the complete definition of grinch. Programs are written only in the\n"
+   "emoji listed below; spaces and line breaks are layout. Any other character is an error.\n\n"
+   "## Programs\n\n"
+   "- A program is a file of lines. Blank lines are ignored.\n"
+   "- The first line that is not a helper definition is **part 1**, the second is **part 2**.\n"
+   "  Each is a function; it is called with the whole puzzle input as one string, and its\n"
+   "  result is printed.\n"
+   (format "- `~a` starts a comment: the rest of the line is ignored.\n" (show 'note))
+   (format "- `NAME ~a pipeline` on its own line defines a helper (see Helper names).\n\n" (show 'is))
+   "## Grammar and evaluation\n\n"
+   "```\n"
+   "line     := NAME IS pipeline | pipeline\n"
+   "pipeline := item item ...           composition, applied right to left\n"
+   "item     := constant? term          a constant fixes the term's LEFT argument\n"
+   "constant := number number ...       one number, or several (separated by spaces) = a list\n"
+   "term     := atom (M1 | M2 operand)*  modifiers apply left to right\n"
+   "operand  := atom | number\n"
+   "atom     := function | NAME | OPEN pipeline CLOSE\n"
+   "```\n\n"
+   "1. **Pipelines.** `f g h` means f(g(h(x))): the rightmost function receives the argument(s),\n"
+   "   each one to its left receives the previous result. If a pipeline is called with two\n"
+   "   arguments, only its rightmost function gets both.\n"
+   "2. **Sections.** A constant before a term fixes the term's left argument: `3 f` means\n"
+   "   y ↦ (3 f y). It applies to the whole term including its modifiers: `0 f fold` is\n"
+   "   y ↦ (0 (f fold) y), a fold with initial value 0. Several numbers separated by spaces\n"
+   "   form one list constant: `1 2 3 f` means y ↦ ((1 2 3) f y). There is no other way to\n"
+   "   write a list, text or character constant; build those from numbers (e.g. with code).\n"
+   "3. **Modifiers** bind tighter than pipelines and are applied left to right:\n"
+   "   `f M1 M2` is (f M1) M2; `f A g M1` is ((f A g) M1). To modify a whole pipeline, group it.\n"
+   "4. **Monadic vs dyadic.** Every function and modifier result accepts one or two\n"
+   "   arguments. One argument: the monadic meaning. Two (x, y): the dyadic meaning `x f y`.\n"
+   "5. **Pervasion.** Arithmetic and comparison functions reach into nested lists: list with\n"
+   "   list pairs items up (lengths must match), list with a single value applies it to each.\n\n"
+   "## Values\n\n"
+   "Exact integers (unbounded), characters, strings, and lists of values (nested freely). There are\n"
+   "no booleans: comparisons return 1 or 0. Truthy means anything except 0, the empty list and\n"
+   "the empty string.\n\n"
+   (format "Brackets: `~a` opens a group and `~a` closes it.\n\n" (show 'open) (show 'close))
+   (string-append*
+    (for/list ([r '(fn mod1 mod2 digit slot)])
+      (define info (assq r role-titles))
+      (define es (filter (λ (e) (eq? (entry-role e) r)) registry))
+      (string-append
+       (format "## ~a\n\n~a\n\n" (cadr info) (caddr info))
+       "| emoji | name | meaning |\n|---|---|---|\n"
+       (string-append*
+        (for/list ([e es])
+          (format "| ~a | ~a | ~a |\n" (show (entry-name e)) (entry-name e) (cell (entry-doc e)))))
+       "\n")))
+   "Names in the tables are for explanation only; programs contain the emoji.\n\n"
+   "## Worked example\n\n"
+   "Input: two columns of integers. Part 1: sort each column, pair them up, sum the absolute\n"
+   "differences. Part 2: sum of each left number times how often it occurs in the right column.\n\n"
+   (if example-emoji
+       (format "```\n~a\n```\n\n" example-emoji)
+       "")
+   "Read right to left, part 1 is: lines → ints of each line → zip (transpose into two columns)\n"
+   "→ sort each column → zip (pair them back up) → subtract within each pair (sub spread, each)\n"
+   "→ absolute value (monadic mod) → sum.\n\n"
+   "## Running a program\n\n"
+   "You are given a command that runs your program on an input file and prints each part.\n"
+   "Errors give the line and column of the offending glyph.\n"))

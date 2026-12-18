@@ -1,0 +1,59 @@
+[tools]
+racket = "9.3"
+babashka = "1.13.230"
+clj-kondo = "2026.12.07"
+
+[tasks.setup]
+description = "Compile the grinch implementation"
+run = "raco make lang/cli.rkt tests/all-test.rkt"
+
+[tasks.test]
+description = "Run unit tests and every solved day's examples"
+depends = ["setup"]
+run = "raco test tests"
+
+[tasks.run]
+description = "Run a day on its real input"
+usage = 'arg "<day>"'
+run = 'racket lang/cli.rkt run ${usage_day}'
+
+[tasks.example]
+description = "Run a day on its examples and check the answers"
+usage = 'arg "<day>"'
+run = 'racket lang/cli.rkt example ${usage_day}'
+
+[tasks.build]
+description = "Compile a day to a native binary in bin/"
+usage = 'arg "<day>"'
+run = 'racket lang/cli.rkt build ${usage_day}'
+
+[tasks.spell]
+description = "Show a day's emoji program in abstract names"
+usage = 'arg "<day>"'
+run = 'racket lang/cli.rkt spell ${usage_day}'
+
+[tasks.unspell]
+description = "Turn solutions/dayNN.spelled into solutions/dayNN.grinch"
+usage = 'arg "<day>"'
+run = 'racket lang/cli.rkt unspell ${usage_day}'
+
+[tasks.glyphs]
+description = "List every construct and its emoji"
+run = "racket lang/cli.rkt glyphs"
+
+[tasks.check]
+description = "Every solved day against its example answers"
+run = "racket lang/cli.rkt check"
+
+[tasks.stats]
+description = "Program size and run time per solved day"
+run = "racket lang/cli.rkt stats"
+
+[tasks.spec]
+description = "Regenerate SPEC.md (the solver's only view of the language)"
+run = "racket lang/cli.rkt spec"
+
+[tasks.reglyph]
+description = "After changing emoji: rewrite saved programs from the old table (git show HEAD:lang/glyphs.rktd > old.rktd)"
+usage = 'arg "<old_table>"'
+run = 'racket lang/cli.rkt reglyph ${usage_old_table}'
