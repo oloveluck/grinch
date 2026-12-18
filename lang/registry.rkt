@@ -55,6 +55,8 @@
         '(unique "monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0")
         '(range "monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y)")
         '(concat "monadic: join a list of lists into one list; a list of characters and strings joins into one string. dyadic: x followed by y (single values are treated as one-item lists; two strings join)")
+        '(near "dyadic: x near g, for a grid g (a list of rows): a grid of the same shape whose every cell is the list of that cell's 4 neighbours in the order up, right, down, left; a neighbour outside the grid is x. monadic: the same, but neighbours outside the grid are left out (so border cells have 2 or 3)")
+        '(in "dyadic: 1 if x is an item of the list y (or a character of the text y), else 0. The whole x is looked for: a list x is one item, not several")
         '(find "dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of the list y; if y is a grid (a list of lists), the positions r + c·i of its truthy cells, row by row")
         '(turn "monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns")
         '(parts "monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y)")

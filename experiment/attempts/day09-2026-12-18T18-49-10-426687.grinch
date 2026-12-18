@@ -1,0 +1,14 @@
+💌 a cell is (up right down left): 1 connected, minus 1 not connected, 0 unknown
+💌 tile to cell
+🐻‍❄️ 🏷️ 🕊️ 💚🤶 🔢 🕊️🕊️🕊️🕊️ 🍐🍐🍐🍐 🐔🍐🐔🍐 🍐🐔🍐🐔 🍐🐔🐔🍐 🍐🍐🐔🐔 🐔🐔🍐🍐 🐔🍐🍐🐔 🔔🤶 🐦‍⬛🪿 🐔💍 🍐🕊️🐦‍⬛ 🐦‍⬛💍 🦢❄️ 💍💍 🦢🪿 🦢🐦‍⬛ 🌟 📮
+💌 fill a cell: two connected makes the rest minus 1, two unconnected makes the rest 1
+🐧 🏷️ 🎄 🎅🍭🌛 💚🪅🌛 🕊️ 🧤 🛍️ 🕊️ 🧤 💚 🎋 🕊️ 🧤 🛍️ 🕊️ 🧤 🌜 🌜 🕊️ 🎄
+💌 what the neighbours say about each cell
+🦭 🏷️ 🌛 🕊️ 🐔 ❄️ 🍐 🔔🎁 🌜🎁🎁 🏘️🪅🌛 💚 🍐 🍐 🍐 🍐 🧑‍🎄 🎋 👼 🌜
+💌 cell to base time, 0 if not fully known
+🦊 🏷️ 🕊️ 🐔 💍 🦢 🍐🍐 🍐🐔 ❄️ 🔔🤶 🐔🍐🐔🍐 🍐🐔🍐🐔 🍐🐔🐔🍐 🍐🍐🐔🐔 🐔🐔🍐🍐 🐔🍐🍐🐔 🌟 🧮 🕊️ 🎅
+💌 position factors
+🦉 🏷️ 🎅🍽️🪅🌛 🍐 🎅 🚂 🧣 🎋 🍐❄️❄️❄️ 🎄 🚂 🧣 🔔 🌜
+💌 propagate until nothing changes
+🐿️ 🏷️ 🌛 🐧🎁🎁 🎄 🎅🍭🦭 🌜☃️
+🛍️ 🧶 🎄🍭🦉 🦊🎁🎁 🐿️ 🐻‍❄️🎁🎁 🍫

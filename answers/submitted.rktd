@@ -8,4 +8,5 @@
  ("day05" 27059 41879145)
  ("day06" 787 (32 50))
  ("day07" (18890 14567) (10034 12343))
- ("day08" "wwqbhmqjcgmbhjcg" "hjcmgwqbhjjqmgwq"))
+ ("day08" "wwqbhmqjcgmbhjcg" "hjcmgwqbhjjqmgwq")
+ ("day09" 7963537566))

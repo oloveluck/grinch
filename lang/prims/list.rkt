@@ -2,7 +2,7 @@
 ;; List primitives. Monadic and dyadic forms share a glyph where they are the
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
-(provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
+(provide g:near g:in g:sum g:product g:length g:reverse g:sort g:zip g:windows
          g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group g:digits g:undigits g:replace g:flip)
 
 ;; digits: `b digits n` = the base-b digits of the natural number n, most significant first
@@ -140,6 +140,31 @@
                (apply string-append (map (λ (v) (if (char? v) (string v) v)) xss))   ; text joins into text
                (append-map as-list xss))]
     [(x y) (if (and (string? x) (string? y)) (string-append x y) (append (as-list x) (as-list y)))]))
+
+;; near: the 4-neighbourhood of every cell of a grid (a list of rows), in the order
+;; up, right, down, left. Dyadic `x near g`: cells outside the grid are x. Monadic: cells
+;; outside are left out, so border cells have fewer than 4 neighbours. (v17)
+(define (near-grid fill? fill g)
+  (define rows (list->vector (map list->vector g)))
+  (define h (vector-length rows))
+  (define (cell r c)
+    (if (and (< -1 r h) (< -1 c (vector-length (vector-ref rows r))))
+        (list (vector-ref (vector-ref rows r) c))
+        (if fill? (list fill) '())))
+  (for/list ([r h])
+    (for/list ([c (vector-length (vector-ref rows r))])
+      (append (cell (- r 1) c) (cell r (+ c 1)) (cell (+ r 1) c) (cell r (- c 1))))))
+(define g:near
+  (case-lambda
+    [(g) (near-grid #f #f g)]
+    [(x g) (near-grid #t x g)]))
+
+;; in: `x in y` = 1 if x is an item of the list y (or a character of the text y), else 0.
+;; Whole values are compared: x is not taken apart. (v17)
+(define g:in
+  (case-lambda
+    [(x y) (if (member x (if (string? y) (string->list y) y)) 1 0)]
+    [(y) ((dyad-only 'in) y)]))
 
 ;; find: `x find y` = index of y in the list x (0-based; length of x if absent),
 ;; pervading over y. Monadic: the indices of the truthy items of y.

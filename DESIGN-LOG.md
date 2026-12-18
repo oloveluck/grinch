@@ -297,3 +297,16 @@ is "least n with T(n) > q": a monotone search over an astronomically large range
 Stats: day 8 = 186 glyphs, 24 ms. Solver: 3 runs, 1 failure (pick on text).
 Open, by count: named values / dyadic fork (×5), right sections (×1 explicit, many swaps),
 exponent notation for big constants (×1).
+
+## v17: near and in (Day 9)
+
+Day 9 deduces damaged pipe shapes on a 140×140 grid from their neighbours until nothing
+changes: local constraint propagation, the grid version of a cellular automaton.
+- New *`near`* 🏘️: every cell's four neighbours (up, right, down, left) as a grid of lists,
+  with a fill value outside the grid (dyadic) or without the missing ones (monadic). This
+  covers flood fills, life-like automata and propagation, which recur on grid days.
+- New *`in`* 🎟️: whole-value membership.
+Stats: day 9 = 130 glyphs, 0.7 s (solver); reference 2.1 s.
+The solver's own state (per direction: yes/no/unknown) beat my candidate-set reference.
+Next candidates, by count: negative constants (×4), punctuation constants (×2), a lookup
+table with default (×1), a per-cell grid modifier (×1), named values (×5, still open).

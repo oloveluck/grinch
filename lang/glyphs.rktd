@@ -51,7 +51,9 @@
  ("⭐" unique)     ; only one star on top
  ("🚂" range)      ; a toy train of carriages
  ("🧶" concat)     ; knit it together
- ("🌟" find)       ; the guiding star finds where it is (v2)
+ ("🌟" find)
+ ("🏘️" near)       ; the neighbours carolling door to door (v17)
+ ("🎟️" in)         ; on the guest list (v17)       ; the guiding star finds where it is (v2)
  ("🧭" turn)       ; turning the sleigh (v5)
  ("🗺️" parts)      ; the map gives row and column (v5)
  ("⛪" group)      ; the congregation gathers by family (v7)

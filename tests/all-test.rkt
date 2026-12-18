@@ -138,6 +138,15 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "near and in (v17)"
+  (define g '((1 2 3) (4 5 6)))
+  (check-equal? (g:near 0 g) '(((0 2 4 0) (0 3 5 1) (0 0 6 2)) ((1 5 0 0) (2 6 0 4) (3 0 0 5))))
+  (check-equal? (g:near g) '(((2 4) (3 5 1) (6 2)) ((1 5) (2 6 4) (3 5))))
+  (check-equal? (g:in 2 '(1 2 3)) 1)
+  (check-equal? (g:in '(1 2) '(1 2 3)) 0)
+  (check-equal? (g:in '(1 2) '((1 2) 3)) 1)
+  (check-equal? (g:in #\b "abc") 1))
+
 (test-case "bisect (v16)"
   (check-equal? ((g:bisect (λ (n) (g:gt (* n n) 1000000000000000000000))) 0) 31622776602)
   (check-equal? ((g:bisect (λ (n) (g:gt n 4))) 0) 5)
