@@ -1,0 +1,12 @@
+💌 Input to these helpers is a grid of character codes: # is 35, @ is 64, S is 83
+💌 graph of walkable cells; shelter positions; robot positions
+🐧 🏷️ 🕸️ 🐔💍 🧦
+🐻‍❄️ 🏷️ 🌟 🐄🐔 🧤
+🦭 🏷️ 🌟 🪿🐦‍⬛ 🧤
+💌 bfs distances from each robot; indices of the shelters among the nodes
+🦊 🏷️ 🐾🎁🪅🌛🐧🎋🦭🌜
+🦉 🏷️ 🌟🪅🌛🪩🐧🎋🐻‍❄️🌜
+💌 cost matrix robots x shelters; mod 1000000 turns unreachable (-1) into 999999
+🐿️ 🏷️ 🍐❄️❄️❄️❄️❄️❄️ 🍗 🔔🤶🎠🪅🌛🦊🎋🦉🌜
+💌 product over regions of the cheapest matching
+🎆 🌛🤝🐿️📮🍫🌜🎁 ✉️

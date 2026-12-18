@@ -325,3 +325,15 @@ components.
 Stats: day 9 = 286 glyphs, 2.3 s (solver); reference 4.2 s, part 1 rewritten to 0.8 s.
 Next candidates: negative constants (×5), a grid of positions (×2), a debug/trace construct
 (×2), named values / dyadic fork (×6), punctuation constants (×3).
+
+## v19: lattice and assign (Day 10)
+
+Day 10 sends robots through mazes to distinct shelters with the fewest total moves. Because
+robots are interchangeable, it is shortest paths plus a minimum-cost matching.
+- New *`lattice`* 🕸️: the graph of a grid's truthy cells (positions, 4-neighbour links), so
+  `bfs`, `comps` and `at` work on any maze without building the graph by hand.
+- New *`assign`* 🤝: minimum-cost assignment of rows to distinct columns (Hungarian method),
+  exact and polynomial; tested against brute force on 40 random matrices.
+Stats: day 10 = 64 glyphs, 7 ms (solver); reference 19 ms.
+Next candidates: negative constants (×6), symbol/punctuation constants (×4), bfs as a map /
+a distance matrix (×1), named values (×6).

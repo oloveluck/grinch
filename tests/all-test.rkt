@@ -138,6 +138,27 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "lattice and assign (v19)"
+  (define l (g:lattice '((1 1 0) (0 1 1))))
+  (check-equal? (g:nodes l) (list 0 0+i 1+i 1+2i))
+  (check-equal? (g:at l 0+i) (list 0 1+i))
+  (check-equal? (g:bfs l 0) '(0 1 2 3))
+  (check-equal? (g:assign '((4 1 3) (2 0 5) (3 2 2))) 5)
+  (check-equal? (g:assign '((1 9) (9 1) (5 5))) 2)            ; more rows than columns
+  (check-equal? (g:assign '((7 3 9 1))) 1)
+  (check-equal? (g:assign '((10 19 8 15) (10 18 7 17) (13 16 9 14) (12 19 8 18))) 49)
+  (define (brute m)                                   ; every injection of rows into columns
+    (let go ([rows m] [free (range (length (car m)))])
+      (if (null? rows) 0
+          (for/fold ([best +inf.0]) ([j free])
+            (min best (+ (list-ref (car rows) j) (go (cdr rows) (remove j free))))))))
+  (for ([seed 40])
+    (random-seed seed)
+    (define n (+ 1 (random 5)))
+    (define w (+ n (random 3)))
+    (define m (for/list ([_ n]) (for/list ([_ w]) (random 30))))
+    (check-equal? (g:assign m) (inexact->exact (brute m)))))
+
 (test-case "comps (v18)"
   (define m (g:dict (list (list 5 (list 1)) (list 2 (list 3)) (list 4 '()) (list 3 '()))))
   (define c (g:comps m))
