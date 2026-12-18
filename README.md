@@ -20,7 +20,7 @@ solver wrote:
 🎆 🐔🥛 🧸🪅 🌛💚🕯️🌜🥨⭐ 🍬
 ```
 
-Read right to left, that is (`mise run spell 1` translates it):
+Read right to left, that is (`racket lang/cli.rkt spell 1` translates it):
 
 ```
 product 3 take sort spread ( sub count ) also unique ints
@@ -38,12 +38,12 @@ A grinch program isn't interpreted. The compiler turns it into a Racket module, 
 no grinch and no repo. It does need the puzzle input, which it does not explain.
 
 ```sh
-mise run build 1                     # compiles solutions/day01.grinch to bin/day01
+racket lang/cli.rkt build 1          # compiles solutions/day01.grinch to bin/day01
 ./bin/day01 inputs/day01.txt         # reads the input file…
 ./bin/day01 < inputs/day01.txt       # …or standard input
 ```
 
-The binary prints `part 1: …` and `part 2: …`. `mise run verify` builds the binary for every
+The binary prints `part 1: …` and `part 2: …`. `racket lang/cli.rkt verify` builds the binary for every
 day and checks each one against the answers adventofcode.com accepted. Today all 12 pass.
 
 ## Agentic language-oriented programming
@@ -107,21 +107,26 @@ The full analysis is in `EXPERIMENT.md` ("Analysis").
 
 ## Running it later
 
-Everything still compiles and still solves every puzzle it was written for: `mise run check` runs
-every saved program on its examples and real input and compares the results with the answers
-adventofcode.com accepted. `mise run verify` goes further: it builds a native binary for every day
-and checks those too.
+All you need is Racket 9.3, the full distribution from racket-lang.org (Minimal Racket lacks
+libraries grinch uses). Everything still compiles and still solves every puzzle it was written
+for: `check` runs every saved program on its examples and real input and compares the results
+with the answers adventofcode.com accepted. `verify` goes further: it builds a native binary for
+every day and checks those too.
 
 ```sh
-cd ~/sandbox/grinch
-mise install            # Racket 9.3, babashka, clj-kondo (pinned in mise.toml)
-mise run setup          # compile the implementation
-mise run check          # every saved program: examples + real input vs. accepted answers
-mise run verify         # build every day's native binary and check it against the answers
-mise run run 2          # one day on its real input
-mise run spell 2        # read a .grinch program in construct names
-mise run build 2        # native binary: ./bin/day02 inputs/day02.txt
+raco make lang/cli.rkt            # compile the implementation
+racket lang/cli.rkt check         # every saved program: examples + real input vs. accepted answers
+racket lang/cli.rkt verify        # build every day's native binary and check it against the answers
+racket lang/cli.rkt run 2         # one day on its real input
+racket lang/cli.rkt spell 2       # read a .grinch program in construct names
+racket lang/cli.rkt build 2       # native binary: ./bin/day02 inputs/day02.txt
+raco test tests                   # the unit tests
 ```
+
+If you use [mise](https://mise.jdx.dev), `mise install` installs the pinned Racket, and
+`mise run <command>` is a shortcut for `racket lang/cli.rkt <command>` (`mise tasks` lists
+them). The solver harness in `experiment/` also needs [babashka](https://babashka.org) and the
+`claude` CLI. Nothing else does.
 
 Where things live:
 
@@ -130,7 +135,7 @@ Where things live:
 - `answers/submitted.rktd`: the answers adventofcode.com accepted.
 - `inputs/`, `puzzles/`: local only (git-ignored), because AoC inputs are personal. Without them
   `check` still runs every example.
-- `SPEC.md`: the language definition, and the only thing a solver ever sees (`mise run spec`
+- `SPEC.md`: the language definition, and the only thing a solver ever sees (`racket lang/cli.rkt spec`
   regenerates it). It's deliberately dry: changing its tone would change the experiment.
 - `experiment/`: the solver launcher (`solve.bb`), the transcript summariser (`report.bb`), and
   every attempt's program and transcript. Transcripts quote puzzle inputs, so keep this repo
@@ -142,10 +147,10 @@ The language changed 23 times, so an old program may need the language it was wr
 version is a git tag (`lang-v1`, `lang-v2`, …):
 
 ```sh
-git worktree add /tmp/grinch-v2 lang-v2 && cd /tmp/grinch-v2 && mise run setup && mise run check
+git worktree add /tmp/grinch-v2 lang-v2 && cd /tmp/grinch-v2 && raco make lang/cli.rkt && racket lang/cli.rkt check
 ```
 
-Binaries built with `mise run build N` are self-contained (they link only macOS system
+Binaries built with `racket lang/cli.rkt build N` are self-contained (they link only macOS system
 libraries) and keep working without Racket installed.
 
 ## Changing emoji
@@ -155,6 +160,6 @@ emoji, rewrite every saved program from the old table to the new one, then confi
 
 ```sh
 git show HEAD:lang/glyphs.rktd > /tmp/old-glyphs.rktd
-mise run reglyph /tmp/old-glyphs.rktd
-mise run check
+racket lang/cli.rkt reglyph /tmp/old-glyphs.rktd
+racket lang/cli.rkt check
 ```
