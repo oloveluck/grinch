@@ -1,6 +1,6 @@
 # grinch
 
-An emoji-only programming language, written in Racket, for Advent of Code 2026. An agent designed
+An emoji-only programming language for Advent of Code 2026. An agent designed
 it, kept changing it as the puzzles got harder, and fresh agents that had never seen it solved every
 puzzle in it from its spec alone. The protocol and results are in `EXPERIMENT.md`; how the language
 changed and why is in `DESIGN-LOG.md`.
