@@ -214,3 +214,16 @@ exceed four digits does nothing: a closure (`fixpoint`) with a conditional cap.
 Stats: day 5 = 166 glyphs, 0.5 s. Solver: first try, 2 runs, 0 failures; it did not use `by`.
 Next candidates: a reachable-set / BFS closure (×1), if/else spelled more directly (the solver
 did not find `by` as one), helpers with parameters (×1), char constants (×5), flat-map (×1).
+
+## v11: graphs (Day 6)
+
+Day 6 gives only the wiring of a square grid of lights and asks for the centre light: the
+first graph puzzle. The language had no graph value and no search.
+- New value: a **graph** (node → sorted neighbours), one value rather than a list.
+- New *`graph`* 💡 (rows `node n1 n2 …`, undirected; dyadic truthy x: directed), *`nodes`* 🪩
+  (sorted; per-node results align with it), *`next`* 🧵 (neighbours), *`bfs`* 🐾 (steps from a
+  node or nearest of several, aligned with `nodes`, −1 if unreachable).
+- `across` now says when its list side is not a list (the solver's one failure).
+Stats: day 6 = 41 glyphs, 7 ms. Solver: 3 runs, 1 failure.
+Next candidates: argmin/argmax (×1), unsigned ints or split on a character (×1, `ints` reads a
+separator dash as minus), all-pairs distances / eccentricity (×1), char constants (×5).

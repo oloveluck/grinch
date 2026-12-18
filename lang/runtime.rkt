@@ -1,8 +1,8 @@
 #lang racket/base
 ;; Everything a compiled .grinch program needs at run time.
 (require racket/port racket/string
-         "prims/core.rkt" "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt")
-(provide (all-from-out "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt")
+         "prims/core.rkt" "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt" "prims/graph.rkt")
+(provide (all-from-out "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt" "prims/graph.rkt")
          g:main show g:named explain-error)
 
 ;; g:named : String Procedure -> Procedure

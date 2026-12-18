@@ -43,7 +43,10 @@
 
 ;; across: dyadic: f(x_i, y) for every item of the list x, with y fixed. Monadic: like each.
 (define (g:across f)
-  (case-lambda [(xs) (map f xs)] [(xs y) (map (λ (x) (f x y)) xs)]))
+  (define (need-list v side)
+    (unless (list? v) (error 'grinch "across: the ~a argument must be a list, got ~a" side v)))
+  (case-lambda [(xs) (need-list xs "right") (map f xs)]
+               [(xs y) (need-list xs "left") (map (λ (x) (f x y)) xs)]))
 
 ;; fold: left fold, f called as (acc item). Monadic starts from the first item.
 (define (fold-left f init xs) (for/fold ([acc init]) ([x xs]) (f acc x)))

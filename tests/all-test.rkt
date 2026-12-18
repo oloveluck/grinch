@@ -132,6 +132,17 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "graphs (v11)"
+  ;; the example grid  4-9-2 / 1-6-5 / 3-8-7
+  (define g (g:graph '((7 8) (6 9 8) (1 4 6) (5 7 6 2) (9 2 4) (3 1) (8 3))))
+  (check-equal? (g:nodes g) '(1 2 3 4 5 6 7 8 9))
+  (check-equal? (g:next g 6) '(1 5 8 9))
+  (check-equal? (g:next g '(3 7)) '((1 8) (5 8)))
+  (check-equal? (g:bfs g 4) '(1 2 2 0 3 2 4 3 1))
+  (check-equal? (g:bfs g '(4 7)) '(1 2 2 0 1 2 0 1 1))
+  (check-equal? (g:bfs (g:graph '((1 2) (3 4))) 1) '(0 1 -1 -1))
+  (check-equal? (g:next (g:graph 1 '((1 2)))) '((2) ())))
+
 (test-case "by: a selector picks a branch, which sees both arguments (v10)"
   (define cap (g:by (g:fan (λ (x y) y) (λ (x y) x)) (λ (x y) (g:lt 9999 y))))
   (check-equal? (cap 8192 16384) 8192)
@@ -168,7 +179,8 @@
   (check-equal? (g:group '(5 3 5)) '((5 5) (3)))
   (check-equal? ((g:across g:take) '(1 2) '(a b c)) '((a) (a b)))   ; y fixed, x varies
   (check-equal? ((g:across g:add) '(1 2) '(10 20)) '((11 21) (12 22)))
-  (check-equal? (g:sub '(5 6) '(1)) '(4)))                          ; still: shorter list wins
+  (check-equal? (g:sub '(5 6) '(1)) '(4))                           ; still: shorter list wins
+  (check-exn #rx"across: the left argument must be a list" (λ () ((g:across g:add) 3 '(1 2)))))
 
 (test-case "robustness (v6)"
   (check-equal? (g:drop 5 '(1 2)) '())
