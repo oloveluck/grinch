@@ -132,6 +132,13 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "group and across (v7)"
+  (check-equal? (g:group '(1 0 1 2) '(a b c d)) '((a c) (b) (d)))
+  (check-equal? (g:group '(5 3 5)) '((5 5) (3)))
+  (check-equal? ((g:across g:take) '(1 2) '(a b c)) '((a) (a b)))   ; y fixed, x varies
+  (check-equal? ((g:across g:add) '(1 2) '(10 20)) '((11 21) (12 22)))
+  (check-equal? (g:sub '(5 6) '(1)) '(4)))                          ; still: shorter list wins
+
 (test-case "robustness (v6)"
   (check-equal? (g:drop 5 '(1 2)) '())
   (check-equal? (g:drop -5 '(1 2)) '())

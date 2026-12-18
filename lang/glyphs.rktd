@@ -54,12 +54,14 @@
  ("🌟" find)       ; the guiding star finds where it is (v2)
  ("🧭" turn)       ; turning the sleigh (v5)
  ("🗺️" parts)      ; the map gives row and column (v5)
+ ("⛪" group)      ; the congregation gathers by family (v7)
  ("🧺" box)        ; a Christmas hamper holds things (v3)
  ("👼" id)
  ("🧑‍🎄" left)      ; Mx Claus, on the left (v6)         ; the angel leaves it untouched
 
  ;; 1-modifiers: wrapping presents
  ("🎁" each)       ; a present for everyone
+ ("🎠" across)     ; the carousel takes each rider past the same view (v7)
  ("🎀" fold)       ; tie it all into one bow
  ("📦" scan)       ; unboxing step by step
  ("🍽️" table)      ; Christmas dinner: everyone with everyone

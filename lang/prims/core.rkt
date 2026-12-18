@@ -4,6 +4,8 @@
 (provide truthy? bool pervade1 pervade2 mono-only dyad-only value<? map2-short)
 
 ;; map2-short : (A B -> C) (listof A) (listof B) -> (listof C)   stops at the shorter list
+;; (No one-item extension: it contradicts shift-and-compare on grids, where a shifted grid
+;; can be down to one row. Mapping over x with y fixed is the `across` modifier.)
 (define (map2-short f xs ys)
   (let loop ([xs xs] [ys ys] [acc '()])
     (if (or (null? xs) (null? ys)) (reverse acc) (loop (cdr xs) (cdr ys) (cons (f (car xs) (car ys)) acc)))))

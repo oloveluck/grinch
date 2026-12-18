@@ -3,7 +3,7 @@
 ;; function. Every result works monadically and dyadically, so a section like
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
-(provide g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
+(provide g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
          g:over g:also g:power g:with
          g:section g:compose)
 
@@ -16,6 +16,10 @@
     [(x y) (cond [(and (list? x) (list? y)) (map2-short f x y)]
                  [(list? y) (map (λ (b) (f x b)) y)]
                  [else (map (λ (a) (f a y)) x)])]))
+
+;; across: dyadic: f(x_i, y) for every item of the list x, with y fixed. Monadic: like each.
+(define (g:across f)
+  (case-lambda [(xs) (map f xs)] [(xs y) (map (λ (x) (f x y)) xs)]))
 
 ;; fold: left fold, f called as (acc item). Monadic starts from the first item.
 (define (fold-left f init xs) (for/fold ([acc init]) ([x xs]) (f acc x)))

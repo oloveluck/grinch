@@ -163,3 +163,17 @@ adopted. Most failures were defects in the language, fixed in v6.
   the `id swap` trick for it.
 Requests still open: nested list constants (×1), text constants (×2), shift-with-fill (×1),
 descending sort (×2), histogram (×1).
+
+## v7: group and across (Day 4)
+
+Day 4 part 1: find the smallest period of a string with wildcards: the positions with the same
+index mod p must agree on their known characters. The language lacked a way to collect items by
+a key, and a way to map over one argument with the other fixed.
+- New *`group`* ⛪: `keys group values` collects values by key, one list per distinct key, in
+  the order of `unique keys` (lines up with `unique` and `count`). Monadic: equal items together.
+- New 1-modifier *`across`* 🎠: `xs f across y` = f(x, y) for every x, with the whole y.
+- Tried and reverted: APL-style extension of one-item lists in pairing. It broke the Day 3
+  reference (shifted grids can be one row), so the explicit `across` replaced it.
+Stats: day 4 = 48 glyphs, 36 ms. Solver: first try, 2 runs, 0 failures.
+Requests still open: text constants (×3), first-index-where (×1), all (×1), dyadic fork (×1),
+descending sort (×2), nested list constants (×1).

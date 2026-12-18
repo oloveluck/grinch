@@ -3,7 +3,15 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group)
+
+;; group: `keys group values` = the values collected by key, one list per distinct key, in the
+;; order `unique keys` gives (so it lines up with `unique` and `count`). Monadic: y group y.
+(define (group-by keys vals)
+  (define h (for/fold ([h (hash)]) ([k keys] [v vals]) (hash-update h k (λ (l) (cons v l)) '())))
+  (for/list ([k (remove-duplicates keys)]) (reverse (hash-ref h k))))
+(define g:group
+  (case-lambda [(ys) (group-by ys ys)] [(keys vals) (group-by keys vals)]))
 
 ;; turn: a quarter turn clockwise on screen (row down, col right): r + c·i → c − r·i,
 ;; i.e. multiply by −i. Dyadic: x quarter turns. Pervasive.

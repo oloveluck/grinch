@@ -3,4 +3,4 @@
 ;; (inputs/ is local only) and compare with these.
 (("day01" 165807936 302342992)
  ("day02" 3926 6259)
- ("day03" 347))
+ ("day03" 347 1579))

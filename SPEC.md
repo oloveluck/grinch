@@ -41,6 +41,7 @@ atom     := function | NAME | OPEN pipeline CLOSE
 5. **Pervasion.** Arithmetic and comparison functions reach into nested lists: list with
    list pairs items up, stopping at the end of the shorter list; list with a single value
    applies it to each item. So `x f y` on two grids works on their overlap from the top-left.
+   To apply f to every item of a list x with the same whole y, use `f across`.
 
 ## Values
 
@@ -98,6 +99,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🌟 | find | dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of the list y; if y is a grid (a list of lists), the positions r + c·i of its truthy cells, row by row |
 | 🧭 | turn | monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns |
 | 🗺️ | parts | monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y) |
+| ⛪ | group | dyadic: the items of y collected by key: x and y have the same length, and the result has one list per distinct key of x, in the order `unique x` gives (so it lines up with `unique x` and `count x`). monadic: y group y (equal items together) |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
 | 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |
@@ -108,7 +110,8 @@ Postfix: written after the function they modify, `f M`. The result is a function
 
 | emoji | name | meaning |
 |---|---|---|
-| 🎁 | each | f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item |
+| 🎁 | each | f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item of the other |
+| 🎠 | across | f across: dyadic: the list of f(x_i, y) for every item x_i of the list x, with the whole of y each time. monadic: f applied to every item of y (like each) |
 | 🎀 | fold | f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)… |
 | 📦 | scan | f scan: like fold but returns the list of every intermediate result (monadic includes y0; dyadic excludes x) |
 | 🍽️ | table | f table: dyadic: list of rows, row i = f(x_i, y_j) for every j. monadic: y table y |
