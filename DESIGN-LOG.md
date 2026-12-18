@@ -366,3 +366,20 @@ for that, so this version takes the most requested gap (×6): negative number co
 Stats: day 11 = 85 glyphs, 1 ms.
 Open, by count: named values / dyadic fork (×8), punctuation constants (×5), constant
 functions (×2), pattern matching on text (×2).
+
+## v22: spans (Day 11 part 2)
+
+Part 2 asks how many starting values make the accumulator program end at 2026. Running
+forwards on pieces of the number line blows up (every condition can split every piece);
+running backwards from the set {2026} stays small (90,270 ranges at the end). The language had
+no way to hold a large set of integers.
+- New *`spans`* 🎿: sets of integers as lists of inclusive ranges (lo hi). Monadic: normal
+  form (drop empty ranges, sort, merge overlapping or adjacent). Dyadic: intersection.
+  Existing arithmetic pervades into ranges, so shifting is `add`, reflecting is `sub` then
+  `sort each`, and size is `sum (1 add sub swap spread) each`. Ranges and interval sets are a
+  recurring AoC shape. Tests compare against brute-force membership on 300 random sets;
+  three mutants (no merge of adjacent ranges, a wrong advance in the intersection, keeping
+  empty ranges) all fail, the last only after a structural check was added.
+Stats: day 11 = 268 glyphs, 84 ms.
+Next candidates: infinity or open-ended ranges, span difference and size (×1 each),
+nested list constants (×2), named values / dyadic fork (×8), symbol literals (×6).

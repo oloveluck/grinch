@@ -138,6 +138,21 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "spans (v22)"
+  (check-equal? (g:spans '((5 9) (1 2) (3 3) (8 12) (7 6))) '((1 3) (5 12)))
+  (check-equal? (g:spans '()) '())
+  (check-equal? (g:spans '((4 2) (20 30) (9 1))) '((20 30)))        ; empty ranges are dropped
+  (check-equal? (g:spans '((1 3) (5 12)) '((0 1) (3 6) (9 20))) '((1 1) (3 3) (5 6) (9 12)))
+  (check-equal? (g:spans '((4 2)) '((0 9))) '())
+  ;; against brute force on random sets
+  (define (members rs) (for*/list ([r rs] [v (in-range (car r) (add1 (cadr r)))]) v))
+  (define (as-set rs) (sort (remove-duplicates (members rs)) <))
+  (for ([t 300])
+    (define (rnd) (for/list ([k (random 5)]) (list (- (random 30) 10) (- (random 30) 10))))
+    (define a (rnd)) (define b (rnd))
+    (check-equal? (members (g:spans a)) (as-set a))
+    (check-equal? (members (g:spans a b)) (filter (λ (v) (member v (as-set b))) (as-set a)))))
+
 (test-case "negative constants (v21)"
   (check-equal? (run-spelled "-5 add length lines" "a\nb") '(-3))
   (check-equal? (run-spelled "-1 2 -30 mul length lines" "a\nb") '((-2 4 -60)))

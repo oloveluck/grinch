@@ -1,9 +1,31 @@
 #lang racket/base
 ;; List primitives. Monadic and dyadic forms share a glyph where they are the
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
-(require racket/list "core.rkt")
-(provide g:near g:in g:sum g:product g:length g:reverse g:sort g:zip g:windows
+(require racket/list racket/match "core.rkt")
+(provide g:spans g:near g:in g:sum g:product g:length g:reverse g:sort g:zip g:windows
          g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left g:group g:digits g:undigits g:replace g:flip)
+
+;; spans (v22): sets of integers as inclusive ranges (lo hi).
+;; monadic: normalise a list of ranges: drop empty ones (lo > hi), sort, merge overlapping
+;; or adjacent ones. dyadic: the intersection of two range sets.
+(define (span-norm rs)
+  (define sorted (sort (filter (λ (r) (<= (car r) (cadr r))) rs) < #:key car))
+  (reverse
+   (for/fold ([acc '()]) ([r sorted])
+     (match acc
+       [(cons (list a b) more) #:when (<= (car r) (+ b 1)) (cons (list a (max b (cadr r))) more)]
+       [_ (cons r acc)]))))
+(define (span-meet xs ys)
+  (let loop ([xs xs] [ys ys] [acc '()])
+    (match* (xs ys)
+      [((cons (list a b) xr) (cons (list c d) yr))
+       (define lo (max a c)) (define hi (min b d))
+       (define acc2 (if (<= lo hi) (cons (list lo hi) acc) acc))
+       (if (< b d) (loop xr ys acc2) (loop xs yr acc2))]
+      [(_ _) (reverse acc)])))
+(define g:spans
+  (case-lambda [(y) (span-norm y)]
+               [(x y) (span-meet (span-norm x) (span-norm y))]))
 
 ;; digits: `b digits n` = the base-b digits of the natural number n, most significant first
 ;; (0 → (0)). Monadic: base 10. Applies to every item of a list.

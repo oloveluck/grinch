@@ -11,3 +11,19 @@
 💌 condition: 0 none, 1 greater (code 62), 2 less (code 60)
 🦭 🏷️ 🌛 🥂🤶 👼 🎋 🌠🪅 🦉 🎋 🛷🪅 🦉 🌜🪄🌛 🕊️ 🧮 🪿❄️ 🪿🕊️ 🕯️ 📮 👼 🌜
 🦉 🏷️ 🧑‍🎄🥨🌛 🥶🍐 🔔 🍬 👼 🌜
+
+💌 part 2: carry the set of good accumulators backwards from 2026 (as spans), then total the span sizes
+🛍️ 🌛🍐 🎅 💚🤶🪅🌜🎁 🐿️🎀🪅 🌛 🧺 🕊️❄️🕊️🪿 🕊️❄️🕊️🪿 🧑‍🎄 🎋 🦌 📜 🌜
+
+💌 step back (set, line): (true region ∩ inverse image) joined with (false region ∩ set)
+🐿️ 🏷️ 🎿 🧶 🎿🎁🪅 🐑🥨🌛🦃🥨🧑‍🎄🌜
+
+💌 inverse image of the set: X - set (each span re-sorted), or set - X for a plus
+🦃 🏷️ 🌛 🧸🎁 💚🪅 🦊 🎋 💚🤶🪅 🦊 🌜🪄🌛 🐦‍⬛🐔 🎟️ 📮 👼 🌜
+
+💌 the pair (where the condition is true, where it is false): no condition, greater, less
+🐑 🏷️ 🌛 🦌 🦔 🥶🍐❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️ 🧑‍🎄 👼 🎋 🦌 🦔 🍐 🎅 🐇 🎋 🦔 🐇 🌜🪄🌛 🕊️ 🧮 🪿❄️ 🪿🕊️ 🕯️ 📮 👼 🌜
+🐇 🏷️ 🥶🍐 🔔 🍬 👼
+
+💌 split the integers at t: ((-10^20 t-1)) and ((t 10^20))
+🦔 🏷️ 🌛 🧺 🥶🍐❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️ 🧺 🥶🍐 🎅 🎋 🧺 🍐❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️ 🧺🤶 🌜

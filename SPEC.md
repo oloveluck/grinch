@@ -128,6 +128,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🐾 | bfs | dyadic: breadth-first search in the graph x from node y (or, if y is a list, from whichever of those nodes is nearest): the number of steps to every node, aligned with nodes x, with -1 for unreachable nodes |
 | 🪞 | flip | monadic: mirror a position: r + c·i → r − c·i (with turn, every rotation and reflection of a grid). On a list, applies to each item |
 | 🧩 | solve | monadic: y is a list of linear equations, each a list (vars coefs const) meaning coef_1·var_1 + coef_2·var_2 + … = const (a variable may appear more than once). Solves them exactly and returns a map from every variable the equations determine to its value; variables they leave free are not in the map. Constants may be numbers or positions, so one call solves both coordinates. Contradictory equations are an error |
+| 🎿 | spans | sets of integers written as lists of inclusive ranges (lo hi). monadic: the set y in normal form: empty ranges (lo > hi) dropped, the rest sorted and overlapping or adjacent ranges merged, e.g. ((5 9) (1 2) (3 3) (8 12) (7 6)) gives ((1 3) (5 12)). dyadic: the intersection of the sets x and y, in normal form. Arithmetic pervades into ranges, so `3 add` shifts a set; `sub` from a number reflects each range, which reverses it: sort each range first |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y (the right argument) |
 | 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |
