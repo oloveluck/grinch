@@ -66,13 +66,13 @@
   (case-lambda [(z) ((pervade1 turn1) z)]
                [(n z) ((pervade2 (λ (k v) (* v (expt -i (modulo k 4))))) n z)]))   ; both sides pervade (v18)
 
-;; parts: monadic: position → (row col) (pervasive over lists of positions).
-;; dyadic: x + y·i, the position at row x, column y (pervasive).
 ;; flip: monadic: mirror a position, r + c·i → r − c·i (complex conjugate). Pervasive.
 (define g:flip
   (case-lambda [(z) ((pervade1 (λ (v) (make-rectangular (real-part v) (- (imag-part v))))) z)]
                [(x y) ((mono-only 'flip) x y)]))
 
+;; parts: monadic: position → (row col) (pervasive over lists of positions).
+;; dyadic: x + y·i, the position at row x, column y (pervasive).
 (define g:parts
   (case-lambda [(z) ((pervade1 (λ (v) (list (real-part v) (imag-part v)))) z)]
                [(r c) ((pervade2 make-rectangular) r c)]))

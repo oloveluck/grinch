@@ -43,8 +43,6 @@
     (apply f k args))
   (case-lambda [(y) (pick-branch y)] [(x y) (pick-branch x y)]))
 
-;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
-;; Stops at the first match, so it is the way to search a large candidate range.
 ;; trek: `n trek h` = the fewest steps from the state y to a state s with h(s) = 0, where
 ;; n(s) is the list of states one step from s and h(s) is a lower bound on the steps still
 ;; needed (never more than the truth; 0 exactly at goal states). A* search with a bucket
@@ -105,6 +103,8 @@
     [(y) (least (λ (n) (truthy? (p n))) y)]
     [(x y) (least (λ (n) (truthy? (p x n))) y)]))
 
+;; seek: the first item of the list y for which f holds (dyadic: f x y_i), or () if none.
+;; Stops at the first match, so it is the way to search a large candidate range.
 (define (g:seek f)
   (define (first-where ok? ys) (or (for/first ([v ys] #:when (truthy? (ok? v))) v) '()))
   (case-lambda [(ys) (first-where f ys)] [(x ys) (first-where (λ (v) (f x v)) ys)]))
@@ -177,8 +177,7 @@
 
 ;; ---- structure ---------------------------------------------------------------
 
-;; section: `n f` fixes n as f's left argument.
-;; a section keeps its constant as the left argument; called with two arguments it ignores x (v23)
+;; section: `n f` fixes n as f's left argument. It keeps its constant as the left argument; called with two arguments it ignores x (v23)
 (define (g:section n f) (case-lambda [(y) (f n y)] [(x y) (f n y)]))
 
 ;; compose: a pipeline `f g h` is f(g(h ...)); the rightmost takes all arguments.

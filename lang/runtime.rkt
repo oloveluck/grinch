@@ -1,6 +1,6 @@
 #lang racket/base
 ;; Everything a compiled .grinch program needs at run time.
-(require racket/port racket/string
+(require racket/port racket/string racket/list
          "prims/core.rkt" "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt" "prims/graph.rkt" "prims/solve.rkt")
 (provide (all-from-out "prims/text.rkt" "prims/arith.rkt" "prims/list.rkt" "prims/mods.rkt" "prims/graph.rkt" "prims/solve.rkt")
          g:main show g:named explain-error)
@@ -24,12 +24,11 @@
   (if (null? chain)
       msg
       (format "error in ~a: ~a"
-              (string-join (take-up-to chain 4) " ← inside ") msg)))
+              (string-join (take chain (min 4 (length chain))) " ← inside ") msg)))
 
 (define (remove-adjacent-dups xs)
   (for/fold ([acc '()] #:result (reverse acc)) ([x xs])
     (if (and (pair? acc) (equal? (car acc) x)) acc (cons x acc))))
-(define (take-up-to xs n) (if (or (null? xs) (zero? n)) '() (cons (car xs) (take-up-to (cdr xs) (sub1 n)))))
 
 ;; show : Value -> String   (how an answer is printed)
 (define (show v)

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img"
+     aria-label="A sly green robot in a Santa hat tiptoes away from a Christmas tree, carrying its gold star and shushing the viewer">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset="1" stop-color="#213a6b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe680" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe680" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="720" height="400" fill="url(#sky)"/>
+  <!-- moon and snow -->
+  <mask id="crescent"><rect width="720" height="400" fill="#fff"/><circle cx="644" cy="62" r="30" fill="#000"/></mask>
+  <circle cx="630" cy="70" r="34" fill="#f4f1de" mask="url(#crescent)"/>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="40" cy="40" r="2.5"/><circle cx="110" cy="90" r="2"/><circle cx="200" cy="30" r="3"/>
+    <circle cx="290" cy="70" r="2"/><circle cx="360" cy="25" r="2.5"/><circle cx="430" cy="95" r="2"/>
+    <circle cx="520" cy="40" r="3"/><circle cx="560" cy="130" r="2"/><circle cx="680" cy="150" r="2.5"/>
+    <circle cx="70" cy="150" r="2"/><circle cx="250" cy="140" r="2.5"/><circle cx="470" cy="160" r="2"/>
+    <circle cx="150" cy="200" r="2"/><circle cx="600" cy="220" r="2.5"/><circle cx="330" cy="190" r="2"/>
+  </g>
+  <!-- ground -->
+  <path d="M0 320 Q 180 296 360 314 T 720 306 V 400 H 0 Z" fill="#eef3f8"/>
+  <!-- the tree, missing its star -->
+  <g transform="translate(150 0)">
+    <rect x="-12" y="296" width="24" height="26" fill="#6b4423"/>
+    <polygon points="0,120 -70,230 -40,230 -90,300 90,300 40,230 70,230" fill="#1f7a3d"/>
+    <polygon points="0,120 -45,190 45,190" fill="#26914a"/>
+    <circle cx="-30" cy="250" r="7" fill="#d62839"/><circle cx="35" cy="270" r="7" fill="#f2c14e"/>
+    <circle cx="10" cy="215" r="6" fill="#4ea8de"/><circle cx="-55" cy="285" r="6" fill="#f2c14e"/>
+    <circle cx="60" cy="288" r="6" fill="#d62839"/><circle cx="-12" cy="170" r="5" fill="#d62839"/>
+    <!-- where the star used to be -->
+    <polygon transform="translate(0 -26)" points="0,84 9,106 33,106 14,120 21,143 0,129 -21,143 -14,120 -33,106 -9,106"
+             fill="none" stroke="#f2c14e" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.8"/>
+    <text x="0" y="46" font-family="Georgia, serif" font-size="15" fill="#f2c14e" text-anchor="middle" font-style="italic">?!</text>
+  </g>
+  <!-- footprints in the snow -->
+  <g fill="#c9d6e3">
+    <ellipse cx="270" cy="332" rx="9" ry="4"/><ellipse cx="310" cy="340" rx="9" ry="4"/>
+    <ellipse cx="350" cy="330" rx="9" ry="4"/><ellipse cx="390" cy="338" rx="9" ry="4"/>
+  </g>
+  <!-- the robot -->
+  <g transform="translate(500 0)">
+    <!-- legs, tiptoeing -->
+    <path d="M-22 290 L-34 318" stroke="#2d6b36" stroke-width="10" stroke-linecap="round"/>
+    <path d="M22 290 L40 312" stroke="#2d6b36" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-38" cy="321" rx="12" ry="5" fill="#2d6b36"/>
+    <ellipse cx="45" cy="314" rx="12" ry="5" fill="#2d6b36"/>
+    <!-- body -->
+    <rect x="-48" y="200" width="96" height="98" rx="18" fill="#4caf50" stroke="#2d6b36" stroke-width="4"/>
+    <rect x="-28" y="222" width="56" height="34" rx="6" fill="#0f2a14"/>
+    <text x="0" y="245" font-family="Menlo, monospace" font-size="15" fill="#7CFC8A" text-anchor="middle">&gt;_ ✓</text>
+    <circle cx="-16" cy="276" r="5" fill="#d62839"/><circle cx="0" cy="276" r="5" fill="#f2c14e"/><circle cx="16" cy="276" r="5" fill="#4ea8de"/>
+    <!-- arm hugging the stolen star -->
+    <path d="M44 226 Q 82 236 86 262" stroke="#2d6b36" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <circle cx="96" cy="252" r="44" fill="url(#glow)"/>
+    <polygon points="96,214 105,238 131,238 110,253 118,278 96,263 74,278 82,253 61,238 87,238"
+             fill="#f2c14e" stroke="#c9962b" stroke-width="2"/>
+    <!-- other arm: finger to lips -->
+    <path d="M-44 226 Q -70 200 -28 176" stroke="#2d6b36" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- head -->
+    <rect x="-42" y="120" width="84" height="74" rx="16" fill="#5cc163" stroke="#2d6b36" stroke-width="4"/>
+    <!-- sly eyes: half-lidded -->
+    <path d="M-28 148 Q -16 140 -4 148" stroke="#0f2a14" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M4 148 Q 16 140 28 148" stroke="#0f2a14" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="-14" cy="152" r="4" fill="#0f2a14"/><circle cx="18" cy="152" r="4" fill="#0f2a14"/>
+    <!-- the grin -->
+    <path d="M-26 168 Q 0 190 30 164" stroke="#0f2a14" stroke-width="3.5" fill="#ffffff" stroke-linejoin="round"/>
+    <line x1="-12" y1="172" x2="-10" y2="179" stroke="#0f2a14" stroke-width="2"/>
+    <line x1="2" y1="175" x2="3" y2="181" stroke="#0f2a14" stroke-width="2"/>
+    <line x1="16" y1="172" x2="15" y2="179" stroke="#0f2a14" stroke-width="2"/>
+    <!-- shh finger over the grin's corner -->
+    <rect x="-34" y="160" width="9" height="24" rx="4" fill="#2d6b36"/>
+    <!-- antenna -->
+    <line x1="22" y1="120" x2="30" y2="100" stroke="#2d6b36" stroke-width="4"/>
+    <circle cx="31" cy="97" r="6" fill="#d62839"/>
+    <!-- santa hat, slightly askew -->
+    <g transform="rotate(-12 0 118)">
+      <path d="M-46 122 Q -10 50 40 72 Q 30 96 44 122 Z" fill="#d62839"/>
+      <rect x="-50" y="112" width="98" height="16" rx="8" fill="#ffffff"/>
+      <circle cx="44" cy="70" r="11" fill="#ffffff"/>
+    </g>
+    <!-- shh -->
+    <text x="-92" y="150" font-family="Georgia, serif" font-size="22" fill="#ffffff" font-style="italic">shh…</text>
+  </g>
+  <text x="360" y="380" font-family="Georgia, serif" font-size="20" fill="#213a6b" text-anchor="middle" font-style="italic">
+    Every puzzle solved. Not one of them by a human.
+  </text>
+</svg>

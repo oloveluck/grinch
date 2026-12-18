@@ -57,3 +57,7 @@ run = "racket lang/cli.rkt spec"
 description = "After changing emoji: rewrite saved programs from the old table (git show HEAD:lang/glyphs.rktd > old.rktd)"
 usage = 'arg "<old_table>"'
 run = 'racket lang/cli.rkt reglyph ${usage_old_table}'
+
+[tasks.verify]
+description = "Build every day's native binary and check it against the accepted answers"
+run = "racket lang/cli.rkt verify"

@@ -1,9 +1,9 @@
 #lang racket/base
 ;; Finding, compiling and checking a day's solution. Shared by the CLI and tests.
-(require racket/file racket/path racket/list racket/runtime-path
+(require racket/file racket/path racket/list racket/match racket/runtime-path
          "compile.rkt" "lexer.rkt" "runtime.rkt")
-(provide root at day-tag solution-path compile-day parts-of run-parts
-         example-files answers check-day glyph-count solved-days)
+(provide root at day-tag solution-path compile-day module-parts parts-of run-parts real-input
+         example-files answers accepted check-day glyph-count solved-days)
 
 (define-runtime-path root "..")
 (define (at . parts) (simplify-path (apply build-path root parts)))
@@ -30,10 +30,15 @@
   (write-module! (solution-path d) out)
   out)
 
-;; parts-of : Day -> (listof (String -> Value))
-(define (parts-of d)
-  (define mod (compile-day d))
+;; module-parts : Path -> (listof (String -> Value))   the part functions a compiled module provides
+(define (module-parts mod)
   (filter values (for/list ([p '(part1 part2)]) (dynamic-require mod p (λ () #f)))))
+
+;; parts-of : Day -> (listof (String -> Value))
+(define (parts-of d) (module-parts (compile-day d)))
+
+;; real-input : Day -> Path   inputs/dayNN.txt (local only; may not exist)
+(define (real-input d) (at "inputs" (string-append (day-tag d) ".txt")))
 
 ;; run-parts : (listof Fn) Path -> (listof (cons Value Milliseconds))
 (define (run-parts parts input-path)
@@ -63,14 +68,18 @@
   (define f (at "answers" "submitted.rktd"))
   (if (file-exists? f) (call-with-input-file f read) '()))
 
+;; accepted : Day -> (U (listof Answer) #f)   the answers adventofcode.com accepted, if recorded
+(define (accepted d)
+  (cond [(assoc (day-tag d) (submitted)) => cdr] [else #f]))
+
 ;; check-day : Day -> (listof (list Label Part Got Want/#f))
 ;; Every example with its known answers, plus the real input (when present
 ;; locally) against the answers accepted by adventofcode.com.
 (define (check-day d)
   (define parts (parts-of d))
   (define known (answers))
-  (define real-in (at "inputs" (string-append (day-tag d) ".txt")))
-  (define real-want (cond [(assoc (day-tag d) (submitted)) => cdr] [else '()]))
+  (define real-in (real-input d))
+  (define real-want (or (accepted d) '()))
   (define cases
     (append
      (for/list ([f (example-files d)])
@@ -81,7 +90,7 @@
          '())))
   (append*
    (for/list ([c cases])
-     (define-values (label f expected) (apply values c))
+     (match-define (list label f expected) c)
      (for/list ([r (run-parts parts f)] [i (in-naturals)])
        (list label (add1 i) (show (car r))
              (and (< i (length expected)) (list-ref expected i)

@@ -1,25 +1,14 @@
-💌 Input to these helpers is a grid of character codes: # is 35, @ is 64, S is 83
-💌 graph of walkable cells; shelter positions; robot positions
 🐧 🏷️ 🕸️ 🐔💍 🧦
 🐻‍❄️ 🏷️ 🌟 🐄🐔 🧤
 🦭 🏷️ 🌟 🪿🐦‍⬛ 🧤
-💌 bfs distances from each robot; indices of the shelters among the nodes
 🦊 🏷️ 🐾🎁🪅🌛🐧🎋🦭🌜
 🦉 🏷️ 🌟🪅🌛🪩🐧🎋🐻‍❄️🌜
-💌 cost matrix robots x shelters; mod 1000000 turns unreachable (-1) into 999999
 🐿️ 🏷️ 🍐❄️❄️❄️❄️❄️❄️ 🍗 🔔🤶🎠🪅🌛🦊🎋🦉🌜
-💌 product over regions of the cheapest matching
 🎆 🌛🤝🐿️📮🍫🌜🎁 ✉️
-💌 Part 2: every robot has its own walled-off maze with one shelter so robots never block each other
-💌 the four tiles around position p (right argument)
 🐇 🏷️ ❄️ 🍐 🕊️ 🐔 🌛🎅🪅 🌛🌛🍐 🧭🤶🎁 🧑‍🎄🌜🥨👼🌜🌜 👼
-💌 M H p: where p ends up for each instruction; M maps each walkable tile to itself
 🐑 🏷️ 🌛🔔🧶🌜🎁🪅 🌛🧵🍭🐇🥨👼🌜
-💌 map from tile to its four results
 🦃 🏷️ 🧾🍭🌛🐑🎁🪅 🌛🧾🤶🥨👼🌜🌜 🪩🐧
-💌 map from tile to distance from its shelter
 🦔 🏷️ 🧾🪅 🌛🪩🐧🎋🐾🪅🌛🐧🎋🐻‍❄️🌜🌜
-💌 x is the pair of maps and the state is the list of robot positions: next states; lower bound
 🐈 🏷️ 🧥 🧵🪅 🌛🌛🔔🧑‍🎄🌜🥨👼🌜
 🐕 🏷️ 🏔️ 🧵🪅 🌛🌛🍐 🔔🧑‍🎄🌜🥨👼🌜
 🎆 🌛🌛🐈🦶🐕🌜🪅🌛🌛🦃🎋🦔🌜🎋🦭🌜 📮🍫🌜🎁 ✉️

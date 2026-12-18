@@ -2,6 +2,13 @@
 
 How the grinch language changed, puzzle by puzzle, and why. Newest last.
 
+Think of it as a baby book. grinch was born on the morning of 18 December 2026 as 64 constructs
+and a vague plan, and grew up over twelve puzzles into 113. Along the way it learned to count to
+negative numbers (v21), to walk a maze with a friend (v19), to do algebra (v14) and to find the
+cheapest way across a building 19¹⁰ cells wide (v23). Each entry says what the puzzle demanded,
+what changed, and why. Some entries are the language fixing a mistake its users kept tripping
+over; those are the most honest ones.
+
 ## v0: the starting core (2026-12-18, before Day 1)
 
 **Model.** A tacit array language read right to left. Writing functions next to each other

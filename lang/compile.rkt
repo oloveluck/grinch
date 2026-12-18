@@ -10,9 +10,11 @@
 ;; compile-expr : AST -> S-expr
 ;; Every primitive and modifier result is wrapped in g:named, which records the
 ;; construct in a continuation mark, so a run-time error can say where it happened.
+(define current-glyphs (make-parameter #f))   ; name → emoji, set once per compile
 (define (label n)
-  (define g (for/first ([p (load-glyphs)] #:when (eq? (cadr p) n)) (car p)))
+  (define g (hash-ref (or (current-glyphs) (glyph-names)) n #f))
   (format "~a ~a" (or g "") n))
+(define (glyph-names) (for/hasheq ([p (load-glyphs)]) (values (cadr p) (car p))))
 
 (define (compile-expr e)
   (match e
@@ -28,6 +30,9 @@
 
 ;; compile-program : program -> S-expr   (a full `module` form)
 (define (compile-program p)
+  (parameterize ([current-glyphs (glyph-names)])
+    (compile-program* p)))
+(define (compile-program* p)
   (match-define (program defs parts) p)
   (define part-names (for/list ([i (in-range 1 (add1 (length parts)))])
                        (string->symbol (format "part~a" i))))

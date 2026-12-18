@@ -43,11 +43,14 @@ Per day:
 - `inputs/` and `puzzles/` are the owner's (personal, copyrighted): never commit them.
 - Keep the implementation functional: immutable data, pure primitives, effects only in
   `lang/cli.rkt` / `g:main`.
+- No comments in grinch code: programs in `solutions/` and `reference/` carry no 💌 notes
+  (when copying an accepted attempt into `solutions/`, drop its 💌 lines). A grinch program is
+  for agents, not human readers. The Racket and bb implementation keeps its comments.
 - Prefer generalising an existing construct over adding a near-duplicate; remove constructs
   no solution uses once a better one exists.
 
 ## Commands
-`mise run test | check | stats | example N | run N | build N | spell N | unspell N | glyphs | spec`
+`mise run test | check | verify | stats | example N | run N | build N | spell N | unspell N | glyphs | spec`
 Solver: `experiment/solve.bb N [MODEL]`, then `experiment/report.bb experiment/logs/<log>`.
 
 ## Keeping old programs runnable
