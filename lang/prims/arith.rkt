@@ -16,8 +16,8 @@
 (define g:mod (arith 'mod abs (λ (x y) (modulo y x))))
 
 ;; min / max: dyadic pervades, monadic reduces a list.
-(define g:min (case-lambda [(xs) (apply min xs)] [(x y) ((pervade2 min) x y)]))
-(define g:max (case-lambda [(xs) (apply max xs)] [(x y) ((pervade2 max) x y)]))
+(define g:min (case-lambda [(xs) (if (list? xs) (apply min xs) xs)] [(x y) ((pervade2 min) x y)]))
+(define g:max (case-lambda [(xs) (if (list? xs) (apply max xs) xs)] [(x y) ((pervade2 max) x y)]))
 
 (define (cmp name f)
   (case-lambda [(x) ((dyad-only name) x)] [(x y) ((pervade2 (λ (a b) (bool (f a b)))) x y)]))

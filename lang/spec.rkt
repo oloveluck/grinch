@@ -38,7 +38,7 @@
    "- The first line that is not a helper definition is **part 1**, the second is **part 2**.\n"
    "  Each is a function; it is called with the whole puzzle input as one string, and its\n"
    "  result is printed.\n"
-   (format "- `~a` starts a comment: the rest of the line is ignored.\n" (show 'note))
+   (format "- `~a` starts a comment: the rest of the line is ignored, whatever it contains.\n" (show 'note))
    (format "- `NAME ~a pipeline` on its own line defines a helper (see Helper names).\n\n" (show 'is))
    "## Grammar and evaluation\n\n"
    "```\n"
@@ -102,4 +102,5 @@
    "## Running a program\n\n"
    "You are given a command that runs your program on an input file and prints each part.\n"
    "Errors in reading a program give the line and column of the offending glyph. Errors while\n"
-   "running name the construct (emoji and name) in which they happened.\n"))
+   "running name the construct (emoji and name) in which they happened, innermost first; an\n"
+   "error in one part is printed as that part's result and does not stop the other part.\n"))

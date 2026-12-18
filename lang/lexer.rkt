@@ -57,6 +57,8 @@
           ['() (reverse acc)]
           [(cons g rest)
            (cond
+             ;; a comment: everything after it, emoji or not, is ignored
+             [(eq? (hash-ref table (normalize-glyph g) #f) 'note) (reverse acc)]
              [(andmap char-whitespace? (string->list g)) (loop rest (add1 col) (cons 'space acc))]
              [(hash-ref table (normalize-glyph g) #f)
               => (λ (name) (loop rest (add1 col) (cons (tok name ln col) acc)))]

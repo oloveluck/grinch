@@ -3,7 +3,7 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box g:turn g:parts g:left)
 
 ;; turn: a quarter turn clockwise on screen (row down, col right): r + c·i → c − r·i,
 ;; i.e. multiply by −i. Dyadic: x quarter turns. Pervasive.
@@ -23,11 +23,12 @@
 
 (define (mono name f) (case-lambda [(x) (f x)] [(x y) ((mono-only name) x y)]))
 
-(define g:sum (mono 'sum (λ (xs) (apply + xs))))
-(define g:product (mono 'product (λ (xs) (apply * xs))))
+(define g:sum (mono 'sum (λ (xs) (if (list? xs) (apply + xs) xs))))
+(define g:product (mono 'product (λ (xs) (if (list? xs) (apply * xs) xs))))
 (define g:length (mono 'length length))
 (define g:reverse (mono 'reverse reverse))
 (define g:id (case-lambda [(x) x] [(x y) y]))
+(define g:left (case-lambda [(y) y] [(x y) x]))
 
 ;; sort: monadic ascending; dyadic `keys sort xs` orders xs by keys.
 (define g:sort
@@ -57,9 +58,14 @@
     [(xs) (car xs)]
     [(i xs) ((pervade1 (λ (j) (pick1 xs j))) i)]))
 
-;; take / drop: n items from the front (negative n: from the back).
-(define (take* n xs) (if (negative? n) (take-right xs (- n)) (take xs n)))
-(define (drop* n xs) (if (negative? n) (drop-right xs (- n)) (drop xs n)))
+;; take / drop: n items from the front (negative n: from the back). Counts larger than
+;; the list are clamped: taking too many gives the whole list, dropping too many gives ().
+(define (take* n xs)
+  (define k (min (abs n) (length xs)))
+  (if (negative? n) (take-right xs k) (take xs k)))
+(define (drop* n xs)
+  (define k (min (abs n) (length xs)))
+  (if (negative? n) (drop-right xs k) (drop xs k)))
 (define g:take (case-lambda [(xs) (car xs)] [(n xs) (take* n xs)]))
 (define g:drop (case-lambda [(xs) (cdr xs)] [(n xs) (drop* n xs)]))
 

@@ -31,6 +31,9 @@
 (test-case "adjacent digits join, spaced digits do not, notes drop the line rest"
   (check-equal? (map tok-name (car (lex-emoji "1️⃣2️⃣ 1️⃣🎄📜🎄🎄" table))) '(12 1 sum)))
 
+(test-case "a comment ignores everything after it, text included (v6)"
+  (check-equal? (map tok-name (car (lex-emoji "🎄📜 not emoji: c, ä" table))) '(sum)))
+
 (test-case "unknown glyph names its position"
   (check-exn #rx"line 2 col 2: unknown glyph" (λ () (lex-emoji "🎄\n🎄🐍" table))))
 
@@ -128,6 +131,16 @@
   (check-equal? ((g:with g:concat g:reverse) '(1 2)) '(1 2 2 1))   ; monadic hook: y f (g y)
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
+
+(test-case "robustness (v6)"
+  (check-equal? (g:drop 5 '(1 2)) '())
+  (check-equal? (g:drop -5 '(1 2)) '())
+  (check-equal? (g:take 5 '(1 2)) '(1 2))
+  (check-equal? (g:take -1 '(1 2)) '(2))
+  (check-equal? (g:sum 7) 7)
+  (check-equal? (g:sum '()) 0)
+  (check-equal? (g:min 3) 3)
+  (check-equal? (g:left 1 2) 1))
 
 (test-case "grid positions are Gaussian integers (v5)"
   (check-equal? (g:find '((0 1) (1 0))) (list 0+1i 1))      ; (0,1) and (1,0)

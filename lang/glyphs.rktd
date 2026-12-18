@@ -55,7 +55,8 @@
  ("🧭" turn)       ; turning the sleigh (v5)
  ("🗺️" parts)      ; the map gives row and column (v5)
  ("🧺" box)        ; a Christmas hamper holds things (v3)
- ("👼" id)         ; the angel leaves it untouched
+ ("👼" id)
+ ("🧑‍🎄" left)      ; Mx Claus, on the left (v6)         ; the angel leaves it untouched
 
  ;; 1-modifiers: wrapping presents
  ("🎁" each)       ; a present for everyone

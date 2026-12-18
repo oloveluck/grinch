@@ -9,7 +9,7 @@ emoji listed below; spaces and line breaks are layout. Any other character is an
 - The first line that is not a helper definition is **part 1**, the second is **part 2**.
   Each is a function; it is called with the whole puzzle input as one string, and its
   result is printed.
-- `💌` starts a comment: the rest of the line is ignored.
+- `💌` starts a comment: the rest of the line is ignored, whatever it contains.
 - `NAME 🏷️ pipeline` on its own line defines a helper (see Helper names).
 
 ## Grammar and evaluation
@@ -74,23 +74,23 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🎄 | mul | dyadic: x×y. monadic: sign of y (-1, 0 or 1) |
 | 🥧 | div | dyadic: floor(x÷y). monadic: floor(1÷y) |
 | 🍗 | mod | dyadic: y modulo x (so a section `3 mod` is "mod 3"). monadic: absolute value of y |
-| 🧝 | min | dyadic: the smaller of x and y. monadic: smallest item of the list y |
-| 🏔️ | max | dyadic: the larger of x and y. monadic: largest item of the list y |
+| 🧝 | min | dyadic: the smaller of x and y. monadic: smallest item of the list y (a single number: itself) |
+| 🏔️ | max | dyadic: the larger of x and y. monadic: largest item of the list y (a single number: itself) |
 | 🧤 | eq | dyadic: 1 if x=y else 0, item by item |
 | 🧦 | ne | dyadic: 1 if x≠y else 0, item by item |
 | 🛷 | lt | dyadic: 1 if x<y else 0, item by item (numbers, chars, strings) |
 | 🌠 | gt | dyadic: 1 if x>y else 0, item by item |
 | 🥂 | match | dyadic: 1 if x and y are entirely equal values else 0 (not item by item) |
-| 🛍️ | sum | monadic: sum of a list |
-| 🎆 | product | monadic: product of a list |
+| 🛍️ | sum | monadic: sum of a list (0 if empty; a single number is its own sum) |
+| 🎆 | product | monadic: product of a list (1 if empty; a single number is its own product) |
 | 🧣 | length | monadic: number of items in a list |
 | 🦌 | reverse | monadic: the list reversed |
 | 🧸 | sort | monadic: list sorted ascending (lists compare item by item). dyadic: y reordered by sorting the keys x ascending. Both are stable: equal keys keep their original order |
 | 🧥 | zip | monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i), as long as the shorter list |
 | 🏠 | windows | monadic: list of adjacent pairs. dyadic: every run of x consecutive items of y |
 | 🔔 | pick | monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices |
-| 🥛 | take | monadic: first item. dyadic: the first x items of y (negative x: the last -x) |
-| 🪵 | drop | monadic: all but the first item. dyadic: y without its first x items (negative x: without the last -x) |
+| 🥛 | take | monadic: first item. dyadic: the first x items of y (negative x: the last -x); the whole list if it is shorter |
+| 🪵 | drop | monadic: all but the first item. dyadic: y without its first x items (negative x: without the last -x); the empty list if it is shorter |
 | 🕯️ | count | monadic: how many times each distinct item occurs, as a list in the same order as `unique y` (item i of `count y` is the count of item i of `unique y`). dyadic: how many times x occurs in y (x may be a list) |
 | ⭐ | unique | monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0 |
 | 🚂 | range | monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y) |
@@ -99,7 +99,8 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🧭 | turn | monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns |
 | 🗺️ | parts | monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y) |
 | 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
-| 👼 | id | monadic: y. dyadic: y |
+| 👼 | id | monadic: y. dyadic: y (the right argument) |
+| 🧑‍🎄 | left | monadic: y. dyadic: x (the left argument) |
 
 ## 1-modifiers
 
@@ -177,4 +178,5 @@ Read right to left, part 1 is: lines → ints of each line → zip (transpose in
 
 You are given a command that runs your program on an input file and prints each part.
 Errors in reading a program give the line and column of the offending glyph. Errors while
-running name the construct (emoji and name) in which they happened.
+running name the construct (emoji and name) in which they happened, innermost first; an
+error in one part is printed as that part's result and does not stop the other part.

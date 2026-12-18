@@ -151,3 +151,15 @@ entry table). A mutation test showed the examples cannot tell the turn direction
 its part-1 shift method to four non-negative corner offsets per side vector, which was as fast.
 A fresh solver builds on what already works; a new concept in the spec is not automatically
 adopted. Most failures were defects in the language, fixed in v6.
+
+## v6: robustness, from the Day 3 part 2 failures
+
+- A `💌` comment now ignores everything after it, plain text included (the lexer used to reject
+  non-emoji before seeing the comment: a bug against the spec).
+- `take`/`drop` clamp counts larger than the list (drop too many → empty list).
+- An error in one part is printed as that part's result; the other part still runs.
+- `sum`, `product`, `min`, `max` of a single value return it.
+- New *`left`* 🧑‍🎄: dyadic x (the left argument). Asked for twice; the reference had used
+  the `id swap` trick for it.
+Requests still open: nested list constants (×1), text constants (×2), shift-with-fill (×1),
+descending sort (×2), histogram (×1).

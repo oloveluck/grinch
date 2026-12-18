@@ -39,8 +39,9 @@
 (define (run-parts parts input-path)
   (define input (file->string input-path))
   (for/list ([p parts])
+    ;; an error in one part is reported as that part's result; the other part still runs
     (define-values (rs cpu real gc)
-      (with-handlers ([exn:fail? (λ (e) (raise-user-error 'grinch "~a" (explain-error e)))])
+      (with-handlers ([exn:fail? (λ (e) (values (list (string-append "ERROR " (explain-error e))) 0 0 0))])
         (time-apply p (list input))))
     (cons (car rs) real)))
 
