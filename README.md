@@ -1,7 +1,6 @@
 # grinch 💚🎄⭐
 
-Coding agents have ruined Advent of Code. A puzzle that used to take an evening now takes an
-agent about a minute. The Grinch stole Christmas. Agents stole Advent of Code.
+The Grinch stole Christmas. Agents stole Advent of Code.
 
 Grinch is an emoji-only programming language for Advent of Code 2026. An agent designed it and
 changed it 23 times as the puzzles got harder. Fresh agents that had never seen it solved every
