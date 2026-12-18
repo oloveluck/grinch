@@ -3,7 +3,10 @@
 ;; same idea (zip: monadic = transpose; windows: monadic = adjacent pairs).
 (require racket/list "core.rkt")
 (provide g:sum g:product g:length g:reverse g:sort g:zip g:windows
-         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find)
+         g:pick g:take g:drop g:count g:unique g:range g:concat g:id g:find g:box)
+
+;; box: monadic (y), a one-item list; dyadic (x y), a pair.
+(define g:box (case-lambda [(y) (list y)] [(x y) (list x y)]))
 
 (define (mono name f) (case-lambda [(x) (f x)] [(x y) ((mono-only name) x y)]))
 
@@ -23,7 +26,7 @@
 (define g:zip
   (case-lambda
     [(rows) (if (null? rows) '() (apply map list rows))]
-    [(xs ys) (map list xs ys)]))
+    [(xs ys) (map2-short list xs ys)]))
 
 ;; windows : n windows xs = every run of n consecutive items; monadic n = 2.
 (define (windows n xs)

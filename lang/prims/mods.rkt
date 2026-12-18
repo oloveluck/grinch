@@ -4,7 +4,7 @@
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
 (provide g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
-         g:over g:also g:power
+         g:over g:also g:power g:with
          g:section g:compose)
 
 ;; ---- 1-modifiers -----------------------------------------------------------
@@ -13,7 +13,7 @@
 (define (g:each f)
   (case-lambda
     [(xs) (map f xs)]
-    [(x y) (cond [(and (list? x) (list? y)) (map f x y)]
+    [(x y) (cond [(and (list? x) (list? y)) (map2-short f x y)]
                  [(list? y) (map (λ (b) (f x b)) y)]
                  [else (map (λ (a) (f a y)) x)])]))
 
@@ -70,6 +70,11 @@
   (case-lambda
     [(v) (repeat f (if (procedure? n) (n v) n) v)]
     [(x v) (repeat (λ (w) (f x w)) (if (procedure? n) (n x v) n) v)]))
+
+;; with: f with g = x f (x g y): the left argument is used twice (J's hook).
+;; Monadic: y f (g y).
+(define (g:with f g)
+  (case-lambda [(y) (f y (g y))] [(x y) (f x (g x y))]))
 
 ;; ---- structure ---------------------------------------------------------------
 

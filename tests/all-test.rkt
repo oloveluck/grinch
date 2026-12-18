@@ -114,7 +114,17 @@
   (check-equal? ((g:power (g:section 2 g:mul) 3) 1) 8)
   (check-equal? ((g:swap g:sub) 1 10) 9)
   (check-equal? ((g:also g:sum g:length) '(1 2 3)) '(6 3))
-  (check-equal? ((g:compose g:sum g:ints) "1 2 3") 6))
+  (check-equal? ((g:compose g:sum g:ints) "1 2 3") 6)
+  (check-equal? ((g:with g:sub g:drop) 1 '(5 7 8)) '(-6 -7))       ; x - (x drop y)
+  (check-equal? ((g:with g:concat g:reverse) '(1 2)) '(1 2 2 1))   ; monadic hook: y f (g y)
+  (check-equal? (g:box 5) '(5))
+  (check-equal? (g:box 1 2) '(1 2)))
+
+(test-case "pairing stops at the shorter list"
+  (check-equal? (g:sub '(5 7 9) '(1 2)) '(4 5))
+  (check-equal? (g:mul '((1 2 3) (4 5 6)) '((1 1))) '((1 2)))
+  (check-equal? ((g:each g:add) '(1 2 3) '(10 20)) '(11 22))
+  (check-equal? (g:zip '(1 2 3) '(a b)) '((1 a) (2 b))))
 
 ;; ---- end to end ---------------------------------------------------------------
 ;; AoC 2024 day 1 example (answers 11 and 31): a known puzzle to prove the pipeline.

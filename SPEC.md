@@ -37,7 +37,8 @@ atom     := function | NAME | OPEN pipeline CLOSE
 4. **Monadic vs dyadic.** Every function and modifier result accepts one or two
    arguments. One argument: the monadic meaning. Two (x, y): the dyadic meaning `x f y`.
 5. **Pervasion.** Arithmetic and comparison functions reach into nested lists: list with
-   list pairs items up (lengths must match), list with a single value applies it to each.
+   list pairs items up, stopping at the end of the shorter list; list with a single value
+   applies it to each item. So `x f y` on two grids works on their overlap from the top-left.
 
 ## Values
 
@@ -77,7 +78,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🧣 | length | monadic: number of items in a list |
 | 🦌 | reverse | monadic: the list reversed |
 | 🧸 | sort | monadic: list sorted ascending (lists compare item by item). dyadic: y reordered by sorting the keys x ascending. Both are stable: equal keys keep their original order |
-| 🧥 | zip | monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i) |
+| 🧥 | zip | monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i), as long as the shorter list |
 | 🏠 | windows | monadic: list of adjacent pairs. dyadic: every run of x consecutive items of y |
 | 🔔 | pick | monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices |
 | 🥛 | take | monadic: first item. dyadic: the first x items of y (negative x: the last -x) |
@@ -87,6 +88,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🚂 | range | monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y) |
 | 🧶 | concat | monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join) |
 | 🌟 | find | dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of y |
+| 🧺 | box | monadic: a list with y as its only item, (y). dyadic: the pair (x y) |
 | 👼 | id | monadic: y. dyadic: y |
 
 ## 1-modifiers
@@ -95,7 +97,7 @@ Postfix: written after the function they modify, `f M`. The result is a function
 
 | emoji | name | meaning |
 |---|---|---|
-| 🎁 | each | f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item; if one side is not a list it is used for every item |
+| 🎁 | each | f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item |
 | 🎀 | fold | f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)… |
 | 📦 | scan | f scan: like fold but returns the list of every intermediate result (monadic includes y0; dyadic excludes x) |
 | 🍽️ | table | f table: dyadic: list of rows, row i = f(x_i, y_j) for every j. monadic: y table y |
@@ -112,6 +114,7 @@ Infix: `f M g`. The right operand is one function or a number. The result is a f
 |---|---|---|
 | 🌨️ | over | f over g: monadic: f(g(y)). dyadic: f(g(x), g(y)) |
 | 🥨 | also | f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y)) |
+| 🍭 | with | f with g: dyadic: x f (x g y), so x is given to both. monadic: y f (g y) |
 | 🔥 | power | f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s) |
 
 ## Digits

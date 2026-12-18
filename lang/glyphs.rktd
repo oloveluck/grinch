@@ -52,6 +52,7 @@
  ("🚂" range)      ; a toy train of carriages
  ("🧶" concat)     ; knit it together
  ("🌟" find)       ; the guiding star finds where it is (v2)
+ ("🧺" box)        ; a Christmas hamper holds things (v3)
  ("👼" id)         ; the angel leaves it untouched
 
  ;; 1-modifiers: wrapping presents
@@ -67,6 +68,7 @@
  ;; 2-modifiers
  ("🌨️" over)       ; snow falls over both sides
  ("🥨" also)       ; two loops tied together
+ ("🍭" with)       ; a candy cane is a hook (v3)
  ("🔥" power)      ; stoke the fire n times
 
  ;; helper names: North Pole animals

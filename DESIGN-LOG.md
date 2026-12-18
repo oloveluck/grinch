@@ -94,3 +94,27 @@ solver to the mathematical solution, but harder days will not always have a clos
 stateful iteration construct is the strongest candidate for v3. Open requests: text constants
 ×2, descending sort ×2, stateful loop ×1, right-argument section ×1, adjacent differences ×1,
 min/max default for empty lists ×1, histogram ×1, debug/trace ×1.
+
+## v3: Day 3 "Foggy Forest" (squares in a grid)
+
+**Puzzle class.** Count patterns in a 2-D grid by comparing it with shifted copies of itself.
+
+**Gaps.** Shifted copies have different sizes, and `mul` refused lists of different lengths.
+`x f (x g y)` (needing x twice) had no tacit form. A whole grid could not be held fixed
+in a `table`.
+
+**Changes.**
+- *Pairing stops at the shorter list* (semantic change): pervasive functions, dyadic `each` and
+  dyadic `zip` pair items up to the shorter length. Comparing a list with a shifted copy is now
+  `x f (k drop x)`; on grids, operations work on the top-left overlap.
+- *`with`* (2-modifier, J's hook): `x (f with g) y` = x f (x g y); monadic y f (g y).
+- *`box`*: monadic (y); dyadic the pair (x y).
+
+**Reference.** A helper multiplies the grid by its row-shifted, column-shifted and diagonally
+shifted copies; `table` runs it for every size: 41 glyphs, 45 ms on 141×141.
+
+**Solver attempt 1 (solved, 14 runs, 2 failed, $0.26).** Its program is better than the
+reference: (rows × column-shifted rows), then `with` to multiply by the same thing k rows
+down, which is 3 products per size, not 4. Both failed runs, and one bug in the designer's own reference, were the
+same trap: modifiers bind left to right, so `id also drop each` is `(id also drop) each`.
+Two independent hits on the same rule are evidence to change it (v4).

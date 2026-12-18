@@ -1,7 +1,12 @@
 #lang racket/base
 ;; Shared helpers for primitives: truthiness and pervasion (scalar functions
 ;; reach into nested lists automatically, as in APL).
-(provide truthy? bool pervade1 pervade2 mono-only dyad-only value<?)
+(provide truthy? bool pervade1 pervade2 mono-only dyad-only value<? map2-short)
+
+;; map2-short : (A B -> C) (listof A) (listof B) -> (listof C)   stops at the shorter list
+(define (map2-short f xs ys)
+  (let loop ([xs xs] [ys ys] [acc '()])
+    (if (or (null? xs) (null? ys)) (reverse acc) (loop (cdr xs) (cdr ys) (cons (f (car xs) (car ys)) acc)))))
 
 ;; Value is one of: exact integer, char, string, (listof Value), hash.
 ;; truthy? : Value -> Boolean   (0, empty list and "" are false)
@@ -17,13 +22,10 @@
   go)
 
 ;; pervade2 : (Atom Atom -> Value) -> (Value Value -> Value)
-;; list×list zips (lengths must match), list×atom extends the atom.
+;; list×list pairs items up to the shorter length; list×atom extends the atom.
 (define (pervade2 f)
   (define (go x y)
-    (cond [(and (list? x) (list? y))
-           (unless (= (length x) (length y))
-             (error 'grinch "length mismatch: ~a vs ~a" (length x) (length y)))
-           (map go x y)]
+    (cond [(and (list? x) (list? y)) (map2-short go x y)]
           [(list? x) (map (λ (a) (go a y)) x)]
           [(list? y) (map (λ (b) (go x b)) y)]
           [else (f x y)]))

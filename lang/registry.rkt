@@ -46,7 +46,7 @@
         '(length "monadic: number of items in a list")
         '(reverse "monadic: the list reversed")
         '(sort "monadic: list sorted ascending (lists compare item by item). dyadic: y reordered by sorting the keys x ascending. Both are stable: equal keys keep their original order")
-        '(zip "monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i)")
+        '(zip "monadic: transpose a list of rows into a list of columns. dyadic: list of pairs (x_i y_i), as long as the shorter list")
         '(windows "monadic: list of adjacent pairs. dyadic: every run of x consecutive items of y")
         '(pick "monadic: first item. dyadic: item x of y, counting from 0 (negative counts from the end); x may be a list of indices")
         '(take "monadic: first item. dyadic: the first x items of y (negative x: the last -x)")
@@ -56,9 +56,10 @@
         '(range "monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y)")
         '(concat "monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join)")
         '(find "dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of y")
+        '(box "monadic: a list with y as its only item, (y). dyadic: the pair (x y)")
         '(id "monadic: y. dyadic: y"))
    ;; modifiers
-   (list (entry 'each 'mod1 "f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item; if one side is not a list it is used for every item")
+   (list (entry 'each 'mod1 "f each: monadic: f applied to every item of y. dyadic: f(x_i, y_i) item by item, as long as the shorter list; if one side is not a list it is used for every item")
          (entry 'fold 'mod1 "f fold: monadic: left fold of list y, starting from its first item: f(f(y0,y1),y2)…. dyadic: the same starting from x: f(f(x,y0),y1)…")
          (entry 'scan 'mod1 "f scan: like fold but returns the list of every intermediate result (monadic includes y0; dyadic excludes x)")
          (entry 'table 'mod1 "f table: dyadic: list of rows, row i = f(x_i, y_j) for every j. monadic: y table y")
@@ -68,6 +69,7 @@
          (entry 'keep 'mod1 "f keep: monadic: the items v of list y for which f(v) is truthy. dyadic: the items v for which f(x, v) is truthy")
          (entry 'over 'mod2 "f over g: monadic: f(g(y)). dyadic: f(g(x), g(y))")
          (entry 'also 'mod2 "f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y))")
+         (entry 'with 'mod2 "f with g: dyadic: x f (x g y), so x is given to both. monadic: y f (g y)")
          (entry 'power 'mod2 "f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s)"))
    ;; numerals
    (for/list ([d 10]) (entry (string->symbol (format "digit~a" d)) 'digit (format "the digit ~a" d)))
