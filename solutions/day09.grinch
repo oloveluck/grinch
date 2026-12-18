@@ -12,3 +12,12 @@
 💌 propagate until nothing changes
 🐿️ 🏷️ 🌛 🐧🎁🎁 🎄 🎅🍭🦭 🌜☃️
 🛍️ 🧶 🎄🍭🦉 🦊🎁🎁 🐿️ 🐻‍❄️🎁🎁 🍫
+💌 position of every cell
+🐇 🏷️ 🗺️🍽️🪅🌛 🚂 🧣 🎋 🚂 🧣 🔔 🌜
+💌 positions and cells to the four cells each is joined to (itself where not joined)
+🐑 🏷️ 🎅🍭🌛 🎄🪅 🌛 💚🤶🍭🌛 ❄️ 🏘️ 🌜 🧑‍🎄 🌜🥨🌛 🍐 🧤 👼 🌜 🌜
+💌 positions and cells to the path number of each cell
+🦔 🏷️ 🧵🎁🤶🍭🌛 🔗 🧾🌨️🧶🍭🐑 🌜
+💌 an unknown edge between two cells of the same path would close the loop early: minus 1
+🐈 🏷️ 💚🍭🌛 🎄🪅 🌛 ❄️ 🧤 🎋 🧤🍭🌛 ❄️ 🏘️ 🌜 🦔🤶🍭🐇 🌜 🌜
+🛍️ 🧶 🎄🍭🦉 🦊🎁🎁 🌛 🐿️ 🐈 🌜☃️ 🐿️ 🐻‍❄️🎁🎁 🍫

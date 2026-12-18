@@ -1,0 +1,23 @@
+💌 a cell is (up right down left): 1 connected, minus 1 not connected, 0 unknown
+💌 tile to cell
+🐻‍❄️ 🏷️ 🕊️ 💚🤶 🔢 🕊️🕊️🕊️🕊️ 🍐🍐🍐🍐 🐔🍐🐔🍐 🍐🐔🍐🐔 🍐🐔🐔🍐 🍐🍐🐔🐔 🐔🐔🍐🍐 🐔🍐🍐🐔 🔔🤶 🐦‍⬛🪿 🐔💍 🍐🕊️🐦‍⬛ 🐦‍⬛💍 🦢❄️ 💍💍 🦢🪿 🦢🐦‍⬛ 🌟 📮
+💌 fill a cell: two connected makes the rest minus 1, two unconnected makes the rest 1
+🐧 🏷️ 🎄 🎅🍭🌛 💚🪅🌛 🕊️ 🧤 🛍️ 🕊️ 🧤 💚 🎋 🕊️ 🧤 🛍️ 🕊️ 🧤 🌜 🌜 🕊️ 🎄
+💌 what the neighbours say about each cell
+🦭 🏷️ 🌛 🕊️ 🐔 ❄️ 🍐 🔔🎁 🌜🎁🎁 🏘️🪅🌛 💚 🍐 🍐 🍐 🍐 🧑‍🎄 🎋 👼 🌜
+💌 cell to base time, 0 if not fully known
+🦊 🏷️ 🕊️ 🐔 💍 🦢 🍐🍐 🍐🐔 ❄️ 🔔🤶 🐔🍐🐔🍐 🍐🐔🍐🐔 🍐🐔🐔🍐 🍐🍐🐔🐔 🐔🐔🍐🍐 🐔🍐🍐🐔 🌟 🧮 🕊️ 🎅
+💌 position factors
+🦉 🏷️ 🎅🍽️🪅🌛 🍐 🎅 🚂 🧣 🎋 🍐❄️❄️❄️ 🎄 🚂 🧣 🔔 🌜
+💌 propagate until nothing changes
+🐿️ 🏷️ 🌛 🐧🎁🎁 🎄 🎅🍭🦭 🌜☃️
+🛍️ 🧶 🎄🍭🦉 🦊🎁🎁 🐿️ 🐻‍❄️🎁🎁 🍫
+💌 position of every cell
+🐇 🏷️ 🗺️🍽️🪅🌛 🚂 🧣 🎋 🚂 🧣 🔔 🌜
+💌 positions and cells to the four cells each is joined to (itself where not joined)
+🐑 🏷️ 🎅🍭🌛 🎄🪅 🌛 💚🤶🍭🌛 ❄️ 🏘️ 🌜 🧑‍🎄 🌜🥨🌛 🍐 🧤 👼 🌜 🌜
+💌 positions and cells to the path number of each cell
+🦔 🏷️ 🧵🎁🤶🍭🌛 🔗 🧾🌨️🧶🍭🐑 🌜
+💌 an unknown edge between two cells of the same path would close the loop early: minus 1
+🐈 🏷️ 💚🍭🌛 🎄🪅 🌛 ❄️ 🧤 🎋 🧤🍭🌛 ❄️ 🏘️ 🌜 🦔🤶🍭🐇 🌜 🌜
+🛍️ 🧶 🎄🍭🦉 🦊🎁🎁 🌛 🐿️ 🐈 🌜☃️ 🐿️ 🐻‍❄️🎁🎁 🍫

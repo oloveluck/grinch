@@ -42,7 +42,7 @@
 (define (turn1 z) (* z -i))
 (define g:turn
   (case-lambda [(z) ((pervade1 turn1) z)]
-               [(n z) ((pervade1 (λ (v) (* v (expt -i (modulo n 4))))) z)]))
+               [(n z) ((pervade2 (λ (k v) (* v (expt -i (modulo k 4))))) n z)]))   ; both sides pervade (v18)
 
 ;; parts: monadic: position → (row col) (pervasive over lists of positions).
 ;; dyadic: x + y·i, the position at row x, column y (pervasive).

@@ -310,3 +310,18 @@ Stats: day 9 = 130 glyphs, 0.7 s (solver); reference 2.1 s.
 The solver's own state (per direction: yes/no/unknown) beat my candidate-set reference.
 Next candidates, by count: negative constants (×4), punctuation constants (×2), a lookup
 table with default (×1), a per-cell grid modifier (×1), named values (×5, still open).
+
+## v18: comps (Day 9 part 2)
+
+Part 2 completes the board to one closed loop through every cell. Local deduction plus
+one global rule settles it with no search: an undecided edge between two cells already on
+the same path is off unless that path holds every cell. That rule needs connected
+components.
+- New *`comps`* 🔗: a map node → component number for a graph or any map of neighbour
+  lists (links both ways). Regions, islands and loop checks recur on grid days.
+- `turn` now pervades over its count too, so `0 1 2 3 turn` gives the four directions.
+- Lesson recorded for the reference: apply a global rule to a state where every edge agrees
+  on both sides; interleaving it with one-sided local updates produced contradictions.
+Stats: day 9 = 286 glyphs, 2.3 s (solver); reference 4.2 s, part 1 rewritten to 0.8 s.
+Next candidates: negative constants (×5), a grid of positions (×2), a debug/trace construct
+(×2), named values / dyadic fork (×6), punctuation constants (×3).

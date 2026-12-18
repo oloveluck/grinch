@@ -138,6 +138,14 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "comps (v18)"
+  (define m (g:dict (list (list 5 (list 1)) (list 2 (list 3)) (list 4 '()) (list 3 '()))))
+  (define c (g:comps m))
+  (check-equal? (map (λ (k) (g:at c k)) '(1 2 3 4 5)) '(0 1 1 2 0))
+  (define chain (g:dict (list (list 1 (list 2)) (list 3 (list 2)) (list 4 (list 3)))))
+  (check-equal? (map (λ (k) (g:at (g:comps chain) k)) '(1 2 3 4)) '(0 0 0 0))
+  (check-equal? (g:turn '(0 1 2 3) -1) '(-1 +i 1 -i)))
+
 (test-case "near and in (v17)"
   (define g '((1 2 3) (4 5 6)))
   (check-equal? (g:near 0 g) '(((0 2 4 0) (0 3 5 1) (0 0 6 2)) ((1 5 0 0) (2 6 0 4) (3 0 0 5))))
