@@ -4,7 +4,7 @@
 ;; `0 add fold` (fold with initial value 0) or `3 mul each` just works.
 (require racket/list "core.rkt")
 (provide g:fan g:seek g:across g:each g:fold g:scan g:table g:fixpoint g:swap g:spread g:keep
-         g:over g:also g:power g:with g:by
+         g:over g:also g:power g:with g:by g:until
          g:section g:compose)
 
 ;; ---- 1-modifiers -----------------------------------------------------------
@@ -24,6 +24,14 @@
   (case-lambda [(y) (map (λ (f) (f y)) fs)]
                [(k y) ((vector-ref v k) y)]
                [(k x y) ((vector-ref v k) x y)]))   ; used by `by`
+
+;; until: `f until p` applies f repeatedly until p holds, testing before each step (so a value
+;; that already satisfies p is returned unchanged). Dyadic: x is passed to both: w ↦ f(x, w)
+;; and p(x, w).
+(define (g:until f p)
+  (case-lambda
+    [(v) (let loop ([v v]) (if (truthy? (p v)) v (loop (f v))))]
+    [(x v) (let loop ([v v]) (if (truthy? (p x v)) v (loop (f x v))))]))
 
 ;; by: `F by p`, F a group with branches: the branch numbered p(args) applied to the same
 ;; arguments (monadic: branch p(y) on y; dyadic: branch p(x, y) on x and y).

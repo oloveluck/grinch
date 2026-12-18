@@ -1,0 +1,8 @@
+💌 step: called as (string s) f (counter n), n from 0; gives the pair (s ++ s[2n..n], n+1)
+🐧 🏷️ 🌛🧶🍭🌛🔔🤶🍭🌛🚂🪅🌛🕊️🎄🎋👼🌜👼🌜🌜🌜🥨🌛🍐🎅👼🌜
+💌 input to the extended string: step until the length exceeds start + length
+🦭 🏷️ 🔔🌛🌛🐧🪅👼🌜⏳🌛🛷🍭🌛🧣🔔👼🌜🌜🌜🪅🌛🛍️🍬🎋❄️🧺🤶✨🍐🔔🎶🌜
+💌 input to the password's indices: (start - 1) + range length
+🦊 🏷️ 🎅🪅🌛🍐💚🤶🔔🎋🚂🍐🔔🌜🍬
+💌 part 1
+🧶🔔🪅🌛🦊🎋🦭🌜

@@ -273,3 +273,14 @@ only by the system as a whole (two midpoints share an end, which cancels).
 Stats: day 7 = 197 glyphs, 35 ms. Solver: first try, 4 runs, 0 failures.
 Next candidates: negative literals (×2), named arguments / local bindings (days 3, 6, 7),
 pattern-based parsing (×1), a constant-function form (×1).
+
+## v15: until, and text joining (Day 8)
+
+Day 8 grows a string by appending reversed slices of itself until it is long enough, then
+reads a slice: a loop whose length is not known in advance.
+- New 2-modifier *`until`* ⏳: `f until p` steps f until p holds (tested before each step);
+  dyadic passes x to both. This is the general loop solvers asked for on Day 2.
+- `concat` of a list of characters and strings joins them into one string.
+Stats: day 8 = 63 glyphs, 0 ms. Solver: first try, 2 runs, 0 failures.
+Open, and now asked four times: a dyadic fork or named arguments. Also a slice function, a
+loop counter.

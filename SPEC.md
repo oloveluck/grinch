@@ -108,7 +108,7 @@ Called with one argument y (monadic, written `f y`) or two arguments x and y (dy
 | 🕯️ | count | monadic: how many times each distinct item occurs, as a list in the same order as `unique y` (item i of `count y` is the count of item i of `unique y`). dyadic: how many times x occurs in y (x may be a list) |
 | ⭐ | unique | monadic: list without duplicates, first occurrences kept. dyadic: 1 if x is an item of y else 0 |
 | 🚂 | range | monadic: 0,1,…,y-1. dyadic: x,…,y inclusive (counts down if x>y) |
-| 🧶 | concat | monadic: join a list of lists into one list. dyadic: x followed by y (single values are treated as one-item lists; two strings join) |
+| 🧶 | concat | monadic: join a list of lists into one list; a list of characters and strings joins into one string. dyadic: x followed by y (single values are treated as one-item lists; two strings join) |
 | 🌟 | find | dyadic: the index (from 0) of y in the list x, or the length of x if y is absent; if y is a list, done for each item. monadic: the indices of the truthy items of the list y; if y is a grid (a list of lists), the positions r + c·i of its truthy cells, row by row |
 | 🧭 | turn | monadic: a position (see Values) turned a quarter turn clockwise on screen: r + c·i becomes c − r·i (multiplication by −i); applies to every item of a list. dyadic: turned x quarter turns |
 | 🗺️ | parts | monadic: a position r + c·i → the pair (r c); applies to every item of a list. dyadic: the position x + y·i (row x, column y) |
@@ -152,6 +152,7 @@ Infix: `f M g`. The right operand is one function or a number. The result is a f
 |---|---|---|
 | 🌨️ | over | f over g: monadic: f(g(y)). dyadic: f(g(x), g(y)) |
 | 🥨 | also | f also g: monadic: the pair (f(y) g(y)). dyadic: the pair (f(x,y) g(x,y)) |
+| ⏳ | until | f until p: monadic: apply f to y again and again until p(value) is true, and return that value; p is tested before every step, so y itself is returned if p(y) holds. dyadic: x is passed along: the step is w ↦ f(x, w) and the test is p(x, w). This is the language's general loop: keep the loop's state in a list |
 | 🪄 | by | F by p, where F is a group with branches ( f alt g alt … ): monadic: the branch numbered p(y), counting from 0, applied to y. dyadic: the branch numbered p(x, y) applied to x and y (so the chosen branch sees both arguments). Only the chosen branch runs |
 | 🍭 | with | f with g: dyadic: x f (x g y), so x is given to both. monadic: y f (g y) |
 | 🔥 | power | f power n: monadic: f applied n times to y. dyadic: g(v)=f(x,v) applied n times to y. n may be a function of the argument(s) |

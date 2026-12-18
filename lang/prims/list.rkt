@@ -132,7 +132,9 @@
 (define (as-list x) (if (list? x) x (list x)))
 (define g:concat
   (case-lambda
-    [(xss) (append-map as-list xss)]
+    [(xss) (if (and (pair? xss) (andmap (λ (v) (or (char? v) (string? v))) xss))
+               (apply string-append (map (λ (v) (if (char? v) (string v) v)) xss))   ; text joins into text
+               (append-map as-list xss))]
     [(x y) (if (and (string? x) (string? y)) (string-append x y) (append (as-list x) (as-list y)))]))
 
 ;; find: `x find y` = index of y in the list x (0-based; length of x if absent),

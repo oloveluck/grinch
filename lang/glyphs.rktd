@@ -73,7 +73,8 @@
  ("🎁" each)       ; a present for everyone
  ("🎠" across)
  ("🔦" seek)
- ("🪄" by)         ; the wand picks the branch (v10)       ; searching the dark for the first present (v8)     ; the carousel takes each rider past the same view (v7)
+ ("🪄" by)
+ ("⏳" until)      ; waiting for Christmas morning (v15)         ; the wand picks the branch (v10)       ; searching the dark for the first present (v8)     ; the carousel takes each rider past the same view (v7)
  ("🎀" fold)       ; tie it all into one bow
  ("📦" scan)       ; unboxing step by step
  ("🍽️" table)      ; Christmas dinner: everyone with everyone

@@ -138,6 +138,13 @@
   (check-equal? (g:box 5) '(5))
   (check-equal? (g:box 1 2) '(1 2)))
 
+(test-case "until and joining text (v15)"
+  (check-equal? ((g:until (λ (v) (g:mul v 2)) (λ (v) (g:gt v 100))) 3) 192)
+  (check-equal? ((g:until (λ (v) (g:mul v 2)) (λ (v) (g:gt v 1))) 5) 5)   ; tested first
+  (check-equal? ((g:until (λ (x v) (g:add x v)) (λ (x v) (g:lt x v))) 10 0) 20)
+  (check-equal? (g:concat (list #\a "bc" #\d)) "abcd")
+  (check-equal? (g:concat '((1 2) (3))) '(1 2 3)))
+
 (test-case "solve: linear equations (v14)"
   ;; x + y = 10, x - y = 2  →  x 6, y 4
   (define m (g:solve (list (list (list "x" "y") (list 1 1) 10) (list (list "x" "y") (list 1 -1) 2))))
