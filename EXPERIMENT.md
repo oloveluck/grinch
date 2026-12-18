@@ -82,3 +82,97 @@ smaller models can do it too.
 | 11 | 1 | 1 | claude-opus-5-5 | v21 | ✅ example 3545; real 14658510 (matches reference and a direct simulation) | 2 (0) | 6 | 0.22 | 85 | A one-register program with conditional instructions: a fold over lines choosing each effect with `by`. Used the new negative constant immediately (`-1 pick` for "the last number on the line") and `count` of the codes of `<`/`>` read as binary digits to number the condition kind, an idiom of its own. Wished: constant functions, punctuation literals, dyadic fork, pattern matching on text, named arguments |
 | 11 | 2 | 2 | claude-opus-5-5 | v22 | ✅ example 40; real 152958759747578 (matches reference and an independent backward interval solver whose 90,270 intervals were checked at their midpoints and just outside both edges) | 2 (0) | 8 | 0.30 | 268 (both parts) | Count every starting value that ends at 2026: run the program backwards on the set {2026} kept as integer ranges. Used the new `spans` (normal form and intersection) exactly as intended, with ±10^20 for infinity; same method as the reference. Wished: infinite or open-ended ranges, span complement/difference, span size, nested list constants, symbol literals |
 | 12 | 1 | 1 | claude-opus-5-5 | v23 | ✅ example 19472200 (and 40 with no expansions); real 1085297495212580 (matches reference and an independent hierarchical checker that agrees with brute-force BFS at every depth it can reach: example 0–4, real 0–2, up to a 6859×6859 map) | 8 (3) | 19 | 0.97 | 255 | A map expanded recursively eight times (19¹⁰ cells across): summarise each room as shortest distances between its middle doors and build each level from the one below with weighted shortest paths. Used the new `cheapest` (Dijkstra) and found the same method as the reference independently; its program is 10× faster (0.29 s against 3.4 s). It also checked the middle-door assumption itself. Failures: an off-by-one from `paragraphs` keeping a newline after two blank lines (fixed in v23), then a misplaced bracket around a 1-modifier. Wished: a two-argument fork with many branches, named values, split into chunks, character constants, all-pairs distances, a pass-through debug print |
+
+## Analysis: was this a good idea?
+
+Written at the end of the run (all 12 days, language v23). The numbers come from the table above.
+
+### What the run shows
+
+- **A model can program in a language it was never trained on, from the spec alone.** 23 of 23
+  attempts solved their part. The only Claude Code sessions involved were the solver's: one per
+  attempt, each with the spec, the puzzle and a runner.
+- **Reliability held as the puzzles got harder.** 107 program runs, 15 failed (14%). Days 1, 2, 4, 5,
+  9 and 11 had no failed runs. The failures cluster on Day 3 (7 of them), Day 10 part 2 (2) and
+  Day 12 (3).
+- **The solvers reasoned in the language, not by pattern-matching examples.** The spec has one
+  worked example, from a 2024 puzzle. Solvers found idioms nobody had shown them, and their programs
+  were better than the designer's reference on Days 3 (fewer grid operations), 9 (a better state
+  representation, 3× faster) and 12 (10× faster).
+- **The feedback loop worked.** Most failures traced back to the language or its spec, not the
+  solver: modifier binding, sections taking two arguments, `pick` on text, `paragraphs` with two
+  blank lines. Each was fixed generally, and later solvers stopped hitting it.
+
+### Where the benefit came from
+
+The hardest days each turned on one construct designed for their class of problem:
+
+| day | class | construct |
+|---|---|---|
+| 7.2 | linear system | `solve` |
+| 8.2 | search for a threshold | `bisect` |
+| 10 | matching and state-space search | `assign`, `trek` |
+| 11.2 | sets of integer ranges | `spans` |
+| 12 | weighted shortest paths over a recursive tiling | `cheapest` |
+
+With the construct in place, each of these programs is a few lines and the solver used the
+construct on its first attempt. That is the language-oriented-programming effect, and it would
+carry over to a readable language or to a library in a familiar one.
+
+### Where the emoji hurt
+
+- **Grammar traps.** The tacit, right-to-left style with modifiers caused most failures, and the
+  designer fell into the same traps writing the references. Examples: `f also g h` binding as
+  `(f also g) h`, a 1-modifier after a group, a constant after `also`, and a text "T" where a
+  character was needed.
+- **Plumbing.** Passing two or three values through a pipeline (pack a pair, `spread`, `pick`) was
+  the main source of length and confusion. The most repeated wish was named values or a fork with
+  two arguments (9×); next came symbol constants such as `.` and `#` (7×).
+- **No priors.** A model knows Python's idioms, pitfalls and libraries. Here it had only the spec,
+  so every unclear sentence became a failed run.
+- **Tokens.** An emoji is several bytes and usually more than one token, so "short" programs are
+  not short in tokens. This was not measured.
+
+So the premise, "agents don't need languages built for humans", holds only in part. The agents did
+not need the code to be readable, but they benefited from what makes code readable: names, a
+regular grammar, few surprises. Those features serve whoever is reasoning about the code, human or
+model.
+
+### Confounds
+
+- **No baseline.** The same model would very likely solve these puzzles in Python. The run shows
+  the approach is possible, not that it is better.
+- **The designer saw each puzzle first.** Constructs like `solve`, `spans` and `cheapest` were
+  added after reading the puzzle that needed them, and the designer wrote a working reference
+  before each solver run. They are general (each covers a common class of AoC problem), but part of
+  the method was in the language before the solver arrived.
+- **Cost accounting.** The solvers cost $6.88 in total. The designer's work (designing,
+  implementing, testing, writing the references, verifying answers independently) was not metered
+  and cost far more. Designing a language only pays off when the problem class recurs often enough
+  to spread that cost.
+- **Same model.** Designer and solver were both Claude Opus 5.5.
+- **Familiar concepts.** The spec names every emoji in English, and the semantics are APL/BQN-like,
+  so the solver could lean on trained concepts. Only the syntax and this combination are new.
+
+### What a fair test would need
+
+1. **A Python baseline.** The same harness, puzzles and model, with Python instead of grinch.
+   Compare success, failed runs, turns, cost, tokens and run time.
+2. **A spelled variant.** grinch with construct names instead of emoji, to separate the effect of
+   the domain constructs from the effect of the emoji.
+3. **A smaller solver model** (`experiment/solve.bb N haiku`), to see whether a good spec lets a
+   weaker model do what it couldn't in a general-purpose language.
+4. **Fresh puzzles.** Freeze the language and solve puzzles the designer never saw (another AoC
+   year), so the constructs can't encode a known solution.
+
+### Verdict so far
+
+As a demonstration, it was a good idea. It shows that agent-designed, single-purpose languages are
+viable: a model learns one from a ~200-line spec and uses it reliably, even on hard puzzles. As an
+argument for *unreadable* notation, the evidence points the other way: the emoji added cost and
+failures with no measured benefit. The promising version keeps the agentic part (the agent designs
+the vocabulary for the problem class and refines it from solver feedback) and gives the language
+readable names, local bindings and a regular grammar. That could be a new language, or an embedded
+DSL in a language the model already knows. Tests 1 and 2 above would settle how much each part
+contributes.
+
